@@ -12,6 +12,7 @@ Home, Buy, Sell or trade, Source a watch, Authentication, Learn (journal and glo
 - A watch in the `W` array with a `g` list (photo ids) is real stock: it gets the photo gallery and the full-screen viewer. Its `ph` is the card photo. The serial number on the Datejust card and tag in photo 1336 is blurred.
 - Watches without `g` are the earlier sample listings; their photos still load from Unsplash (the long `ph` ids).
 - Pictures keep one shape per use: product photos are square everywhere (cards, mosaic, gallery, collections), hero slides and journal pictures are 4:3, page banners are 21:8. Words sit beside or below pictures, never on them.
+- Hero slides are 2400 x 1800 (`hero-N.webp`) with a 1200 x 900 phone copy (`hero-N-m.webp`). Slide 1 is a full 3D render. Slides 2 to 5 are the studio photographs cut out and set inside 3D-rendered gold rings on black (the ring passes behind and in front of the watches).
 - `photos/hero-1.webp` and `photos/seq/f00-f71.webp` are 3D renders (Blender, Cycles). The sequence plays by itself in the "Opened, measured, checked" band on the home page, with a stage bar to drag; it does not follow the scroll.
 
 ## Still to settle
