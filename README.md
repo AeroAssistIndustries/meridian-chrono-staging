@@ -6,9 +6,17 @@ The whole site is `index.html` (markup, styles and script in one file). Logo fil
 
 Home, Buy, Sell or trade, Source a watch, Authentication, Learn (journal and glossary), Questions, About us, Contact, Terms of use and Privacy policy. Pages switch on the URL hash, for example `#shop`, `#about`, `#watch-8` and `#article-2`.
 
-## Before launch
+## Photos and 3D
 
-- The 15 watches and prices in the `W` array in `index.html` are samples. Their photos, and the hero, banner and journal photos, are free-licence placeholders loaded from Unsplash (the `ph` ids). Replace them with real stock and photographs. If a photo fails to load, the site falls back to a drawing of the watch.
-- Forms do not send anywhere yet. Each one prepares the request text for the visitor to copy or send on Instagram. Connect them to an email address or a form service.
+- `photos/` holds the studio photographs (the DSC series, December 2026) in three sizes: `NNNN.webp` (2000 px, full-screen viewer), `NNNN-m.webp` (1100 px, cards and gallery) and `NNNN-t.webp` (320 px, thumbnails). `hero-N.webp` and `hero-N-m.webp` are the landscape and portrait hero slides; `s-*.webp` are page banners.
+- A watch in the `W` array with a `g` list (photo ids) is real stock: it gets the photo gallery and the full-screen viewer. Its `ph` is the card photo. The serial number on the Datejust card and tag in photo 1336 is blurred.
+- Watches without `g` are the earlier sample listings; their photos still load from Unsplash (the long `ph` ids).
+- `photos/hero-1.webp` and `photos/seq/f00-f29.webp` are 3D renders (Blender, Cycles). The sequence plays with the scroll in the "Opened, measured, checked" band on the home page.
+
+## Still to settle
+
+- Prices for the photographed watches (they show "Price on request"), and year and condition where the photos do not show them.
+- The 13 sample listings and their sample prices.
+- Forms do not send anywhere yet. Each one prepares the request text for the visitor to copy or send on Instagram.
 - Terms of use and Privacy policy are drafts and need legal review.
-- The page carries `<meta name="robots" content="noindex">`. Remove it when the site goes live.
+- The page carries `<meta name="robots" content="noindex">` on staging. The live copy removes it.
