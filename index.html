@@ -18,7 +18,9 @@
 <meta name="twitter:title" content="Meridian Chrono Group | Authenticated Luxury Watches">
 <meta name="twitter:description" content="Authenticated luxury watches, private sourcing and trade-ins.">
 <meta property="og:description" content="Authenticated luxury watches, private sourcing and trade-ins.">
-<meta property="og:image" content="https://aeroassistindustries.github.io/meridian-chrono-staging/brand/launch-email-hero.png">
+<meta property="og:image" content="https://aeroassistindustries.github.io/meridian-chrono-staging/brand/og-meridian.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="brand/app-icon-180.png">
@@ -1178,6 +1180,52 @@ dialog#lb::backdrop{background:#050505}
 .mvl li{cursor:pointer}
 .mvd b{display:none;font:600 12px Archivo,system-ui,sans-serif;font-stretch:125%;letter-spacing:.1em;text-transform:uppercase;color:#f3e0b0;margin-bottom:4px}
 @media(max-width:520px){.mvs span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.mvd b{display:block}.mvs button{padding-bottom:2px}.mvs b{font-size:16px}.mvk{gap:10px}.mvpl{width:38px;height:38px}}
+
+/* ---- v34 site search ---- */
+#hq{display:flex;align-items:center;gap:10px;width:250px;min-height:42px;padding:6px 10px 6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--mute);font:14px Archivo,system-ui,sans-serif;cursor:text;text-align:left;transition:border-color .2s,color .2s}
+#hq:hover,#hq:focus-visible{border-color:#d2b274;color:var(--ink)}
+#hq svg{width:17px;height:17px;flex:none}
+#hq span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:none;letter-spacing:0;font-stretch:100%;font-weight:400}
+#hq kbd,.gsf kbd{font:600 11px Archivo,system-ui,sans-serif;border:1px solid var(--line);border-radius:5px;padding:2px 6px;color:var(--mute);background:var(--bg)}
+#openSearch{display:none}
+@media(max-width:1180px){#openSearch{display:inline-block}}
+dialog#gs{width:min(760px,94vw);max-width:none;max-height:none;margin:8vh auto auto;padding:0;border:1px solid rgba(210,178,116,.35);border-radius:18px;background:#0e0e0e;color:#f1f1ef;color-scheme:dark;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.7)}
+dialog#gs::backdrop{background:rgba(4,4,4,.78);backdrop-filter:blur(6px)}
+.gsb{display:flex;flex-direction:column;max-height:min(78vh,720px)}
+.gsh{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid #262626}
+.gsh svg{width:22px;height:22px;flex:none;color:#d2b274}
+#gsq{flex:1;min-width:0;border:0;outline:0;background:none;color:#fff;font:400 19px Archivo,system-ui,sans-serif;padding:6px 0;min-height:0;border-radius:0;box-shadow:none}
+#gsq::placeholder{color:#7d7a73}
+#gsq:focus,#gsq:focus-visible{outline:0!important;box-shadow:none;border:0}
+#gsq::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.gsx{flex:none;border:1px solid #333;background:none;color:#cfccc5;font:600 11px Archivo,system-ui,sans-serif;font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:999px;cursor:pointer}
+.gsx:hover{border-color:#d2b274;color:#f3e0b0}
+#gsr{overflow:auto;padding:6px 10px 12px;overscroll-behavior:contain}
+.gsg{padding:10px 8px 2px}
+.gsg h4{margin:0 0 6px;font:700 11px Archivo,system-ui,sans-serif;font-stretch:125%;letter-spacing:.12em;text-transform:uppercase;color:#d2b274}
+.gsi{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;border:0;background:none;color:inherit;text-align:left;padding:8px;border-radius:12px;cursor:pointer;font:15px/1.35 Archivo,system-ui,sans-serif}
+.gsi[aria-selected="true"],.gsi:hover{background:#1b1b1b}
+.gsi[aria-selected="true"]{box-shadow:inset 0 0 0 1px rgba(210,178,116,.5)}
+.gst{width:52px;height:52px;border-radius:8px;overflow:hidden;background:#161616;display:grid;place-items:center;color:#d2b274;position:relative}
+.gst img{width:100%;height:100%;object-fit:cover;display:block}
+.gst svg{height:46px;width:auto}
+.gst .ico{width:22px;height:22px}
+.gsi b{display:block;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gsi small{display:block;color:#a9a39a;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gsi mark{background:none;color:#f3e0b0;font-weight:700}
+.gsi em{font-style:normal;font-size:13px;color:#cfccc5;white-space:nowrap}
+.gse{padding:26px 16px 22px;text-align:center;color:#b5b3ae}
+.gse b{display:block;color:#fff;font-size:17px;margin-bottom:6px}
+.gse .btn{margin:14px 6px 0}
+.gsc{display:flex;flex-wrap:wrap;gap:8px;padding:4px 8px 8px}
+.gsc button{border:1px solid #2e2e2e;background:#151515;color:#e9e6df;border-radius:999px;padding:9px 14px;font:500 14px Archivo,system-ui,sans-serif;cursor:pointer}
+.gsc button:hover{border-color:#d2b274;color:#f3e0b0}
+.gsf{display:flex;gap:18px;justify-content:center;margin:0;padding:10px 16px;border-top:1px solid #262626;font-size:12px;color:#8d887e}
+.gsf span{display:flex;align-items:center;gap:6px}
+@media(max-width:700px){dialog#gs{width:100vw;height:100vh;height:100dvh;margin:0;border:0;border-radius:0}.gsb{max-height:none;height:100%}.gsf{display:none}#gsq{font-size:17px}.gsi{grid-template-columns:48px minmax(0,1fr) auto;gap:12px}.gst{width:48px;height:48px}}
+@media(hover:none){.gsf{display:none}}
+/* vault spacing in step with the other dark bands */
+.vault{padding:clamp(44px,6vw,88px) max(5vw,16px)}
 </style>
 </head>
 <body>
@@ -1190,9 +1238,9 @@ dialog#lb::backdrop{background:#050505}
     <nav class="main" aria-label="Main">
       <a href="#shop">Buy</a><a href="#sell">Sell</a><a href="#source">Source</a><a href="#journal">Learn</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
-    <div class="hsw"><input type="search" id="hq" placeholder="Search" aria-label="Search watches" autocomplete="off"><div id="hs" hidden></div></div>
+    <div class="hsw"><button type="button" id="hq" aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search the site</span><kbd>/</kbd></button></div>
     <div class="icons">
-      <button class="ic" id="openMenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button class="ic" id="thm" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button><button class="ic" id="openWish" aria-label="Saved watches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><i id="wishN"></i></button>
+      <button class="ic" id="openSearch" aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button class="ic" id="openMenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button class="ic" id="thm" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button><button class="ic" id="openWish" aria-label="Saved watches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><i id="wishN"></i></button>
       <button class="ic" id="openBag" aria-label="Bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i id="bagN"></i></button>
     </div>
   </div>
@@ -1759,6 +1807,7 @@ dialog#lb::backdrop{background:#050505}
   <div class="cgq"><a href="#contact">Book an appointment</a><a href="#source">Source a watch</a><a href="#sell">Sell or trade</a></div>
 </div>
 <button type="button" id="totop" aria-label="Back to top" hidden>&#8593;</button>
+<dialog id="gs" aria-label="Search the site"><div class="gsb"><div class="gsh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="gsq" placeholder="Search a watch, brand or question" aria-label="Search the site" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" class="gsx" aria-label="Close search">Close</button></div><div id="gsr" role="listbox" aria-label="Results"></div><p class="gsf"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></p></div></dialog>
 <dialog id="lb" aria-label="Photos"><div class="lbh"><b id="lbh"></b><span id="lbc"></span><button type="button" class="lbx" aria-label="Close">×</button></div><div class="lbw"><img id="lbi" alt=""></div><button type="button" class="lbn lbp" data-d="-1" aria-label="Previous photo">‹</button><button type="button" class="lbn lbq" data-d="1" aria-label="Next photo">›</button><div class="lbt" id="lbt"></div></dialog>
 <nav class="tabbar" aria-label="Quick links">
   <a href="#shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="6"/><path d="M9.5 6.5l.8-4h3.4l.8 4M9.5 17.5l.8 4h3.4l.8-4M12 9.5V12l1.6 1.2"/></svg>Shop</a>
@@ -2015,15 +2064,8 @@ $("#btiles2").innerHTML=XB.map(b=>`<button type="button" data-b="${esc(b)}"><b>$
 ["#btiles","#btiles2"].forEach(q=>$(q).addEventListener("click",e=>{const x=e.target.closest("button");if(x){if(LIVE&&SLG[x.dataset.b]){history.pushState(null,"","/"+SLG[x.dataset.b]+"/");route()}else{setBrand(x.dataset.b);location.hash="shop"}}}));
 ["#feat","#grails","#newa"].forEach(q=>{$(q).addEventListener("click",rowClick);$(q).addEventListener("keydown",e=>{if(e.target.closest("button"))return;const c=e.target.closest(".card");if(c&&(e.key=="Enter"||e.key==" ")){e.preventDefault();openPD(+c.dataset.id)}})});
 document.querySelectorAll("[data-row]").forEach(b=>b.addEventListener("click",()=>{const el=$(b.dataset.row);el.scrollBy({left:(b.dataset.d=="1"?1:-1)*el.clientWidth*.8,behavior:"smooth"})}));
-$("#hq").addEventListener("input",()=>{$("#q").value=$("#hq").value;list()});
-$("#hq").addEventListener("keydown",e=>{if(e.key=="Enter")location.hash="shop"});
 /* menu, search suggestions, appointment, glossary, articles */
 const mn=$("#menu");$("#openMenu").onclick=()=>mn.showModal();mn.addEventListener("click",e=>{if(e.target==mn||e.target.closest("#closeMenu")||e.target.closest("a"))mn.close()});
-const hs=$("#hs");
-$("#hq").addEventListener("input",()=>{const q=$("#hq").value.trim().toLowerCase(),L=q.length<2?[]:W.filter(w=>(w.b+" "+w.m+" "+w.r).toLowerCase().includes(q)).slice(0,5);hs.hidden=!L.length;hs.innerHTML=L.map(w=>`<button type="button" data-v="${w.id}"><span class="mini3">${svgW(w)}</span><span><b>${esc(w.b)} ${esc(w.m)}</b><br>${usd(w.p)}</span></button>`).join("")});
-hs.addEventListener("mousedown",e=>{const v=e.target.closest("[data-v]");if(v){e.preventDefault();hs.hidden=true;openPD(+v.dataset.v)}});
-$("#hq").addEventListener("blur",()=>setTimeout(()=>hs.hidden=true,150));
-$("#hq").addEventListener("keydown",e=>{if(e.key=="Escape"||e.key=="Enter")hs.hidden=true});
 hook("#apptForm",["#aName","#aContact"],()=>`Appointment request\nName: ${$("#aName").value}\nContact: ${$("#aContact").value}\nInterested in: ${$("#aTopic").value}\nBy: ${$("#aHow").value}\nDate: ${$("#aDate").value||"Flexible"}\nTime of day: ${$("#aTime").value}\nMessage: ${$("#aMsg").value||"-"}`,"Your request is ready");
 const G=[["Authorized dealer (AD)","A retailer appointed by a watch brand to sell its new watches."],["Allocation","The limited supply of a model that a dealer receives, usually offered to established clients first."],["Reference number","The maker's code for a specific combination of model, case material, dial and bracelet."],["Full set","A watch sold with its original box, warranty card or papers, and accessories."],["Box and papers","The original presentation box and the warranty card or certificate issued at first sale."],["Calibre","The movement inside the watch, identified by the maker's model number."],["Automatic","A mechanical movement wound by the motion of the wearer's wrist."],["Manual wind","A mechanical movement wound by turning the crown."],["Chronograph","A watch with a built-in stopwatch, usually with sub-dials and pushers."],["GMT","A complication that shows a second time zone with an extra hand and a 24-hour scale."],["Complication","Any function beyond hours, minutes and seconds, such as a date, a chronograph or a moon phase."],["Bezel","The ring around the crystal. It can be fixed, or rotate to time a dive or track a second time zone."],["Lug to lug","The length of the case from the tips of the top lugs to the bottom lugs, which decides how a watch sits on the wrist."],["Unworn","A pre-owned watch that has not been worn since it was first sold."],["Service history","The record of maintenance carried out on a watch, ideally with receipts."],["Patina","The natural ageing of a dial, hands or case, which many collectors value on vintage pieces."],["Amplitude","How far the balance wheel swings on each beat, measured in degrees. A healthy reading suggests a movement in good order."],["Balance wheel","The wheel that swings back and forth to divide time into equal beats. It is the heart of a mechanical movement."],["Caseback","The back of the case. Solid on most sports watches, sapphire on those that show the movement."],["Chronometer","A watch whose movement has passed an independent accuracy test, most often by COSC in Switzerland."],["Crown","The knob used to wind the watch and set the time."],["Cyclops","The small magnifying lens over the date window, best known from Rolex."],["Lume","Luminous material on the hands and markers that glows in the dark."],["Moonphase","A display that shows the current phase of the Moon."],["Neo-vintage","Watches from roughly the 1980s to the early 2000s: modern enough to wear daily, old enough to have character."],["Perpetual calendar","A calendar that accounts for the length of each month and for leap years without adjustment."],["Polishing","Refinishing a case to remove marks. Too much removes metal and softens the original shape."],["Power reserve","How long a fully wound watch runs before it stops."],["Sapphire crystal","Synthetic sapphire used for the glass. It is very hard to scratch."],["Tachymeter","A scale on a chronograph's bezel for working out speed over a known distance."],["Two-tone","A watch made in two metals, usually steel and gold. Rolex calls its version Rolesor."],["Water resistance","The depth rating a watch is tested to. Seals age, so it should be retested over time."]];G.sort((a,b)=>a[0].localeCompare(b[0]));
 const gl=()=>{const q=$("#gq").value.trim().toLowerCase(),L=G.filter(g=>!q||(g[0]+" "+g[1]).toLowerCase().includes(q));$("#gl").innerHTML=L.length?L.map(g=>`<div><dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd></div>`).join(""):`<p style="color:var(--mute)">No terms match that search.</p>`};$("#gq").addEventListener("input",gl);gl();
@@ -2041,7 +2083,7 @@ $("#tbSaved").onclick=()=>$("#openWish").click();$("#tbBag").onclick=openBag;$("
 $("#totop").onclick=()=>scrollTo({top:0,behavior:"smooth"});
 pd.addEventListener("mousemove",e=>{const a=e.target.closest(".pd .art"),im=pd.querySelector(".pd .art .ph");if(!im)return;if(!a){im.style.transform="";return}const r=a.getBoundingClientRect();im.style.transformOrigin=((e.clientX-r.left)/r.width*100)+"% "+((e.clientY-r.top)/r.height*100)+"%";im.style.transform="scale(2.2)"});
 pd.addEventListener("mouseleave",()=>{const im=pd.querySelector(".pd .art .ph");if(im)im.style.transform=""});
-addEventListener("keydown",e=>{if(e.key=="/"&&!e.target.closest("input,textarea,select")&&!document.querySelector("dialog[open]")){e.preventDefault();if(view!="shop")location.hash="shop";setTimeout(()=>$("#q").focus(),80)}});
+addEventListener("keydown",e=>{if((e.key=="/"||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=="k"))&&(e.key!="/"||!e.target.closest("input,textarea,select"))&&!document.querySelector("dialog[open]")){e.preventDefault();openGS()}});
 /* stamps, theme, filter toggle, reveal */
 $("#stamps").innerHTML=ST.map(x=>`<a class="st" href="#${x.h}">${stamp(x)}<b>${x.t}</b><span>${x.s}</span></a>`).join("");
 {const R=document.documentElement,t=ls.get("mcg-theme",null);if(t)R.dataset.theme=t;$("#thm").onclick=()=>{const d=R.dataset.theme?R.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;R.dataset.theme=d?"light":"dark";ls.set("mcg-theme",R.dataset.theme)}}
@@ -2108,10 +2150,6 @@ Object.assign(IC,{ph:'<path d="M7 4h3.4l1.4 4-2 1.5c1 2.1 2.4 3.6 4.6 4.6L16 12l
  addEventListener("keydown",e=>{if(e.key=="Escape"&&!P.hidden)tog(false)});document.addEventListener("click",e=>{if(!P.hidden&&!e.target.closest("#cgP,#cg,#tbCall"))tog(false)})}
 try{if(!sessionStorage.getItem("mcg-sp")&&(!location.hash||location.hash=="#home")&&!matchMedia("(prefers-reduced-motion:reduce)").matches){sessionStorage.setItem("mcg-sp","1");document.body.insertAdjacentHTML("beforeend",`<div id="sp" aria-hidden="true"><svg viewBox="6 8 388 162"><use href="#mlogo"/></svg></div>`);setTimeout(()=>{const x=$("#sp");if(x){x.classList.add("out");setTimeout(()=>x.remove(),600)}},1500)}}catch(e){}
 $("#apptForm").addEventListener("submit",()=>{const d=$("#aDate").value,box=$("#apptForm .done .ctas");if(!d||!box)return;const t=$("#aTime").value,h=/morn/i.test(t)?10:/even/i.test(t)?18:14,D=d.replace(/-/g,""),z=n=>String(n).padStart(2,"0"),ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Meridian Chrono Group//Appointment//EN","BEGIN:VEVENT","UID:"+Date.now()+"@meridianchrono.com","DTSTART:"+D+"T"+z(h)+"0000","DTEND:"+D+"T"+z(h)+"3000","SUMMARY:Meridian Chrono Group appointment (requested)","DESCRIPTION:Requested through the website. A specialist will confirm the time. +1 (520) 728-4553","END:VEVENT","END:VCALENDAR"].join("\r\n");box.insertAdjacentHTML("beforeend",`<a class="btn ghost" download="meridian-appointment.ics" href="data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}">Add to calendar</a>`)});
-/* search: pages, tools, articles, glossary */
-{const IX=[["Buy watches","shop"],["Sell or trade","sell"],["Source a watch","source"],["Authentication","authentication"],["About us and team","about"],["Contact and appointments","contact"],["Questions","faq"],["Currency converter","tools"],["World time","tools"],["Virtual try-on","tools"],["Chronograph","tools"],["Moon phase","tools"],["Wrist size guide","tools"],["Rolex reference decoder","tools"],...J.map((j,i)=>[j.t,"article-"+(i+1)]),...G.map(g=>[g[0]+" (glossary)","journal"])];
- $("#hq").addEventListener("input",()=>{const q=$("#hq").value.trim().toLowerCase();if(q.length<2)return;const L=IX.filter(x=>x[0].toLowerCase().includes(q)).slice(0,4);if(!L.length)return;hs.hidden=false;hs.insertAdjacentHTML("beforeend",L.map(x=>`<button type="button" class="hsl" data-h="${x[1]}">${ico("search")}<span>${esc(x[0])}</span></button>`).join(""))});
- hs.addEventListener("mousedown",e=>{const b=e.target.closest("[data-h]");if(b){e.preventDefault();location.hash=b.dataset.h;hs.hidden=true;$("#hq").value="";$("#hq").blur()}})}
 /* anatomy */
 {const P=[["Bezel",60,58,"The ring around the crystal. On a dive watch it turns one way only, so elapsed time can be read at a glance and never under-counted."],["Crystal",72,112,"The clear cover over the dial. Modern watches use synthetic sapphire, which is very hard to scratch."],["Dial",47,116,"The face of the watch. Its colour, finish and condition have more effect on value than almost anything else."],["Hands",60,84,"Hour, minute and seconds hands. On sports watches they are filled with luminous material to be read in the dark."],["Date window",83,100,"An opening in the dial showing the date, usually at three o'clock."],["Crown",109,100,"The knob used to wind the movement and set the time. On water-resistant watches it screws down against a seal."],["Lugs",83,57,"The four arms of the case that hold the bracelet or strap. Their length decides how the watch sits on the wrist."],["Case",37,143,"The body that houses the movement. Sharp, even edges are a sign it has not been over-polished."],["Bracelet",60,22,"The metal band. Stretch between the links, and the number of links present, are both worth checking."]];
  const w=W.find(x=>x.id==8)||W[0];let on=0;
@@ -2255,6 +2293,49 @@ $("#hero").addEventListener("click",e=>{const d=e.target.closest("[data-i]");if(
 {let sx=null;const H=$("#hero");H.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});H.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50){hi=(hi+(dx<0?1:HS.length-1))%HS.length;hero();clearInterval(ht)}},{passive:true})}
 hero();
 if(matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const H=$("#hero");H.addEventListener("pointermove",e=>{const im=H.querySelector(".hp:not(.hpo)");if(!im)return;const r=H.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;im.style.translate=(-x*26).toFixed(1)+"px "+(-y*16).toFixed(1)+"px"});H.addEventListener("pointerleave",()=>{const im=H.querySelector(".hp:not(.hpo)");if(im)im.style.translate=""})}
+/* site search: watches, brands, collections, pages, journal, glossary, questions */
+const gs=$("#gs"),gsq=$("#gsq"),gsr=$("#gsr");let GI=null,GR=[],gsel=0;
+function gsIndex(){if(GI)return GI;GI=[];const go=h=>()=>{location.hash=h};
+ const NK={1:"panda white dial steel chronograph",12:"wimbledon slate green roman fluted jubilee",18:"sub submariner green bezel hulk black two-tone blue bluesy four",19:"pink chrono bb black bay",20:"flamingo blue turquoise tiffany chrono bb black bay",21:"carbon racing bulls chrono bb black bay",22:"bumblebee yellow chrono bb black bay",23:"monarch champagne small seconds master chronometer",24:"ym yachtmaster yacht master titanium rlx",16:"santos square steel",17:"mad mad2 m.a.d mb&f"};
+ W.forEach(w=>GI.push({g:"Watches",t:w.b+" "+w.m,s:[w.r&&w.r!="On request"?"Ref. "+w.r:"",w.mat,w.y,w.c].filter(Boolean).join(" · "),k:[w.b,w.m,w.r,w.mat,w.mv,w.c,w.set,w.y,dialOf(w)+" dial",w.ch?"chronograph":"",w.g?"in hand studio":"",NK[w.id]||""].join(" "),w,x:w.p==null?"":usd(w.p),wt:3,go:()=>openPD(w.id)}));
+ BR.forEach(b=>{const n=W.filter(w=>w.b==b).length;GI.push({g:"Brands",t:b,s:n+(n==1?" watch":" watches")+" in hand",k:b+" brand",i:"medal",wt:2,go:go("#shop?b="+encodeURIComponent(b))})});
+ XB.forEach(b=>GI.push({g:"Brands",t:b,s:"Sourced to order",k:b+" brand source",i:"medal",wt:1,go:go("#shop?b="+encodeURIComponent(b))}));
+ Object.entries(COL).forEach(([k,c])=>GI.push({g:"Collections",t:c.t,s:W.filter(c.f).length+" watches",k:c.t+" collection",i:"box",wt:1.5,go:go("#shop?c="+k)}));
+ [["Buy a watch","Every watch in hand","shop","buy shop all watches for sale stock inventory price"],["Sell or trade your watch","Get an offer, or put your watch toward the next one","sell","sell trade trade-in offer valuation worth value trade up calculator consign"],["Source a watch","Tell us the reference and we find it","source","source find request brief hard to find waitlist allocation specific"],["How we authenticate","The four checks every watch passes","authentication","authentic authentication authenticity fake real genuine provenance serial movement checks counterfeit"],["About Meridian","Our story and how we work","about","about story founder rushik who team company"],["Contact and appointments","Call, text, email or book a time","contact","contact phone email appointment call text book visit arizona instagram whatsapp"],["Watch tools","World time, try-on, size compare, currency and more","tools","tools world time zone currency converter virtual try-on try on wrist size guide compare moon phase chronograph stopwatch rolex reference decoder birth year"],["Questions","Buying, selling, payment and delivery","faq","faq questions help payment shipping delivery returns warranty wire card insurance"],["Journal","Guides for collectors, and a glossary","journal","journal articles guides learn glossary blog read"],["Terms of use","","terms","terms legal conditions"],["Privacy policy","","privacy","privacy data cookies"]].forEach(p=>GI.push({g:"Pages",t:p[0],s:p[1],k:p[0]+" "+p[3],i:"home",wt:1.6,go:go("#"+p[2])}));
+ J.forEach((a,i)=>GI.push({g:"Journal",t:a.t,s:a.x,k:a.t+" "+a.x+" "+((typeof JB!="undefined"&&JB[i])||[]).join(" "),i:"book",wt:1.2,go:go("#article-"+(i+1))}));
+ G.forEach(x=>GI.push({g:"Glossary",t:x[0],s:x[1],k:x[0]+" "+x[1],i:"book",wt:1,go:()=>{location.hash="#journal";setTimeout(()=>{const q=$("#gq");q.value=x[0];q.dispatchEvent(new Event("input",{bubbles:true}));$("#gl").scrollIntoView({block:"center"})},160)}}));
+ document.querySelectorAll("#faq details").forEach(d=>{const t=d.querySelector("summary").textContent.trim(),b=(d.querySelector("p")||d).textContent.trim();GI.push({g:"Questions",t,s:b,k:t+" "+b,i:"q",wt:1.1,go:()=>{location.hash="#faq";setTimeout(()=>{const f=$("#fq");if(f&&f.value){f.value="";f.dispatchEvent(new Event("input",{bubbles:true}))}d.hidden=false;d.open=true;d.scrollIntoView({block:"center"})},160)}})});
+ GI.forEach(x=>{x.T=x.t.toLowerCase();x.K=(x.t+" "+x.k).toLowerCase()});return GI}
+const GSY={sub:"submariner",dj:"datejust",ym:"yacht-master",yachtmaster:"yacht-master",bb:"black bay",ap:"audemars",pp:"patek",vc:"vacheron",jlc:"jaeger",gs:"grand seiko",chrono:"chrono",speedy:"speedmaster",daytone:"daytona",rolax:"rolex"};
+const GSW=new Set("my a an the i to for of is do you your how what can me and in on with it we are".split(" "));
+const gsLev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=t}}return d[b.length]};
+let GV=null;
+function gsTok(q){let tk=q.toLowerCase().replace(/[^\p{L}\p{N}\s.\-&/]/gu," ").split(/\s+/).filter(Boolean);const keep=tk.filter(t=>!GSW.has(t));if(keep.length)tk=keep;return tk.map(t=>GSY[t]||t).map(t=>t.length>4&&/[^s]s$/.test(t)?t.slice(0,-1):t)}
+function gsFind(q){const I=gsIndex(),tk=gsTok(q);if(!tk.length)return[];
+ const run=T=>I.map(x=>{let sc=0;for(const t of T){if(!x.K.includes(t))return null;sc+=x.T.includes(t)?3:1;if(x.T.startsWith(t)||x.T.includes(" "+t))sc+=1.5}return{x,sc:sc*x.wt}}).filter(Boolean);
+ let R=run(tk);
+ if(!R.length){if(!GV){GV=new Set();I.forEach(x=>x.T.split(/[^\p{L}\p{N}]+/u).forEach(w=>{if(w.length>3)GV.add(w)}))}
+  const T2=tk.map(t=>{if(t.length<4)return t;let best=t,bd=t.length>6?3:2;GV.forEach(w=>{const d=gsLev(t,w);if(d<bd){bd=d;best=w}});return best});R=run(T2)}
+ return R.sort((a,b)=>b.sc-a.sc).map(r=>r.x)}
+const gsHi=(t,q)=>{let h=esc(t);(q?gsTok(q):[]).filter(x=>x.length>1).forEach(k=>{const re=new RegExp("("+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");h=h.replace(/(<[^>]+>)|([^<]+)/g,(m,tag,txt)=>tag||txt.replace(re,"<mark>$1</mark>"))});return h};
+const gsThumb=x=>x.w?(x.w.g?`<img alt="" loading="lazy" src="${U(x.w.ph,300)}">`:svgW(x.w)):ico(x.i||"search");
+function gsRender(){const q=gsq.value.trim();GR=[];let h="";
+ if(!q){const L=gsIndex().filter(x=>x.w&&x.w.g).slice(0,4);GR=L;h=`<div class="gsg"><h4>Popular</h4><div class="gsc">${["Rolex","Tudor","Daytona","Chronograph","Box and papers","Sell my watch","Authentication","Wrist size"].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join("")}</div></div><div class="gsg"><h4>In hand now</h4>${L.map((x,i)=>gsRow(x,i,"")).join("")}</div>`}
+ else{const R=gsFind(q);if(!R.length)h=`<div class="gse"><b>Nothing matches “${esc(q)}” yet.</b>If it is a watch, we can find it for you.<br><button type="button" class="btn" data-src="1">Source it for me</button><button type="button" class="btn ghost" data-ask="1">Ask a specialist</button></div>`;
+  else{const cap={Watches:6,Brands:4,Collections:3,Pages:4,Journal:4,Glossary:3,Questions:3},by={};R.forEach(x=>{(by[x.g]=by[x.g]||[]).push(x)});const order=Object.keys(by).sort((a,b)=>R.indexOf(by[a][0])-R.indexOf(by[b][0]));order.forEach(gp=>{const L=by[gp].slice(0,cap[gp]||4);h+=`<div class="gsg"><h4>${gp}</h4>${L.map(x=>{GR.push(x);return gsRow(x,GR.length-1,q)}).join("")}</div>`})}}
+ gsr.innerHTML=h;gsel=0;gsMark();gsr.scrollTop=0}
+const gsRow=(x,i,q)=>`<button type="button" class="gsi" role="option" data-i="${i}"><span class="gst">${gsThumb(x)}</span><span><b>${gsHi(x.t,q)}</b>${x.s?`<small>${gsHi(String(x.s),q)}</small>`:""}</span>${x.x?`<em>${x.x}</em>`:"<em></em>"}</button>`;
+function gsMark(){gsr.querySelectorAll(".gsi").forEach((b,i)=>{const on=i==gsel&&gsq.value.trim()!="";b.setAttribute("aria-selected",on);if(on)b.scrollIntoView({block:"nearest"})})}
+function gsGo(i){const x=GR[i];if(!x)return;gs.close();x.go()}
+function openGS(q){if(gs.open)return;document.querySelectorAll("dialog[open]").forEach(d=>d.close());gsq.value=q||"";gsRender();gs.showModal();setTimeout(()=>gsq.focus(),30)}
+gsq.addEventListener("input",gsRender);
+gsq.addEventListener("keydown",e=>{const n=GR.length;if(e.key=="ArrowDown"&&n){e.preventDefault();gsel=(gsel+1)%n;gsMark()}else if(e.key=="ArrowUp"&&n){e.preventDefault();gsel=(gsel-1+n)%n;gsMark()}else if(e.key=="Enter"){e.preventDefault();if(gsq.value.trim()&&n)gsGo(gsel)}});
+gs.addEventListener("click",e=>{if(e.target==gs||e.target.closest(".gsx")){gs.close();return}const r=e.target.closest(".gsi");if(r){gsGo(+r.dataset.i);return}const c=e.target.closest("[data-c]");if(c){gsq.value=c.dataset.c;gsRender();gsq.focus();return}
+ if(e.target.closest("[data-src]")){const v=gsq.value.trim();gs.close();$("#sRef").value=v;location.hash="source";return}
+ if(e.target.closest("[data-ask]")){const v=gsq.value.trim();gs.close();$("#aMsg").value="I am looking for: "+v;location.hash="contact"}});
+$("#hq").addEventListener("click",()=>openGS());$("#openSearch").addEventListener("click",()=>openGS());
+/* gallery: swipe the main photo on touch screens */
+{let sx=null;pd.addEventListener("touchstart",e=>{sx=e.target.closest(".gm")&&e.touches.length==1?e.touches[0].clientX:null},{passive:true});pd.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>45)gset(gi+(dx<0?1:-1))},{passive:true})}
 /* vault mosaic */
 {const V=[[1,"1513"],[24,"1496"],[23,"1545"],[18,"1456"],[20,"1446a"],[22,"1356"],[12,"1329"],[16,"1414"]];
  $("#vg").innerHTML=V.map(v=>{const w=W.find(x=>x.id==v[0]);return w?`<a class="vt" href="#watch-${w.id}"><span class="vi"><img alt="${esc(w.b+" "+w.m)}" loading="lazy" src="${U(v[1],700)}"></span><span class="vc"><b>${esc(w.b)}</b>${esc(w.m)}</span></a>`:""}).join("");
