@@ -32,4 +32,4 @@ The search field in the header (or `/`, or Ctrl/Cmd+K) opens one search over wat
 - `tools/build_live.py index.html out.html` makes the live copy: clean addresses (`/shop/`, `/rolex/`), absolute `/photos/` and `/brand/` paths, canonical link, no `noindex`.
 - The live host has a real folder with its own `index.html` for every page and article (about, shop, each brand, each journal article). Each is the live copy with that page's own title, canonical, description and share lines in the head. When the site changes, every one of those files is replaced, keeping its own head lines, not only the root `index.html`.
 - `photos/` and `brand/` are uploaded as they are.
-- Last pushed live: 21 December 2026 (photos, 3D hero, tear-down, dark theme, search).
+- Last pushed live: 21 December 2026 (photos, tear-down, dark theme, search, then the photograph hero slider).
