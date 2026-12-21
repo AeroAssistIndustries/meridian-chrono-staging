@@ -8,9 +8,10 @@ Home, Buy, Sell or trade, Source a watch, Authentication, Learn (journal and glo
 
 ## Photos and 3D
 
-- `photos/` holds the studio photographs (the DSC series, December 2026) in three sizes: `NNNN.webp` (2000 px, full-screen viewer), `NNNN-m.webp` (1100 px, cards and gallery) and `NNNN-t.webp` (320 px, thumbnails). `hero-N.webp` and `hero-N-m.webp` are the landscape and portrait hero slides; `s-*.webp` are page banners.
+- `photos/` holds the studio photographs (the DSC series, December 2026) in three sizes: `NNNN.webp` (2000 px, full-screen viewer), `NNNN-m.webp` (1100 px, cards and gallery) and `NNNN-t.webp` (320 px, thumbnails). `hero-N.webp` (2000 x 1500) and `hero-N-m.webp` (1200 x 900) are the hero slides, all 4:3; `s-*.webp` are page banners.
 - A watch in the `W` array with a `g` list (photo ids) is real stock: it gets the photo gallery and the full-screen viewer. Its `ph` is the card photo. The serial number on the Datejust card and tag in photo 1336 is blurred.
 - Watches without `g` are the earlier sample listings; their photos still load from Unsplash (the long `ph` ids).
+- Pictures keep one shape per use: product photos are square everywhere (cards, mosaic, gallery, collections), hero slides and journal pictures are 4:3, page banners are 21:8. Words sit beside or below pictures, never on them.
 - `photos/hero-1.webp` and `photos/seq/f00-f29.webp` are 3D renders (Blender, Cycles). The sequence plays with the scroll in the "Opened, measured, checked" band on the home page.
 
 ## Still to settle
