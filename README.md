@@ -12,7 +12,7 @@ Home, Buy, Sell or trade, Source a watch, Authentication, Learn (journal and glo
 - A watch in the `W` array with a `g` list (photo ids) is real stock: it gets the photo gallery and the full-screen viewer. Its `ph` is the card photo. The serial number on the Datejust card and tag in photo 1336 is blurred.
 - Watches without `g` are the earlier sample listings; their photos still load from Unsplash (the long `ph` ids).
 - Pictures keep one shape per use: product photos are square everywhere (cards, mosaic, gallery, collections), hero slides and journal pictures are 4:3, page banners are 21:8. Words sit beside or below pictures, never on them.
-- `photos/hero-1.webp` and `photos/seq/f00-f29.webp` are 3D renders (Blender, Cycles). The sequence plays with the scroll in the "Opened, measured, checked" band on the home page.
+- `photos/hero-1.webp` and `photos/seq/f00-f71.webp` are 3D renders (Blender, Cycles). The sequence plays by itself in the "Opened, measured, checked" band on the home page, with a stage bar to drag; it does not follow the scroll.
 
 ## Still to settle
 
@@ -21,3 +21,14 @@ Home, Buy, Sell or trade, Source a watch, Authentication, Learn (journal and glo
 - Forms do not send anywhere yet. Each one prepares the request text for the visitor to copy or send on Instagram.
 - Terms of use and Privacy policy are drafts and need legal review.
 - The page carries `<meta name="robots" content="noindex">` on staging. The live copy removes it.
+
+## Search
+
+The search field in the header (or `/`, or Ctrl/Cmd+K) opens one search over watches, brands, collections, pages, journal articles, the glossary and the questions. It tolerates typos and plurals. The index is built in the page from the same data the site shows, so new watches and articles are searchable without extra work.
+
+## Going live (meridianchrono.com)
+
+- `tools/build_live.py index.html out.html` makes the live copy: clean addresses (`/shop/`, `/rolex/`), absolute `/photos/` and `/brand/` paths, canonical link, no `noindex`.
+- The live host has a real folder with its own `index.html` for every page and article (about, shop, each brand, each journal article). Each is the live copy with that page's own title, canonical, description and share lines in the head. When the site changes, every one of those files is replaced, keeping its own head lines, not only the root `index.html`.
+- `photos/` and `brand/` are uploaded as they are.
+- Last pushed live: 21 December 2026 (photos, 3D hero, tear-down, dark theme, search).
