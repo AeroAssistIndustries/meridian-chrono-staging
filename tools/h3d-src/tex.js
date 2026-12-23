@@ -1,0 +1,123 @@
+import * as THREE from 'three';
+const TAU = Math.PI * 2;
+function cv(S, H = S) { const c = document.createElement('canvas'); c.width = S; c.height = H; return [c, c.getContext('2d')]; }
+function rng(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
+function tex(c, o = {}) {
+  const t = new THREE.CanvasTexture(c);
+  if (o.color) t.colorSpace = THREE.SRGBColorSpace;
+  if (o.repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(o.repeat[0], o.repeat[1]); }
+  t.anisotropy = o.aniso || 8; t.needsUpdate = true; return t;
+}
+// text along a circle, centred at angle a (0 = 12 o'clock, clockwise), reading from outside
+function arcText(g, str, R, a, size, font, spacing = 1.12, flip = false) {
+  g.save(); const fm = /^(\d+) (.*)$/.exec(font); g.font = fm ? `${fm[1]} ${size}px ${fm[2]}` : `${size}px ${font}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const ws = [...str].map(ch => g.measureText(ch).width * spacing), total = ws.reduce((x, y) => x + y, 0);
+  let ang = a - (flip ? -1 : 1) * total / R / 2;
+  [...str].forEach((ch, i) => {
+    const d = ws[i] / R; ang += (flip ? -1 : 1) * d / 2;
+    g.save(); g.rotate(flip ? ang - Math.PI : ang); g.translate(0, flip ? R : -R); g.fillText(ch, 0, 0); g.restore();
+    ang += (flip ? -1 : 1) * d / 2;
+  });
+  g.restore();
+}
+const SERIF = '"Cinzel","Trajan Pro",Georgia,"Times New Roman",serif';
+const SANS = 'Archivo,"Helvetica Neue",Arial,sans-serif';
+
+export function makeTextures() {
+  const T = {};
+  { // brushed: streaks along u
+    const [c, g] = cv(512, 512), r = rng(11); g.fillStyle = '#808080'; g.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 2600; i++) { const y = r() * 512, x = r() * 512, w = 60 + r() * 380, v = r(); g.fillStyle = `rgba(${v > .5 ? '255,255,255' : '0,0,0'},${.05 + r() * .12})`; g.fillRect(x, y, w, .6 + r() * 1.2); if (x + w > 512) g.fillRect(x - 512, y, w, 1); }
+    T.brushed = tex(c, { repeat: [3, 7] });
+  }
+  { // Geneva stripes
+    const [c, g] = cv(256, 256), r = rng(5);
+    for (let k = 0; k < 4; k++) { const gr = g.createLinearGradient(k * 64, 0, k * 64 + 64, 0); gr.addColorStop(0, '#5c5c5c'); gr.addColorStop(.45, '#f2f2f2'); gr.addColorStop(.55, '#ffffff'); gr.addColorStop(1, '#6a6a6a'); g.fillStyle = gr; g.fillRect(k * 64, 0, 64, 256); }
+    for (let i = 0; i < 1500; i++) { g.fillStyle = `rgba(0,0,0,${r() * .08})`; g.fillRect(r() * 256, r() * 256, 1, 8 + r() * 30); }
+    T.stripes = tex(c, { repeat: [1.6, 1.6], color: true }); T.stripes.rotation = .5;
+    T.stripes2 = tex(c, { repeat: [1.9, 1.9], color: true }); T.stripes2.rotation = -.35;
+  }
+  { // perlage
+    const [c, g] = cv(256, 256); g.fillStyle = '#9a9a9a'; g.fillRect(0, 0, 256, 256);
+    for (let y = -1; y < 9; y++) for (let x = -1; x < 9; x++) {
+      const cx = x * 32 + (y % 2 ? 16 : 0), cy = y * 28; const gr = g.createRadialGradient(cx - 5, cy - 5, 1, cx, cy, 22);
+      gr.addColorStop(0, '#ffffff'); gr.addColorStop(.55, '#b8b8b8'); gr.addColorStop(.9, '#6e6e6e'); gr.addColorStop(1, '#9a9a9a'); g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, 21, 0, TAU); g.fill();
+    }
+    T.perlage = tex(c, { repeat: [3.2, 3.6], color: true });
+  }
+  { // strap grain
+    const [c, g] = cv(256, 256), r = rng(3); g.fillStyle = '#808080'; g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 5000; i++) { const v = r(); g.fillStyle = `rgba(${v > .5 ? '255,255,255' : '0,0,0'},${r() * .22})`; g.beginPath(); g.arc(r() * 256, r() * 256, .6 + r() * 2.2, 0, TAU); g.fill(); }
+    T.grain = tex(c, { repeat: [5, 5] });
+  }
+  const polar = (S, draw) => { const [c, g] = cv(S, S); g.translate(S / 2, S / 2); draw(g, S / 2); return tex(c, { color: true, aniso: 16 }); };
+  // bezel insert scale, texture radius = 1.10
+  T.bezel = polar(2048, (g, R) => {
+    const k = R / 1.10, ink = '#e9cf95'; g.fillStyle = ink; g.strokeStyle = ink;
+    const nums = [[400, 9], [300, 12], [240, 15], [200, 18], [180, 20], [160, 22.5], [140, 25.7], [130, 27.7], [120, 30], [110, 32.7], [100, 36], [90, 40], [85, 42.35], [80, 45], [75, 48], [70, 51.4], [65, 55.4], [60, 60]];
+    nums.forEach(([n, s]) => { arcText(g, String(n), 1.036 * k, s / 60 * TAU, .058 * k, `600 ${SANS}`, 1.05); });
+    arcText(g, 'TACHYMETRE', 1.036 * k, 3.6 / 60 * TAU, .046 * k, SANS, 1.25);
+    for (let s = 7; s <= 60; s += .5) { const a = s / 60 * TAU, major = nums.some(n => Math.abs(n[1] - s) < .2); if (!major && s % 1) continue; g.save(); g.rotate(a); g.fillRect(-(major ? .006 : .003) * k, -1.082 * k, (major ? .012 : .006) * k, (major ? .02 : .012) * k); g.restore(); }
+  });
+  // chapter ring: minute track, texture radius 1.0
+  T.chapter = polar(2048, (g, R) => {
+    g.fillStyle = '#f4f1ea';
+    for (let i = 0; i < 300; i++) { const a = i / 300 * TAU, five = i % 25 === 0, one = i % 5 === 0; if (!one && i % 5 !== 0) { g.save(); g.rotate(a); g.globalAlpha = .55; g.fillRect(-.0012 * R, -.948 * R, .0024 * R, .014 * R); g.restore(); continue; } g.save(); g.rotate(a); g.globalAlpha = 1; g.fillRect(-(five ? .005 : .0028) * R, -.948 * R, (five ? .01 : .0056) * R, (five ? .05 : .034) * R); g.restore(); }
+    g.fillStyle = '#e9cf95';
+    for (let h = 1; h <= 12; h++) arcText(g, String(h * 5).padStart(2, '0'), .884 * R, h / 12 * TAU, .026 * R, `600 ${SANS}`, 1.1);
+  });
+  // sub-dials, texture radius .27
+  const sub = (labels, title) => polar(512, (g, R) => {
+    const k = R / .27; g.fillStyle = '#f4f1ea';
+    for (let i = 0; i < 60; i++) { const a = i / 60 * TAU, five = i % 5 === 0; g.save(); g.rotate(a); g.globalAlpha = five ? 1 : .6; g.fillRect(-(five ? .0035 : .0016) * k, -.246 * k, (five ? .007 : .0032) * k, (five ? .03 : .018) * k); g.restore(); }
+    g.fillStyle = '#e9cf95'; labels.forEach(([s, a]) => { g.save(); g.rotate(a); g.translate(0, -.193 * k); g.rotate(-a); g.font = `600 ${.04 * k}px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 0, 0); g.restore(); });
+  });
+  T.subMin = sub([['10', TAU / 3], ['20', TAU * 2 / 3], ['30', 0]]);
+  T.subSec = sub([['20', TAU / 3], ['40', TAU * 2 / 3], ['60', 0]]);
+  // barrel cover, texture radius .36
+  T.barrel = polar(1024, (g, R) => {
+    const k = R / .36; g.fillStyle = '#e9cf95';
+    arcText(g, 'MERIDIAN', .262 * k, 0, .062 * k, `600 ${SERIF}`, 1.22);
+    arcText(g, 'CHRONO GROUP', .262 * k, Math.PI, .034 * k, `500 ${SERIF}`, 1.3, true);
+    g.beginPath(); g.arc(.262 * k, 0, .008 * k, 0, TAU); g.arc(-.262 * k, 0, .008 * k, 0, TAU); g.fill();
+  });
+  // caseback engraving, texture radius 1.06
+  T.caseback = polar(2048, (g, R) => {
+    const k = R / 1.06; g.fillStyle = 'rgba(12,12,14,.82)';
+    arcText(g, 'MERIDIAN CHRONO GROUP', .905 * k, 0, .058 * k, `600 ${SERIF}`, 1.25);
+    arcText(g, 'FLYING TOURBILLON  ·  CHRONOGRAPH  ·  CONCEPT 01', .905 * k, Math.PI, .04 * k, `500 ${SANS}`, 1.3, true);
+  });
+  // rotor engraving, texture radius .9
+  T.rotor = polar(1024, (g, R) => {
+    const k = R / .9; g.fillStyle = 'rgba(40,24,4,.8)';
+    arcText(g, 'MERIDIAN  ·  CONCEPT 01  ·  AUTOMATIC', .81 * k, 0, .04 * k, `600 ${SERIF}`, 1.3);
+  });
+  return T;
+}
+
+// studio environment for reflections: dark room with softboxes
+export function studio(renderer) {
+  const s = new THREE.Scene();
+  const room = new THREE.Mesh(new THREE.BoxGeometry(40, 24, 40), new THREE.MeshBasicMaterial({ color: new THREE.Color(.05, .05, .056), side: THREE.BackSide }));
+  s.add(room);
+  const panel = (w, h, pos, col, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col[0] * k, col[1] * k, col[2] * k), side: THREE.DoubleSide })); m.position.set(...pos); m.lookAt(0, 0, 0); s.add(m); return m; };
+  panel(15, 9, [0, 11, 5], [1, .98, .95], 8.5);         // big top softbox
+  panel(2.6, 16, [-14, 2, 7], [1, .86, .66], 15);       // warm strip left
+  panel(2.6, 16, [14, 3, 4], [.78, .88, 1], 13);        // cool strip right
+  panel(1.1, 13, [-9, 1, 14], [1, .95, .86], 12);       // thin strip, front left
+  panel(1.1, 13, [10, 2, 13], [.9, .95, 1], 10);        // thin strip, front right
+  panel(20, 9, [0, 3, 19], [1, .97, .93], 1.3);         // broad front fill behind the camera
+  panel(12, 1.2, [0, -3, 17], [1, .95, .88], 6);        // thin front strip
+  panel(9, 6, [9, 7, -13], [1, .82, .6], 6);            // warm back kicker
+  panel(9, 6, [-10, 6, -13], [.75, .85, 1], 5);         // cool back kicker
+  panel(14, 9, [0, 1, -19], [.9, .93, 1], 1.4);         // back fill
+  panel(18, 10, [0, -11, 3], [.6, .6, .66], 1.2);       // floor bounce
+  panel(1.2, 1.2, [5, 6, 13], [1, 1, 1], 60);           // sparkles
+  panel(1, 1, [-7, 8, 9], [1, .95, .85], 55);
+  panel(.8, .8, [2, 9, -10], [1, .9, .75], 50);
+  panel(.8, .8, [-11, -2, 10], [.9, .95, 1], 40);
+  const pm = new THREE.PMREMGenerator(renderer);
+  const rt = pm.fromScene(s, 0.012);
+  pm.dispose(); s.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+  return rt.texture;
+}

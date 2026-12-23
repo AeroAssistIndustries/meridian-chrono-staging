@@ -33,3 +33,12 @@ The search field in the header (or `/`, or Ctrl/Cmd+K) opens one search over wat
 - The live host has a real folder with its own `index.html` for every page and article (about, shop, each brand, each journal article). Each is the live copy with that page's own title, canonical, description and share lines in the head. When the site changes, every one of those files is replaced, keeping its own head lines, not only the root `index.html`.
 - `photos/` and `brand/` are uploaded as they are.
 - Last pushed live: 21 December 2026 (photos, tear-down, dark theme, search, then the photograph hero slider).
+
+## 3D hero (staging only, 23 Dec 2026)
+
+The home page hero on staging is an interactive 3D concept watch ("Concept 01", an original open-worked flying tourbillon chronograph, 165 modelled components). It replaces the photo slider on the home view; the slider code is still in `index.html` and runs if the `#h3` section is removed. The live site still has the photo slider.
+
+- `h3d/hero3d.js`: the bundled module (three.js included, about 160 KB compressed), loaded only when the hero is on screen.
+- `tools/h3d-src/`: source (`watch.js` model, `tex.js` textures and studio lighting, `geo.js` geometry helpers, `main.js` controller). Build: `npx esbuild main.js --bundle --format=esm --minify --outfile=../../h3d/hero3d.js` with `three` installed.
+- `photos/hero3d.webp`, `photos/hero3d-m.webp`: poster shown until the 3D starts, and kept if WebGL is unavailable.
+- Going live needs `h3d/hero3d.js` and the two poster files uploaded as well as the 48 page files.
