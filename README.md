@@ -52,3 +52,16 @@ Two families only: Cinzel for every h1 and h2 and for display figures, Archivo f
 ## Live deploy, 23 Dec 2026 (local) / 24 Dec UTC
 
 meridianchrono.com now carries the 3D hero, the live 3D inspection section with both watches, and the two-font type system. Uploaded: all 48 page files (each keeps its own title, description, canonical and Open Graph lines), `h3d/hero3d.js`, and `photos/hero3d.webp`, `hero3d-m.webp`, `classic3d.webp`. Backup of the previous pages on the host, outside the web root: `site-backups/meridianchrono-before-3d-hero-20261223.zip`. `.htaccess`, `sitemap.xml`, `robots.txt` and `404.html` were not changed. The old `photos/seq` frames and unused slider images are still on the host.
+
+## Polish and QA round (24 Dec 2026, staging only)
+
+- Light theme: shop card status badges use a darker gold (`#7a5f2c`, was `#a5854a`) and the header search pill stays readable over the dark hero. Contrast scan: 0 failures in both themes (was 74 in light).
+- Search dialog and the journal anatomy diagram: group wrappers marked `role="presentation"`, diagram is `role="group"` (clears the two remaining structure findings).
+- Search: everyday words now map to what the site has (refund, exchange, location, address, hours, showroom, crypto, financing, payment); more filler words ignored.
+- Glossary: 10 movement terms added (tourbillon, rotor, mainspring, escapement, bridge, mainplate, gear train, column wheel, skeleton dial, jewels), 42 in total.
+- Questions: "How do delivery and returns work?" added, using the sentence already on every watch page.
+- Shop toolbar: grid-size buttons sit side by side (the `.vt` class was shared with the video tiles and stacked them), link aligned with them; dial label no longer clipped on phones.
+- Hero on phones: the "Drag to turn / tap a part" hint sits in the top-right corner, clear of the strap.
+- Footer (desktop): bottom row sits above the floating Concierge button.
+- 3D engine (`hero3d.js?v=4`): slow-device step-down starts below about 28 fps (was 24) and can lower the render resolution in two further steps, also on screens with pixel ratio 1.
+- Not pushed to meridianchrono.com.

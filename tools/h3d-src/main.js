@@ -70,7 +70,7 @@ export async function mount(el, opts = {}) {
   let last = 0;
   function frame(now, force) {
     const raw = force ? 0 : Math.max(0, (now - last) / 1000 || 0), dt = Math.min(.05, raw); last = Math.max(last, now); size();
-    if (raw > 0 && raw < .5) { slow.n++; slow.ema += (raw - slow.ema) * .05; if (slow.n > 120 && slow.ema > .042 && slow.lvl < 2) { slow.lvl++; slow.n = 0; if (slow.lvl === 1 && glow) { glow.remove(); glow = gctx = null; } else { pr = Math.max(1, pr * .7); st.w = -1; size(); } } }
+    if (raw > 0 && raw < .5) { slow.n++; slow.ema += (raw - slow.ema) * .05; if (slow.n > 120 && slow.ema > .036 && slow.lvl < 3) { slow.lvl++; slow.n = 0; if (slow.lvl === 1 && glow) { glow.remove(); glow = gctx = null; } else { pr = Math.max(.62, pr * .76); st.w = -1; size(); } } }
     if (st.auto && !force) {
       st.t = (st.t + dt) % KEYS[KEYS.length - 1][0];
       let i = 0; while (i < KEYS.length - 2 && st.t > KEYS[i + 1][0]) i++;
