@@ -63,7 +63,7 @@ meridianchrono.com now carries the 3D hero, the live 3D inspection section with 
 - Shop toolbar: grid-size buttons sit side by side (the `.vt` class was shared with the video tiles and stacked them), link aligned with them; dial label no longer clipped on phones.
 - Hero on phones: the "Drag to turn / tap a part" hint sits in the top-right corner, clear of the strap.
 - Footer (desktop): bottom row sits above the floating Concierge button.
-- 3D engine (`hero3d.js?v=4`, 635,068 B): the slow-device step-down ignores one-off stutters (frames over 100 ms count only when 8 or more come in a row), needs 180 slow frames under about 24 fps, and never renders below the screen's own resolution on pixel-ratio-1 screens. An earlier version of this round lowered resolution to 62% and looked soft on the owner's PC (Intel UHD) for no speed gain; steady speed there is 58-60 fps at full resolution.
+- 3D engine (`hero3d.js?v=4`, 635,069 B): the slow-device step-down ignores one-off stutters (frames over 100 ms count only when more than 40 come in a row), needs 180 slow frames under about 24 fps, and never renders below the screen's own resolution on pixel-ratio-1 screens. An earlier version of this round lowered resolution to 62% and looked soft on the owner's PC (Intel UHD) for no speed gain; steady speed there is 58-60 fps at full resolution.
 
 ## Live deploy, 24 Dec 2026
 
