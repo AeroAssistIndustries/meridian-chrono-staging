@@ -9,13 +9,13 @@ export const CASES = {
   black: { name: 'Black', p: [.035, .035, .04], b: [.03, .03, .034], a: [1, .74, .32], rough: .09 },
 };
 export const DIALS = {
-  black: { name: 'Black', c: [.012, .012, .014] },
-  blue: { name: 'Blue', c: [.008, .03, .115] },
-  green: { name: 'Green', c: [.006, .055, .03] },
-  burgundy: { name: 'Burgundy', c: [.09, .006, .015] },
+  black: { name: 'Black', c: [.012, .012, .014], s: [.035, .035, .04] },
+  blue: { name: 'Blue', c: [.008, .03, .115], s: [.018, .065, .26] },
+  green: { name: 'Green', c: [.006, .055, .03], s: [.012, .11, .058] },
+  burgundy: { name: 'Burgundy', c: [.09, .006, .015], s: [.2, .012, .03] },
 };
 
-export function createWatch(T) {
+export function createWatch(T, model = 'concept') {
   const S = o => new THREE.MeshStandardMaterial(o), P = o => new THREE.MeshPhysicalMaterial(o);
   const M = {
     caseP: S({ color: rgb(.84, .85, .88), metalness: 1, roughness: .045 }),
@@ -30,6 +30,7 @@ export function createWatch(T) {
     blue: S({ color: rgb(.03, .10, .55), metalness: 1, roughness: .1 }),
     ruby: P({ color: rgb(.72, .02, .08), metalness: 0, roughness: .05, clearcoat: 1, emissive: rgb(.3, 0, .03) }),
     dial: P({ color: rgb(.012, .012, .014), metalness: .4, roughness: .22, clearcoat: 1, clearcoatRoughness: .03 }),
+    sun: P({ color: rgb(.035, .035, .04), metalness: .82, roughness: .3, map: T.sun, clearcoat: 1, clearcoatRoughness: .05 }),
     ceramic: P({ color: rgb(.012, .012, .014), metalness: .2, roughness: .06, clearcoat: 1, clearcoatRoughness: .015 }),
     lume: S({ color: rgb(.92, .93, .86), metalness: 0, roughness: .55, emissive: rgb(.10, .12, .09) }),
     red: S({ color: rgb(.72, .04, .03), metalness: .2, roughness: .35 }),
@@ -39,7 +40,8 @@ export function createWatch(T) {
     glass: P({ color: 0x000000, metalness: 0, roughness: 0, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: .95, emissive: rgb(.004, .006, .010) }),
     glassEdge: P({ color: 0x000000, metalness: 0, roughness: .15, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: 3, emissive: rgb(.03, .04, .05), side: THREE.DoubleSide }),
   };
-  const ink = t => new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const INKS = [];
+  const ink = t => { const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); INKS.push(m); return m; };
   const root = new THREE.Group(), parts = [], byId = {};
   let count = 0;
   function part(id, name, short, desc, z1, d, R = 1, anchor = [0, 0]) {
@@ -57,9 +59,9 @@ export function createWatch(T) {
   function jewel(g, x, y, z, back = false, s = 1) { const n = grp(g, x, y, z); n.scale.setScalar(s); if (back) n.rotation.x = Math.PI; add(n, gChaton, M.gold); add(n, gRuby, M.ruby, 0, 0, .008); return n; }
   const cw = a => [Math.sin(a), Math.cos(a)]; // clockwise from 12
 
-  // ---------- case ----------
-  {
-    const g = part('case', 'Case', 'Case', 'Carries the movement and seals it. Brushed flanks, polished bevels, screw-down crown and two chronograph pushers.', 0, 1, 1.15);
+  const H = {};
+  function mkCase(z1, d, pushers, desc) {
+    const g = part('case', 'Case', 'Case', desc, z1, d, 1.15);
     add(g, lathe([[1.125, -.385], [1.125, .045]], { segs: 160 }), M.caseB);
     add(g, lathe([[.945, -.46], [1.05, -.46], [1.125, -.385]], { segs: 160 }), M.caseP, 0, 0, 0, true);
     add(g, lathe([[1.125, .045], [1.09, .12], [.945, .12], [.945, -.46]], { segs: 160 }), M.caseP, 0, 0, 0, true);
@@ -76,23 +78,54 @@ export function createWatch(T) {
     add(cr, ring(0, .13, .21, .235, .02, { segs: 40 }), M.caseP, 0, 0, 0, true);
     add(cr, ring(.07, .1, .234, .24, 0, { segs: 40 }), M.accent, 0, 0, 0, true);
     byId.case.push = [];
-    for (const a of [.56, -.56]) {
+    for (const a of pushers ? [.56, -.56] : []) {
       const p = grp(g, 1.115 * Math.cos(a), 1.115 * Math.sin(a), -.17); p.rotation.set(0, Math.PI / 2, a, 'ZYX'); p.userData.a = a; byId.case.push.push(p);
       add(p, ring(0, .088, 0, .045, .01, { segs: 32 }), M.caseP); add(p, ring(0, .052, .045, .1, 0, { segs: 24 }), M.steel, 0, 0, 0, true); add(p, ring(0, .082, .1, .165, .016, { segs: 32 }), M.caseP);
     }
   }
+  function mkCrystal(z1, d) {
+    const g = part('crystal', 'Sapphire crystal', 'Crystal', 'Domed sapphire, the second-hardest transparent material after diamond, so it shrugs off daily scratches.', z1, d, 1.0);
+    const m = add(g, lathe([[.955, .236], [.9, .262], [.75, .288], [.5, .305], [.25, .312], [0, .314]], { segs: 96, smooth: true }), M.glass); m.renderOrder = 10;
+    add(g, lathe([[.953, .16], [.953, .236]], { segs: 96 }), M.glassEdge, 0, 0, 0, true).renderOrder = 10;
+  }
+  function mkRotor(z1, d, tex) {
+    const g = part('rotor', 'Winding rotor', 'Rotor', 'A weighted half-disc that swings as your wrist moves and winds the mainspring, so the watch never needs a battery.', z1, d, .9);
+    const r = grp(g); H.rotor = r;
+    const web = sector(.12, .75, 0, Math.PI, THREE.Shape); [[.1, Math.PI / 3 - .05], [Math.PI / 3 + .05, TAU / 3 - .05], [TAU / 3 + .05, Math.PI - .1]].forEach(([a0, a1]) => web.holes.push(sector(.22, .64, a0, a1)));
+    add(r, ext(web, .022, { z: -.4, bevel: .005 }), M.goldB);
+    add(r, ext(sector(.745, .885, 0, Math.PI, THREE.Shape), .078, { z: -.428, bevel: .012, curve: 48 }), M.gold);
+    add(r, annulus(.75, -.4285, .88, -.4285, .9, { back: true, segs: 96 }), ink(tex), 0, 0, 0, true).renderOrder = 2;
+    add(r, ring(0, .135, -.43, -.375, .01, { segs: 40 }), M.steel); add(r, ring(.05, .1, -.434, -.43, 0, { segs: 32 }), M.dark, 0, 0, 0, true); screw(r, .04, 0, 0, -.432, M.blue, true);
+  }
+  function mkBack(z1, d, tex, desc) {
+    const g = part('back', 'Sapphire case back', 'Case back', desc, z1, d, 1.1);
+    add(g, lathe(ringProf(.76, 1.05, -.56, -.46, .012), { segs: 160 }), M.caseB);
+    add(g, annulus(.77, -.5612, 1.04, -.5612, 1.06, { back: true, segs: 160 }), ink(tex), 0, 0, 0, true).renderOrder = 2;
+    for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + .39; screw(g, .028, .995 * Math.cos(a), .995 * Math.sin(a), -.556, M.caseP, true, a); }
+    add(g, lathe([[0, -.5], [.76, -.5]], { segs: 96 }), M.glass).renderOrder = 10;
+  }
+  function mkStrap() {
+    const g = part('strap', 'Strap', 'Strap', 'Fitted between the lugs on quick-release spring bars.', 0, .1, 1.2); byId.strap.halves = [];
+    const basis = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0));
+    for (const sy of [1, -1]) {
+      const top = [], bot = [], N = 26;
+      for (let i = 0; i <= N; i++) { const f = i / N * 1.15; top.push([sy * (1.2 + 1.75 * Math.sin(f)), -1.87 + 1.75 * Math.cos(f)]); bot.push([sy * (1.2 + 1.62 * Math.sin(f)), -1.87 + 1.62 * Math.cos(f)]); }
+      const geo = ext(poly([...top, ...bot.reverse()]), 1.14, { bevel: .025, bs: 3 }); geo.applyMatrix4(basis);
+      const h = grp(g); add(h, geo, M.strap, -.57, 0, 0); byId.strap.halves.push([h, sy]);
+      const NS = 20, im = new THREE.InstancedMesh(new THREE.BoxGeometry(.014, .05, .01), M.stitch, NS * 2), o = new THREE.Object3D();
+      for (let i = 0; i < NS; i++) for (const sx of [1, -1]) { const f = .07 + i / NS * 1.05; o.position.set(sx * .5, sy * (1.2 + 1.752 * Math.sin(f)), -1.87 + 1.752 * Math.cos(f)); o.rotation.set(-sy * f, 0, 0); o.updateMatrix(); im.setMatrixAt(i * 2 + (sx > 0 ? 0 : 1), o.matrix); }
+      h.add(im);
+    }
+  }
+
+  function buildConcept() {
+  mkCase(0, 1, true, 'Carries the movement and seals it. Brushed flanks, polished bevels, screw-down crown and two chronograph pushers.');
   // ---------- bezel ----------
   {
     const g = part('bezel', 'Tachymeter bezel', 'Bezel', 'A polished ring with a ceramic-style insert. The scale turns the chronograph into a speed gauge.', 3.45, .12, 1.15);
     add(g, lathe([[.955, .12], [1.10, .12], [1.118, .14], [1.118, .185], [1.095, .212], [.985, .262], [.955, .262], [.955, .12]], { segs: 200 }), M.caseP);
     add(g, annulus(.992, .2603, 1.088, .2167, 1.1, { segs: 200 }), M.ceramic);
     const t = add(g, annulus(.992, .2618, 1.088, .2182, 1.1, { segs: 200 }), ink(T.bezel), 0, 0, 0, true); t.renderOrder = 2;
-  }
-  // ---------- crystal ----------
-  {
-    const g = part('crystal', 'Sapphire crystal', 'Crystal', 'Domed sapphire, the second-hardest transparent material after diamond, so it shrugs off daily scratches.', 3.9, 0, 1.0);
-    const m = add(g, lathe([[.955, .236], [.9, .262], [.75, .288], [.5, .305], [.25, .312], [0, .314]], { segs: 96, smooth: true }), M.glass); m.renderOrder = 10;
-    add(g, lathe([[.953, .16], [.953, .236]], { segs: 96 }), M.glassEdge, 0, 0, 0, true).renderOrder = 10;
   }
   // ---------- dial ring ----------
   {
@@ -113,7 +146,6 @@ export function createWatch(T) {
     }
   }
   // ---------- hands ----------
-  const H = {};
   {
     const g = part('hands', 'Hands', 'Hands', 'Open-worked hour and minute hands with luminous tips, a central chronograph seconds hand and two counter hands.', 3.0, .26, .9);
     const mk = (z, outer, hole, lume) => { const n = grp(g, 0, 0, z); add(n, ext(poly(outer, [hole]), .014, { bevel: .004 }), M.accent); add(n, ext(poly(lume), .004, { z: .014 }), M.lume, 0, 0, 0, true); return n; };
@@ -201,39 +233,93 @@ export function createWatch(T) {
     jewel(g, 0, Tc[1], -.298, true, 1.1); screw(g, .03, -.47, Tc[1], -.292, M.blue, true, .5); screw(g, .03, .47, Tc[1], -.292, M.blue, true, 1.4);
     add(g, ring(.06, .13, -.335, -.3, .006, { segs: 40 }), M.steel);
   }
-  // ---------- rotor ----------
-  {
-    const g = part('rotor', 'Winding rotor', 'Rotor', 'A weighted half-disc that swings as your wrist moves and winds the mainspring, so the watch never needs a battery.', -1.4, .2, .9);
-    const r = grp(g); H.rotor = r;
-    const web = sector(.12, .75, 0, Math.PI, THREE.Shape); [[.1, Math.PI / 3 - .05], [Math.PI / 3 + .05, TAU / 3 - .05], [TAU / 3 + .05, Math.PI - .1]].forEach(([a0, a1]) => web.holes.push(sector(.22, .64, a0, a1)));
-    add(r, ext(web, .022, { z: -.4, bevel: .005 }), M.goldB);
-    add(r, ext(sector(.745, .885, 0, Math.PI, THREE.Shape), .078, { z: -.428, bevel: .012, curve: 48 }), M.gold);
-    add(r, annulus(.75, -.4285, .88, -.4285, .9, { back: true, segs: 96 }), ink(T.rotor), 0, 0, 0, true).renderOrder = 2;
-    add(r, ring(0, .135, -.43, -.375, .01, { segs: 40 }), M.steel); add(r, ring(.05, .1, -.434, -.43, 0, { segs: 32 }), M.dark, 0, 0, 0, true); screw(r, .04, 0, 0, -.432, M.blue, true);
+  mkCrystal(3.9, 0); mkRotor(-1.4, .2, T.rotor); mkBack(-1.95, 0, T.caseback, 'Eight screws and a second sapphire window, so the rotor and bridges can be seen from behind.'); mkStrap();
   }
-  // ---------- case back ----------
-  {
-    const g = part('back', 'Sapphire case back', 'Case back', 'Eight screws and a second sapphire window, so the rotor and bridges can be seen from behind.', -1.95, 0, 1.1);
-    add(g, lathe(ringProf(.76, 1.05, -.56, -.46, .012), { segs: 160 }), M.caseB);
-    add(g, annulus(.77, -.5612, 1.04, -.5612, 1.06, { back: true, segs: 160 }), ink(T.caseback), 0, 0, 0, true).renderOrder = 2;
-    for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + .39; screw(g, .028, .995 * Math.cos(a), .995 * Math.sin(a), -.556, M.caseP, true, a); }
-    add(g, lathe([[0, -.5], [.76, -.5]], { segs: 96 }), M.glass).renderOrder = 10;
-  }
-  // ---------- strap ----------
-  {
-    const g = part('strap', 'Strap', 'Strap', 'Fitted between the lugs on quick-release spring bars.', 0, .1, 1.2); byId.strap.halves = [];
-    const basis = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0));
-    for (const sy of [1, -1]) {
-      const top = [], bot = [], N = 26;
-      for (let i = 0; i <= N; i++) { const f = i / N * 1.15; top.push([sy * (1.2 + 1.75 * Math.sin(f)), -1.87 + 1.75 * Math.cos(f)]); bot.push([sy * (1.2 + 1.62 * Math.sin(f)), -1.87 + 1.62 * Math.cos(f)]); }
-      const geo = ext(poly([...top, ...bot.reverse()]), 1.14, { bevel: .025, bs: 3 }); geo.applyMatrix4(basis);
-      const h = grp(g); add(h, geo, M.strap, -.57, 0, 0); byId.strap.halves.push([h, sy]);
-      const NS = 20, im = new THREE.InstancedMesh(new THREE.BoxGeometry(.014, .05, .01), M.stitch, NS * 2), o = new THREE.Object3D();
-      for (let i = 0; i < NS; i++) for (const sx of [1, -1]) { const f = .07 + i / NS * 1.05; o.position.set(sx * .5, sy * (1.2 + 1.752 * Math.sin(f)), -1.87 + 1.752 * Math.cos(f)); o.rotation.set(-sy * f, 0, 0); o.updateMatrix(); im.setMatrixAt(i * 2 + (sx > 0 ? 0 : 1), o.matrix); }
-      h.add(im);
+  // ================= Classic automatic =================
+  function buildClassic() {
+    mkCase(1.5, 1, false, 'Brushed flanks, mirror-polished bevels and a screw-down crown. It carries the movement and keeps water and dust out.');
+    { // bezel
+      const g = part('bezel', 'Polished bezel', 'Bezel', 'A mirror-polished ring that locks the crystal in place and frames the dial.', 3.55, .12, 1.15);
+      add(g, lathe([[.955, .12], [1.10, .12], [1.118, .14], [1.118, .178]], { segs: 200 }), M.caseP);
+      add(g, lathe([[1.118, .178], [1.108, .208], [1.08, .236], [1.04, .254], [.99, .262]], { segs: 200, smooth: true }), M.caseP, 0, 0, 0, true);
+      add(g, lathe([[.99, .262], [.955, .262], [.955, .12]], { segs: 200 }), M.caseP, 0, 0, 0, true);
+      add(g, ring(1.085, 1.122, .146, .172, .004, { segs: 200 }), M.accent);
     }
+    { // dial
+      const g = part('dial', 'Sunburst dial', 'Dial', 'Brushed outward from the centre so it catches light like a sunburst, with applied markers and a date at three.', 2.45, .4, 1.0);
+      add(g, ring(0, .945, .03, .058, .004, { segs: 128 }), M.dial);
+      add(g, annulus(.0001, .0584, .94, .0584, .94, { segs: 128 }), M.sun, 0, 0, 0, true);
+      add(g, annulus(.0001, .0592, .94, .0592, .94, { segs: 128 }), ink(T.dialPrint), 0, 0, 0, true).renderOrder = 2;
+      for (let h = 0; h < 12; h++) {
+        if (h === 3) continue;
+        const n = grp(g); n.rotation.z = -h / 12 * TAU;
+        for (const dx of h === 0 ? [-.036, .036] : [0]) {
+          const w = h % 3 === 0 ? .058 : .046;
+          add(n, ext(poly([[dx - w / 2, .63], [dx + w / 2, .63], [dx + w / 2, .86], [dx - w / 2, .86]]), .042, { z: .058, bevel: .013, bs: 1 }), M.accent);
+          add(n, ext(poly([[dx - .007, .66], [dx + .007, .66], [dx + .007, .83], [dx - .007, .83]]), .003, { z: .1 }), M.lume, 0, 0, 0, true);
+        }
+      }
+      add(g, ext(poly([[.585, -.085], [.815, -.085], [.815, .085], [.585, .085]], [[[.605, -.065], [.795, -.065], [.795, .065], [.605, .065]]]), .022, { z: .058, bevel: .006 }), M.accent);
+      add(g, new THREE.PlaneGeometry(.19, .13), new THREE.MeshStandardMaterial({ map: T.date, roughness: .55, metalness: 0 }), .70, 0, .0605, true);
+      const k = .0042, cr = [[183.5, 41.5], [179, 25], [188.5, 32.5], [194, 20], [200, 30.5], [206, 20], [211.5, 32.5], [221, 25], [216.5, 41.5]].map(([x, y]) => [(x - 200) * k, (31 - y) * k]);
+      const lg = grp(g, 0, .5, .058);
+      add(lg, ext(poly(cr), .02, { bevel: .005 }), M.accent); add(lg, ext(poly([[-17 * k, -13 * k], [17 * k, -13 * k], [17 * k, -18 * k], [-17 * k, -18 * k]]), .02, { bevel: .004 }), M.accent, 0, 0, 0, true); add(lg, new THREE.SphereGeometry(2.4 * k, 12, 8), M.accent, 0, 13.5 * k, .012, true);
+    }
+    { // hands
+      const g = part('hands', 'Hands', 'Hands', 'Faceted dauphine hands for the hours and minutes, and a blued seconds hand that sweeps round without ticking.', 3.0, .26, .9);
+      const mk = (z, L, w, t) => { const n = grp(g, 0, 0, z); add(n, ext(poly([[0, -t], [w, 0], [0, L], [-w, 0]]), .018, { bevel: .0085, bs: 1 }), M.accent); add(n, ext(poly([[-.011, .1], [.011, .1], [0, L * .78]]), .003, { z: .018 }), M.lume, 0, 0, 0, true); return n; };
+      H.h = mk(.122, .5, .052, .13); H.m = mk(.143, .82, .042, .16);
+      H.sec = grp(g, 0, 0, .165);
+      add(H.sec, ext(poly([[-.0065, -.26], [.0065, -.26], [.003, .87], [-.003, .87]]), .008, {}), M.blue);
+      add(H.sec, ext(circShape(0, -.2, .04, [circPath(0, -.2, .022)]), .008, {}), M.blue, 0, 0, 0, true);
+      add(g, ring(0, .045, .115, .182, .01, { segs: 32 }), M.accent);
+    }
+    const BR = [-.38, .30], W1 = [0, 0], W3 = [.34, .14], W4 = [.40, -.26], ES = [.12, -.50], BL = [-.34, -.38];
+    { // mainplate
+      const g = part('plate', 'Mainplate', 'Mainplate', 'The base of the movement. Every wheel and bridge is located on it by steel pins and ruby jewels.', 0, .9, .98);
+      add(g, ext(circShape(0, 0, .9, [circPath(BL[0], BL[1], .2), circPath(.62, .5, .07), circPath(-.62, -.02, .06), circPath(.1, .66, .06)]), .06, { z: -.14, bevel: .009, curve: 40 }), M.plate);
+      add(g, ring(.9, .938, -.14, -.075, .006, { segs: 160 }), M.gold);
+      add(g, ring(.70, .81, -.082, -.07, .003, { segs: 120 }), M.goldB);
+      for (let i = 0; i < 5; i++) { const a = i / 5 * TAU + .5; screw(g, .03, .6 * Math.cos(a), .6 * Math.sin(a), -.082, M.blue, false, a); }
+      for (const p of [W1, W3, W4, BR]) jewel(g, p[0], p[1], -.084, false, .9);
+    }
+    { // gear train + balance
+      const g = part('train', 'Gear train and balance', 'Gear train', 'The mainspring barrel drives four wheels down to the escapement, where the balance wheel swings back and forth to keep the time.', -.6, .75, .95);
+      const b = grp(g, BR[0], BR[1], 0); H.barrel = b;
+      add(b, ext(gearShape(.3, .32, 70, [circPath(0, 0, .04)]), .03, { z: -.215, bevel: .003 }), M.goldB);
+      add(b, ring(.04, .285, -.235, -.185, .006, { segs: 80 }), M.goldB);
+      add(b, ext(circShape(0, 0, .285, [...windows(.06, .19, 5, .03), circPath(0, 0, .035)]), .012, { z: -.248, bevel: .003 }), M.gold);
+      add(b, spiralTube(.05, .18, 5, .007, -.225), M.blue);
+      const wh = (key, p, r, n, k, z, mat) => { const w = grp(g, p[0], p[1], z); add(w, ext(wheelShape(r, r * 1.065, n, k), .02, { bevel: .003 }), mat); add(w, ext(gearShape(r * .14, r * .22, 10), .05, { z: -.02 }), M.steel, 0, 0, 0, true); H[key] = w; };
+      wh('w1', W1, .24, 72, 5, -.215, M.gold); wh('w2', W3, .19, 60, 5, -.19, M.goldB); wh('w3', W4, .15, 50, 4, -.215, M.gold);
+      const e = grp(g, ES[0], ES[1], -.2); H.esc = e; add(e, ext(gearShape(.055, .085, 15, [circPath(0, 0, .015)]), .01, {}), M.steel);
+      add(g, ext(stadium(ES[0] - .09, ES[1] + .03, BL[0] + .2, BL[1] - .03, .02), .008, { z: -.2 }), M.steel);
+      const bal = grp(g, BL[0], BL[1], -.2); H.bal = bal;
+      add(bal, ring(.215, .25, -.016, .014, .005, { segs: 80 }), M.gold);
+      for (const a of [0, Math.PI / 2]) add(bal, ext(stadium(-.218 * Math.cos(a), -.218 * Math.sin(a), .218 * Math.cos(a), .218 * Math.sin(a), .024), .012, { z: -.007, bevel: .003 }), M.gold, 0, 0, 0, a > 0);
+      const gw = new THREE.SphereGeometry(.015, 10, 8); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + .39; add(bal, gw, M.gold, .254 * Math.cos(a), .254 * Math.sin(a), 0); }
+      add(g, spiralTube(.025, .15, 7, .0026, -.232).translate(BL[0], BL[1], 0), M.blue);
+    }
+    { // bridges
+      const g = part('bridges', 'Bridges', 'Bridges', 'Rhodium-finished bridges, striped by hand, hold each wheel in a ruby jewel. Blued screws fasten them down.', -1.2, .5, .95);
+      const s = new THREE.Shape(); s.absarc(0, 0, .88, -.82, Math.PI + .3, false); s.lineTo(-.16, -.02); s.lineTo(.06, -.2); s.closePath();
+      [circPath(.1, .62, .075), circPath(.62, .2, .06), circPath(-.66, -.02, .05), circPath(.5, .5, .045)].forEach(h => s.holes.push(h));
+      add(g, ext(s, .055, { z: -.3, bevel: .011, curve: 48 }), M.bridgeBack);
+      add(g, ext(gearShape(.2, .214, 60, [circPath(0, 0, .03)]), .016, { z: -.322, bevel: .003 }), M.steel, BR[0], BR[1], 0); screw(g, .045, BR[0], BR[1], -.324, M.blue, true, .6);
+      add(g, ext(gearShape(.11, .122, 34, [circPath(0, 0, .025)]), .016, { z: -.322, bevel: .003 }), M.steel, -.02, .7, 0); screw(g, .03, -.02, .7, -.324, M.blue, true, 1.2);
+      for (const p of [W1, W3, W4]) jewel(g, p[0], p[1], -.298, true, 1.15);
+      for (const a of [-.6, .1, .85, 1.6, 2.35, 3.2]) screw(g, .034, .79 * Math.cos(a), .79 * Math.sin(a), -.29, M.blue, true, a * 2);
+      add(g, ext(stadium(-.78, -.46, BL[0], BL[1], .13, [circPath(BL[0], BL[1], .024)]), .05, { z: -.3, bevel: .012 }), M.bridgeBack);
+      add(g, ext(circShape(BL[0], BL[1], .1, [circPath(BL[0], BL[1], .024)]), .054, { z: -.302, bevel: .012 }), M.bridgeBack, 0, 0, 0, true);
+      jewel(g, BL[0], BL[1], -.3, true, 1.2); screw(g, .034, -.74, -.45, -.292, M.blue, true, .4);
+      add(g, ext(poly([[BL[0] - .012, BL[1]], [BL[0] + .012, BL[1]], [BL[0] + .2, BL[1] - .16], [BL[0] + .18, BL[1] - .18]]), .008, { z: -.312 }), M.blue);
+      add(g, ext(stadium(.0, -.66, .34, -.5, .1, [circPath(ES[0], ES[1] - .02, .02)]), .045, { z: -.3, bevel: .01 }), M.bridgeBack);
+      jewel(g, ES[0], ES[1] - .02, -.298, true, .9); screw(g, .028, .31, -.51, -.292, M.blue, true, 2);
+    }
+    mkCrystal(4.1, 0); mkRotor(-1.9, .2, T.rotorC); mkBack(-2.5, 0, T.casebackC, 'Eight screws and a sapphire window, so the rotor and the striped bridges can be seen from behind.'); mkStrap();
   }
 
+  (model === 'classic' ? buildClassic : buildConcept)();
   const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
   let zc = 0;
   function setExplode(e) {
@@ -255,17 +341,18 @@ export function createWatch(T) {
   function tick(now, date, spin = 0) {
     const t = (now - t0) / 1000, d = date || new Date();
     const s = d.getSeconds() + d.getMilliseconds() / 1000, m = d.getMinutes() + s / 60, h = (d.getHours() % 12) + m / 60;
-    H.h.rotation.z = -h / 12 * TAU; H.m.rotation.z = -m / 60 * TAU; H.sec.rotation.z = -s / 60 * TAU;
-    H.s.rotation.z = -((t % 60) / 60) * TAU; H.min.rotation.z = -((t / 60) % 30) / 30 * TAU;
-    H.cage.rotation.z = -t * TAU / 24; H.bal.rotation.z = Math.sin(t * TAU * 2.5) * 1.7; H.esc.rotation.z = t * 2.6;
-    H.barrel.rotation.z = t * .02; H.w1.rotation.z = -t * .05; H.w2.rotation.z = t * .16; H.w3.rotation.z = t * .16; H.w4.rotation.z = -t * .4; H.w5.rotation.z = -t * .45; H.w6.rotation.z = -t * .6; H.w7.rotation.z = t * .7;
+    const R = (k, v) => { if (H[k]) H[k].rotation.z = v; };
+    R('h', -h / 12 * TAU); R('m', -m / 60 * TAU); R('sec', -s / 60 * TAU); R('s', -((t % 60) / 60) * TAU); R('min', -((t / 60) % 30) / 30 * TAU);
+    R('cage', -t * TAU / 24); R('bal', Math.sin(t * TAU * 2.5) * 1.7); R('esc', t * 2.6);
+    R('barrel', t * .02); R('w1', -t * .05); R('w2', t * .16); R('w3', t * .16); R('w4', -t * .4); R('w5', -t * .45); R('w6', -t * .6); R('w7', t * .7);
     H.rotor.rotation.z = spin;
   }
   function tint(mat, c, k) { mat.color.lerp(rgb(c[0], c[1], c[2]), k); }
   const look = { c: CASES.steel, d: DIALS.black };
   function setCase(k) { if (CASES[k]) look.c = CASES[k]; }
   function setDial(k) { if (DIALS[k]) look.d = DIALS[k]; }
-  function blend(k = 1) { tint(M.caseP, look.c.p, k); tint(M.caseB, look.c.b, k); tint(M.accent, look.c.a, k); M.caseP.roughness += (look.c.rough - M.caseP.roughness) * k; tint(M.dial, look.d.c, k); tint(M.ceramic, look.d.c, k); }
+  function blend(k = 1) { tint(M.caseP, look.c.p, k); tint(M.caseB, look.c.b, k); tint(M.accent, look.c.a, k); M.caseP.roughness += (look.c.rough - M.caseP.roughness) * k; tint(M.dial, look.d.c, k); tint(M.ceramic, look.d.c, k); tint(M.sun, look.d.s, k); }
+  function light(L) { const d = 1 - L; INKS.forEach(m => m.color.setScalar(.05 + .95 * L)); M.lume.emissive.setRGB(.10 - d * .04, .12 + d * .72, .09 + d * .42); M.lume.emissiveIntensity = 1 + d * .7; M.ruby.emissiveIntensity = L; M.stitch.emissive.setRGB(0, 0, 0); }
   setExplode(0); tick(t0);
-  return { root, parts, byId, M, count: () => count, setExplode, tick, setCase, setDial, blend, zc: () => zc };
+  return { root, parts, byId, M, model, count: () => count, setExplode, tick, setCase, setDial, blend, light, zc: () => zc };
 }

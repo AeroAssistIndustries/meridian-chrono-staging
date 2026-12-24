@@ -24,7 +24,9 @@ const SERIF = '"Cinzel","Trajan Pro",Georgia,"Times New Roman",serif';
 const SANS = 'Archivo,"Helvetica Neue",Arial,sans-serif';
 
 export function makeTextures() {
-  const T = {};
+  const T = {}, BIG = (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 820) ? 1024 : 2048;
+  const lazy = (k, f) => Object.defineProperty(T, k, { configurable: true, enumerable: true, get() { const v = f(); Object.defineProperty(T, k, { value: v }); return v; } });
+  const lineText = (g, str, y, size, font, sp, col) => { g.save(); g.font = font.replace('SIZE', size + 'px'); g.fillStyle = col; g.textBaseline = 'middle'; g.textAlign = 'left'; const ws = [...str].map(ch => g.measureText(ch).width + sp * size); let x = -(ws.reduce((a, b) => a + b, 0) - sp * size) / 2; [...str].forEach((ch, i) => { g.fillText(ch, x, y); x += ws[i]; }); g.restore(); };
   { // brushed: streaks along u
     const [c, g] = cv(512, 512), r = rng(11); g.fillStyle = '#808080'; g.fillRect(0, 0, 512, 512);
     for (let i = 0; i < 2600; i++) { const y = r() * 512, x = r() * 512, w = 60 + r() * 380, v = r(); g.fillStyle = `rgba(${v > .5 ? '255,255,255' : '0,0,0'},${.05 + r() * .12})`; g.fillRect(x, y, w, .6 + r() * 1.2); if (x + w > 512) g.fillRect(x - 512, y, w, 1); }
@@ -52,46 +54,68 @@ export function makeTextures() {
   }
   const polar = (S, draw) => { const [c, g] = cv(S, S); g.translate(S / 2, S / 2); draw(g, S / 2); return tex(c, { color: true, aniso: 16 }); };
   // bezel insert scale, texture radius = 1.10
-  T.bezel = polar(2048, (g, R) => {
+  lazy('bezel', () => polar(BIG, (g, R) => {
     const k = R / 1.10, ink = '#e9cf95'; g.fillStyle = ink; g.strokeStyle = ink;
     const nums = [[400, 9], [300, 12], [240, 15], [200, 18], [180, 20], [160, 22.5], [140, 25.7], [130, 27.7], [120, 30], [110, 32.7], [100, 36], [90, 40], [85, 42.35], [80, 45], [75, 48], [70, 51.4], [65, 55.4], [60, 60]];
     nums.forEach(([n, s]) => { arcText(g, String(n), 1.036 * k, s / 60 * TAU, .058 * k, `600 ${SANS}`, 1.05); });
     arcText(g, 'TACHYMETRE', 1.036 * k, 3.6 / 60 * TAU, .046 * k, SANS, 1.25);
     for (let s = 7; s <= 60; s += .5) { const a = s / 60 * TAU, major = nums.some(n => Math.abs(n[1] - s) < .2); if (!major && s % 1) continue; g.save(); g.rotate(a); g.fillRect(-(major ? .006 : .003) * k, -1.082 * k, (major ? .012 : .006) * k, (major ? .02 : .012) * k); g.restore(); }
-  });
+  }));
   // chapter ring: minute track, texture radius 1.0
-  T.chapter = polar(2048, (g, R) => {
+  lazy('chapter', () => polar(BIG, (g, R) => {
     g.fillStyle = '#f4f1ea';
     for (let i = 0; i < 300; i++) { const a = i / 300 * TAU, five = i % 25 === 0, one = i % 5 === 0; if (!one && i % 5 !== 0) { g.save(); g.rotate(a); g.globalAlpha = .55; g.fillRect(-.0012 * R, -.948 * R, .0024 * R, .014 * R); g.restore(); continue; } g.save(); g.rotate(a); g.globalAlpha = 1; g.fillRect(-(five ? .005 : .0028) * R, -.948 * R, (five ? .01 : .0056) * R, (five ? .05 : .034) * R); g.restore(); }
     g.fillStyle = '#e9cf95';
     for (let h = 1; h <= 12; h++) arcText(g, String(h * 5).padStart(2, '0'), .884 * R, h / 12 * TAU, .026 * R, `600 ${SANS}`, 1.1);
-  });
+  }));
   // sub-dials, texture radius .27
   const sub = (labels, title) => polar(512, (g, R) => {
     const k = R / .27; g.fillStyle = '#f4f1ea';
     for (let i = 0; i < 60; i++) { const a = i / 60 * TAU, five = i % 5 === 0; g.save(); g.rotate(a); g.globalAlpha = five ? 1 : .6; g.fillRect(-(five ? .0035 : .0016) * k, -.246 * k, (five ? .007 : .0032) * k, (five ? .03 : .018) * k); g.restore(); }
     g.fillStyle = '#e9cf95'; labels.forEach(([s, a]) => { g.save(); g.rotate(a); g.translate(0, -.193 * k); g.rotate(-a); g.font = `600 ${.04 * k}px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 0, 0); g.restore(); });
   });
-  T.subMin = sub([['10', TAU / 3], ['20', TAU * 2 / 3], ['30', 0]]);
-  T.subSec = sub([['20', TAU / 3], ['40', TAU * 2 / 3], ['60', 0]]);
+  lazy('subMin', () => sub([['10', TAU / 3], ['20', TAU * 2 / 3], ['30', 0]]));
+  lazy('subSec', () => sub([['20', TAU / 3], ['40', TAU * 2 / 3], ['60', 0]]));
   // barrel cover, texture radius .36
-  T.barrel = polar(1024, (g, R) => {
+  lazy('barrel', () => polar(1024, (g, R) => {
     const k = R / .36; g.fillStyle = '#e9cf95';
     arcText(g, 'MERIDIAN', .262 * k, 0, .062 * k, `600 ${SERIF}`, 1.22);
     arcText(g, 'CHRONO GROUP', .262 * k, Math.PI, .034 * k, `500 ${SERIF}`, 1.3, true);
     g.beginPath(); g.arc(.262 * k, 0, .008 * k, 0, TAU); g.arc(-.262 * k, 0, .008 * k, 0, TAU); g.fill();
-  });
+  }));
   // caseback engraving, texture radius 1.06
-  T.caseback = polar(2048, (g, R) => {
+  lazy('caseback', () => polar(BIG, (g, R) => {
     const k = R / 1.06; g.fillStyle = 'rgba(12,12,14,.82)';
     arcText(g, 'MERIDIAN CHRONO GROUP', .905 * k, 0, .058 * k, `600 ${SERIF}`, 1.25);
     arcText(g, 'FLYING TOURBILLON  ·  CHRONOGRAPH  ·  CONCEPT 01', .905 * k, Math.PI, .04 * k, `500 ${SANS}`, 1.3, true);
-  });
+  }));
   // rotor engraving, texture radius .9
-  T.rotor = polar(1024, (g, R) => {
+  lazy('rotor', () => polar(1024, (g, R) => {
     const k = R / .9; g.fillStyle = 'rgba(40,24,4,.8)';
     arcText(g, 'MERIDIAN  ·  CONCEPT 01  ·  AUTOMATIC', .81 * k, 0, .04 * k, `600 ${SERIF}`, 1.3);
+  }));
+  // ---- classic model ----
+  lazy('sun', () => {
+    const [c, g] = cv(1024, 1024), r = rng(7); g.fillStyle = '#8c8c8c'; g.fillRect(0, 0, 1024, 1024); g.translate(512, 512);
+    for (let i = 0; i < 1440; i++) { const a = i / 1440 * TAU, v = r(); g.fillStyle = v > .5 ? `rgba(255,255,255,${(v - .5) * .55})` : `rgba(0,0,0,${(.5 - v) * .65})`; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 740, a, a + TAU / 1440 * 1.8); g.closePath(); g.fill(); }
+    for (let i = 0; i < 360; i++) { const a = i / 360 * TAU, l = Math.pow(Math.abs(Math.cos(a - .6)), 4), d = Math.pow(Math.abs(Math.sin(a - .6)), 4); g.fillStyle = `rgba(255,255,255,${l * .3})`; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 740, a, a + TAU / 360 * 1.3); g.closePath(); g.fill(); g.fillStyle = `rgba(0,0,0,${d * .34})`; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 740, a, a + TAU / 360 * 1.3); g.closePath(); g.fill(); }
+    return tex(c, { color: true, aniso: 16 });
   });
+  lazy('dialPrint', () => polar(BIG, (g, R) => {
+    const k = R / .94;
+    for (let i = 0; i < 60; i++) { const five = i % 5 === 0; g.save(); g.rotate(i / 60 * TAU); g.fillStyle = '#f4f1ea'; g.globalAlpha = five ? 1 : .7; g.fillRect(-(five ? .006 : .0028) * k, -.925 * k, (five ? .012 : .0056) * k, (five ? .05 : .032) * k); g.restore(); }
+    lineText(g, 'MERIDIAN', -.3 * k, .092 * k, `600 SIZE ${SERIF}`, .16, '#f4f1ea');
+    lineText(g, 'CHRONO GROUP', -.215 * k, .034 * k, `500 SIZE ${SERIF}`, .34, '#e9cf95');
+    g.fillStyle = '#e9cf95'; g.fillRect(-.09 * k, .295 * k, .18 * k, .003 * k);
+    lineText(g, 'AUTOMATIC', .345 * k, .04 * k, `600 SIZE ${SANS}`, .3, '#f4f1ea');
+  }));
+  lazy('date', () => { const [c, g] = cv(256, 176); g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, 256, 176); g.fillStyle = '#0b0b0d'; g.font = `700 128px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(new Date().getDate()), 128, 96); return tex(c, { color: true }); });
+  lazy('casebackC', () => polar(BIG, (g, R) => {
+    const k = R / 1.06; g.fillStyle = 'rgba(12,12,14,.82)';
+    arcText(g, 'MERIDIAN CHRONO GROUP', .905 * k, 0, .058 * k, `600 ${SERIF}`, 1.25);
+    arcText(g, 'AUTOMATIC  ·  SAPPHIRE CRYSTAL  ·  CLASSIC 01', .905 * k, Math.PI, .04 * k, `500 ${SANS}`, 1.3, true);
+  }));
+  lazy('rotorC', () => polar(1024, (g, R) => { const k = R / .9; g.fillStyle = 'rgba(40,24,4,.8)'; arcText(g, 'MERIDIAN  ·  CHRONO GROUP  ·  AUTOMATIC', .81 * k, 0, .04 * k, `600 ${SERIF}`, 1.3); }));
   return T;
 }
 

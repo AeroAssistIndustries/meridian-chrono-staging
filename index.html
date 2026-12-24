@@ -1116,6 +1116,19 @@ dialog#lb::backdrop{background:#050505}
 .hs .hv{background:linear-gradient(90deg,var(--hbg) 0,var(--hbg) 42%,rgba(2,2,3,0) 54%)}
 .hs .ht{width:44%;max-width:none;box-sizing:border-box;padding:calc(var(--hh,67px) + 28px) 3vw 44px max(5vw,16px)}
 .hs::after{display:none!important}
+/* v35: live 3D in the inspection section, two watches, lights off */
+.mvtg{display:inline-flex;border:1px solid rgba(243,224,176,.42);border-radius:99px;padding:3px;margin:0 0 6px}
+.mvtg button{border:0;background:none;color:#cfccc5;font:600 11px Archivo,system-ui,sans-serif;font-stretch:125%;letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.mvtg button[aria-pressed=true]{background:var(--goldg);color:#0b0b0b}
+.mvtg button:focus-visible,.mvf button:focus-visible{outline:2px solid var(--g2);outline-offset:3px}
+.h3-stage.mv3{grid-area:auto;width:100%;height:auto;max-width:min(600px,70vh);aspect-ratio:1}
+.h3-stage.mv3 canvas,.mv3 .h3-poster,.mv3 .h3-labels{height:100%}
+.mv3 .h3-cap{left:50%;bottom:10px;width:min(94%,520px)}
+.mvf{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 22px;margin:16px 0 0;font:600 11px Archivo,system-ui,sans-serif;font-stretch:125%;letter-spacing:.14em;text-transform:uppercase;color:#b5b3ae}
+.mvf>div{display:flex;align-items:center;gap:10px}
+.mvf button[data-lume]{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:99px;border:1px solid rgba(243,224,176,.45);background:none;color:var(--g2);font:inherit;letter-spacing:.12em;cursor:pointer}
+.mvf button[data-lume][aria-pressed=true],.h3-bar button[data-lume][aria-pressed=true]{border-color:#8fffc8;color:#b9ffd9;background:rgba(120,255,190,.1)}
+@media(max-width:420px){.mvtg button{padding:9px 11px;font-size:10px;letter-spacing:.08em}.h3-bar button[data-lume]{width:36px;height:36px}}
 /* v34 hero: interactive 3D concept watch */
 .hero.h3{position:relative;display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);grid-template-rows:minmax(min-content,.42fr) minmax(min-content,.58fr);grid-template-areas:"head stage" "body stage";min-height:clamp(620px,52vw,94vh);padding:var(--hh,67px) 0 0;box-sizing:border-box;background:var(--hbg)!important;color:#fff;overflow:hidden}
 .h3::before{content:"";position:absolute;inset:0;background:radial-gradient(36vw 36vw at 70% 54%,#202024 0,rgba(32,32,36,0) 72%);pointer-events:none}
@@ -1131,10 +1144,10 @@ dialog#lb::backdrop{background:#050505}
 .h3 .btn:hover{filter:brightness(1.08)}
 .h3-fin{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;max-width:33em;padding-top:20px;border-top:1px solid rgba(255,255,255,.13)}
 .h3-fin>div{display:flex;align-items:center;gap:12px;font:600 11px Archivo,system-ui,sans-serif;font-stretch:125%;letter-spacing:.14em;text-transform:uppercase;color:#b5b3ae}
-.h3 .sw{display:flex;gap:9px}
-.h3 .sw button{width:26px;height:26px;border-radius:50%;padding:0;cursor:pointer;background:var(--c);border:1px solid rgba(255,255,255,.34);position:relative}
-.h3 .sw button::after{content:"";position:absolute;inset:-7px}
-.h3 .sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--hbg),0 0 0 3.5px var(--g2)}
+:is(.h3,.mvx) .sw{display:flex;gap:9px}
+:is(.h3,.mvx) .sw button{width:26px;height:26px;border-radius:50%;padding:0;cursor:pointer;background:var(--c);border:1px solid rgba(255,255,255,.34);position:relative}
+:is(.h3,.mvx) .sw button::after{content:"";position:absolute;inset:-7px}
+:is(.h3,.mvx) .sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--hbg),0 0 0 3.5px var(--g2)}
 .h3-src{flex-basis:100%;color:var(--g2);font-size:14px;text-decoration:underline;text-underline-offset:4px}
 .h3-n{margin:16px 0 0;font-size:12.5px;color:#8f8d88}
 .h3-n b{color:#f1f1ef;font-weight:600}
@@ -1349,7 +1362,7 @@ dialog#gs::backdrop{background:rgba(4,4,4,.78);backdrop-filter:blur(6px)}
 <div class="h3-labels"></div>
 <p class="h3-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Drag to turn · tap a part</p>
 <div class="h3-cap" id="h3c" aria-live="polite"></div>
-<div class="h3-bar"><button type="button" id="h3p" aria-pressed="true" aria-label="Pause"><svg class="pa" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg><svg class="pl" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button><span>Assembled</span><input type="range" id="h3r" min="0" max="100" value="0" aria-label="Take the watch apart"><span>Taken apart</span></div>
+<div class="h3-bar"><button type="button" id="h3p" aria-pressed="true" aria-label="Pause"><svg class="pa" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg><svg class="pl" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></button><span>Assembled</span><input type="range" id="h3r" min="0" max="100" value="0" aria-label="Take the watch apart"><span>Taken apart</span><button type="button" data-lume aria-pressed="false" aria-label="Lights off" title="Lights off"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
 </div>
 <div class="h3-body">
 <p class="h3-sub">We know these watches inside out. Turn this one, take it apart, and tap any part to see what it does.</p>
@@ -1401,7 +1414,7 @@ dialog#gs::backdrop{background:rgba(4,4,4,.78);backdrop-filter:blur(6px)}
       <div class="beat"><span>Hear the beat</span><div id="btB"></div><p id="btN">A movement is named for how many times its balance swings each hour. Tap a rate to hear it.</p></div>
       <div class="ctas"><a class="btn" href="#authentication">How we authenticate</a><a class="btn ghost" href="#journal">Anatomy of a watch</a></div>
     </div>
-    <div class="mvx"><canvas id="mvC" width="800" height="800" role="img" aria-label="A watch turned over and taken apart, layer by layer"></canvas><div class="mvk"><button type="button" id="mvPl" class="mvpl" aria-label="Pause"><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button><div class="mvs" id="mvB" role="group" aria-label="Stages of the inspection"><button type="button" data-s="0"><i><i></i></i><b>01</b><span>Provenance</span></button><button type="button" data-s="1"><i><i></i></i><b>02</b><span>Case and bracelet</span></button><button type="button" data-s="2"><i><i></i></i><b>03</b><span>Movement</span></button><button type="button" data-s="3"><i><i></i></i><b>04</b><span>Second review</span></button><em id="mvN"></em></div></div><p class="mvd" id="mvD" aria-live="polite"></p><p class="mvh">Drag the bar, or the watch itself, to take it apart at your own pace.</p></div>
+    <div class="mvx"><div class="mvtg" role="group" aria-label="Choose a watch"><button type="button" data-model="classic" aria-pressed="true">Classic automatic</button><button type="button" data-model="concept" aria-pressed="false">Concept 01 tourbillon</button></div><div class="h3-stage mv3" id="mv3"><img class="h3-poster" src="photos/classic3d.webp" width="900" height="900" loading="lazy" alt="Meridian classic automatic watch in steel with a black sunburst dial"><canvas role="img" aria-label="Interactive 3D watch, taken apart layer by layer. Drag to turn it."></canvas><div class="h3-labels"></div><div class="h3-cap" aria-live="polite"></div></div><div class="mvk"><button type="button" id="mvPl" class="mvpl" aria-label="Pause"><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="pp" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button><div class="mvs" id="mvB" role="group" aria-label="Stages of the inspection"><button type="button" data-s="0"><i><i></i></i><b>01</b><span>Provenance</span></button><button type="button" data-s="1"><i><i></i></i><b>02</b><span>Case and bracelet</span></button><button type="button" data-s="2"><i><i></i></i><b>03</b><span>Movement</span></button><button type="button" data-s="3"><i><i></i></i><b>04</b><span>Second review</span></button><em id="mvN"></em></div></div><p class="mvd" id="mvD" aria-live="polite"></p><div class="mvf"><div><span id="mvlc">Case</span><span class="sw" role="group" aria-labelledby="mvlc"><button type="button" data-case="steel" aria-pressed="true" aria-label="Steel" title="Steel" style="--c:#c9ccd2"></button><button type="button" data-case="gold" aria-pressed="false" aria-label="Yellow gold" title="Yellow gold" style="--c:#d9b25a"></button><button type="button" data-case="rose" aria-pressed="false" aria-label="Rose gold" title="Rose gold" style="--c:#d49a82"></button><button type="button" data-case="black" aria-pressed="false" aria-label="Black" title="Black" style="--c:#26262a"></button></span></div><div><span id="mvld">Dial</span><span class="sw" role="group" aria-labelledby="mvld"><button type="button" data-dial="black" aria-pressed="true" aria-label="Black" title="Black" style="--c:#0f0f11"></button><button type="button" data-dial="blue" aria-pressed="false" aria-label="Blue" title="Blue" style="--c:#16305f"></button><button type="button" data-dial="green" aria-pressed="false" aria-label="Green" title="Green" style="--c:#12402b"></button><button type="button" data-dial="burgundy" aria-pressed="false" aria-label="Burgundy" title="Burgundy" style="--c:#551423"></button></span></div><button type="button" data-lume aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Lights off</button></div><p class="mvh">Drag the bar to take it apart, drag the watch to turn it, and tap any part to see what it does.</p></div>
     <svg id="mvS" viewBox="0 0 420 380" role="img" aria-label="A watch movement in motion"></svg>
   </div>
 </section>
@@ -2403,14 +2416,20 @@ const H3=!!document.getElementById("h3");let ht=calm||H3?0:setInterval(()=>{if(v
 $("#hero").addEventListener("click",e=>{const d=e.target.closest("[data-i]"),a=e.target.closest("[data-d]");if(d){hi=+d.dataset.i;hero();clearInterval(ht)}else if(a){const k=a.dataset.d;hi=(hi+ +k+HS.length)%HS.length;hero();clearInterval(ht);const b=$("#hero").querySelector(`[data-d="${k}"]`);if(b)b.focus({preventScroll:true})}});
 {let sx=null;const H=$("#hero");H.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});H.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50){hi=(hi+(dx<0?1:HS.length-1))%HS.length;hero();clearInterval(ht)}},{passive:true})}
 if(!H3)hero();
-{const S=$("#h3s");if(S){const R=$("#h3r"),P=$("#h3p"),C=$("#h3c"),A=$("#h3src"),pick={case:"steel",dial:"black"},nm={steel:"steel",gold:"yellow gold",rose:"rose gold",black:"black",blue:"blue",green:"green",burgundy:"burgundy"};let api=null,busy=false;
-const label=()=>{A.textContent=`Source this style: ${nm[pick.case]} case, ${nm[pick.dial]} dial`};
-const boot=()=>{if(busy||api)return;busy=true;import(new URL(PB.replace("photos/","h3d/")+"hero3d.js?v=2",document.baseURI).href).then(m=>m.mount(S,{onState:s=>{const v=String(Math.round((s.auto?s.e:s.eT)*100));if(R.value!==v)R.value=v;const a=String(!!s.auto);if(P.getAttribute("aria-pressed")!==a){P.setAttribute("aria-pressed",a);P.setAttribute("aria-label",s.auto?"Pause":"Play")}S.classList.toggle("open",s.e>.5)},onFocus:p=>{C.innerHTML=p?`<button type="button" aria-label="Close">×</button><b>${p.name}</b>${p.desc}`:"";C.classList.toggle("on",!!p);S.classList.toggle("foc",!!p)}})).then(a=>{api=S.h3=a;$("#h3n").textContent=a.count;a.setCase(pick.case);a.setDial(pick.dial);requestAnimationFrame(()=>S.classList.add("on"))}).catch(()=>{S.classList.add("nogl")})};
-$("#h3").addEventListener("click",e=>{const b=e.target.closest("[data-case],[data-dial]");if(!b)return;const k=b.dataset.case?"case":"dial";pick[k]=b.dataset[k];b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));label();if(api)api[k=="case"?"setCase":"setDial"](pick[k]);else boot()});
+/* 3D watches: one module, loaded when a stage comes on screen */
+const h3load=()=>h3load.p||(h3load.p=import(new URL(PB.replace("photos/","h3d/")+"hero3d.js?v=3",document.baseURI).href));
+const h3boot=(S,o)=>{const C=S.querySelector(".h3-cap");return h3load().then(m=>m.mount(S,Object.assign({},o,{onFocus:p=>{C.innerHTML=p?`<button type="button" aria-label="Close">×</button><b>${p.name}</b>${p.desc}`:"";C.classList.toggle("on",!!p);S.classList.toggle("foc",!!p);if(o.onFocus)o.onFocus(p)}}))).then(a=>{S.h3=a;C.addEventListener("click",e=>{if(e.target.closest("button"))a.focus(null)});S.querySelector("canvas").addEventListener("pointerdown",()=>S.classList.add("used"));requestAnimationFrame(()=>S.classList.add("on"));return a},e=>{S.classList.add("nogl");throw e})};
+const h3ctl=(root,pick,api,boot,chg)=>root.addEventListener("click",e=>{const b=e.target.closest("[data-case],[data-dial],[data-model],[data-lume]");if(!b)return;const a=api();
+ if(b.hasAttribute("data-lume")){if(a){const on=a.lights();root.querySelectorAll("[data-lume]").forEach(x=>{x.setAttribute("aria-pressed",String(!on))})}else boot();return}
+ const k=b.dataset.case?"case":b.dataset.dial?"dial":"model";pick[k]=b.dataset[k];b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));if(chg)chg(k);
+ if(a)a[k=="case"?"setCase":k=="dial"?"setDial":"setModel"](pick[k]);else boot()});
+const h3see=(S,boot)=>{if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();("requestIdleCallback" in window?requestIdleCallback:setTimeout)(boot,{timeout:1200})}},{rootMargin:"300px 0px"});io.observe(S)}else setTimeout(boot,300)};
+{const S=$("#h3s");if(S){const R=$("#h3r"),P=$("#h3p"),A=$("#h3src"),pick={case:"steel",dial:"black"},nm={steel:"steel",gold:"yellow gold",rose:"rose gold",black:"black",blue:"blue",green:"green",burgundy:"burgundy"};let api=null,busy=false;
+const boot=()=>{if(busy||api)return;busy=true;h3boot(S,{model:"concept",onState:s=>{const v=String(Math.round((s.auto?s.e:s.eT)*100));if(R.value!==v)R.value=v;const a=String(!!s.auto);if(P.getAttribute("aria-pressed")!==a){P.setAttribute("aria-pressed",a);P.setAttribute("aria-label",s.auto?"Pause":"Play")}S.classList.toggle("open",s.e>.5)}}).then(a=>{api=a;$("#h3n").textContent=a.count;a.setCase(pick.case);a.setDial(pick.dial)}).catch(()=>{})};
+h3ctl($("#h3"),pick,()=>api,boot,()=>{A.textContent=`Source this style: ${nm[pick.case]} case, ${nm[pick.dial]} dial`});
 A.addEventListener("click",()=>{const n=$("#sNotes");if(n&&!n.value)n.value=`Style I built on the home page: ${nm[pick.case]} case, ${nm[pick.dial]} dial.`});
-C.addEventListener("click",e=>{if(api&&e.target.closest("button"))api.focus(null)});R.addEventListener("input",()=>{if(api)api.explode(R.value/100)});P.addEventListener("click",()=>{if(api)api.play()});
-S.querySelector("canvas").addEventListener("pointerdown",()=>S.classList.add("used"));R.addEventListener("pointerdown",()=>S.classList.add("used"));
-if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();("requestIdleCallback" in window?requestIdleCallback:setTimeout)(boot,{timeout:1200})}});io.observe(S)}else setTimeout(boot,300)}}
+R.addEventListener("input",()=>{if(api)api.explode(R.value/100)});P.addEventListener("click",()=>{if(api)api.play()});R.addEventListener("pointerdown",()=>S.classList.add("used"));
+h3see(S,boot)}}
 if(matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const H=$("#hero");H.addEventListener("pointermove",e=>{const im=H.querySelector(".hp:not(.hpo)");if(!im)return;const r=H.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;im.style.translate=(-x*26).toFixed(1)+"px "+(-y*16).toFixed(1)+"px"});H.addEventListener("pointerleave",()=>{const im=H.querySelector(".hp:not(.hpo)");if(im)im.style.translate=""})}
 /* site search: watches, brands, collections, pages, journal, glossary, questions */
 const gs=$("#gs"),gsq=$("#gsq"),gsr=$("#gsr");let GI=null,GR=[],gsel=0;
@@ -2460,20 +2479,18 @@ $("#hq").addEventListener("click",()=>openGS());$("#openSearch").addEventListene
  $("#vg").innerHTML=V.map(v=>{const w=W.find(x=>x.id==v[0]);return w?`<a class="vt" href="#watch-${w.id}"><span class="vi"><img alt="${esc(w.b+" "+w.m)}" loading="lazy" src="${U(v[1],700)}"></span><span class="vc"><b>${esc(w.b)}</b>${esc(w.m)}</span></a>`:""}).join("");
  if(matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){$("#vg").addEventListener("pointermove",e=>{const t=e.target.closest(".vt");if(!t)return;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;t.style.transform=`rotateY(${(x-.5)*5}deg) rotateX(${(.5-y)*5}deg)`;t.style.setProperty("--mx",x*100+"%");t.style.setProperty("--my",y*100+"%")});$("#vg").addEventListener("pointerout",e=>{const t=e.target.closest(".vt");if(t&&!t.contains(e.relatedTarget))t.style.transform=""})}}
 /* authentication: the watch takes itself apart; drag the bar or the watch to scrub */
-{const c=$("#mvC"),bar=$("#mvB");if(c&&bar){const g=c.getContext("2d"),N=72,F=[],SB=[0,.2,.5,.8,1],TG=[0,.27,.74,1],LI=[0,2,1,3],DS=["Serial and reference matched to the warranty card and dealer records.","Dial, hands, bezel, crystal and bracelet compared to factory specification for the year.","Caseback opened, calibre identified and inspected, then timed for rate and amplitude.","Every layer accounted for. A second specialist signs off before the watch is listed."],segs=[...bar.querySelectorAll("button")],knob=$("#mvN"),pl=$("#mvPl");
+{const MS=$("#mv3"),c=MS&&MS.querySelector("canvas"),bar=$("#mvB");if(c&&bar){let mva=null,mvb=false;const pick={case:"steel",dial:"black",model:"classic"},EK=[[0,0,.42],[.27,.46,.98],[.5,.62,.98],[.74,.86,2.16],[.86,.93,2.16],[1,1,.98]],N=72,F=[],SB=[0,.2,.5,.8,1],TG=[0,.27,.74,1],LI=[0,2,1,3],DS=["Serial and reference matched to the warranty card and dealer records.","Dial, hands, bezel, crystal and bracelet compared to factory specification for the year.","Caseback opened, calibre identified and inspected, then timed for rate and amplitude.","Every layer accounted for. A second specialist signs off before the watch is listed."],segs=[...bar.querySelectorAll("button")],knob=$("#mvN"),pl=$("#mvPl");
  let t=0,ld=0,ready=0,play=!matchMedia("(prefers-reduced-motion:reduce)").matches,dir=1,hold=.8,vis=false,tw=null,st=-1,last="",lastT=0;
- const img=i=>F[i]&&F[i].complete&&F[i].naturalWidth?F[i]:null;
- const draw=()=>{const x=t*(N-1),i=Math.floor(x),fr=x-i;let k=i;while(k>0&&!img(k))k--;const a=img(k);if(!a)return;const b=k==i&&fr>.03?img(i+1):null,key=k+":"+(b?fr.toFixed(2):0);if(key==last)return;last=key;g.clearRect(0,0,800,800);g.globalAlpha=1;g.drawImage(a,0,0,800,800);if(b){g.globalAlpha=fr;g.drawImage(b,0,0,800,800);g.globalAlpha=1}};
+ const draw=()=>{if(!mva)return;let i=0;while(i<EK.length-2&&t>EK[i+1][0])i++;const a=EK[i],b=EK[i+1],f=Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0]))),k=f*f*(3-2*f);mva.scrub(a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*k)};
  const ui=()=>{const s=t<SB[1]?0:t<SB[2]?1:t<SB[3]?2:3;segs.forEach((b,k)=>{const w=Math.max(0,Math.min(1,(t-SB[k])/(SB[k+1]-SB[k])));b.firstElementChild.firstElementChild.style.transform="scaleX("+w+")";b.classList.toggle("on",k==s);b.setAttribute("aria-pressed",k==s)});
   const sg=segs[s],w=Math.min(1,(t-SB[s])/(SB[s+1]-SB[s]));knob.style.transform="translateX("+(sg.offsetLeft+w*sg.offsetWidth)+"px)";
   if(s!=st){st=s;document.querySelectorAll("#mvl li").forEach((li,k)=>li.classList.toggle("on",k==LI[s]));const d=$("#mvD");d.classList.remove("in");d.innerHTML="<b>"+segs[s].querySelector("span").textContent+"</b>"+DS[s];void d.offsetWidth;d.classList.add("in")}};
  const set=v=>{t=Math.max(0,Math.min(1,v));draw();ui()};
  const setPlay=p=>{play=p;pl.setAttribute("aria-label",p?"Pause":"Play");pl.classList.toggle("pz",!p)};
- const get=i=>{if(F[i])return;const im=new Image();im.onload=()=>{const ok=()=>{ready++;last="";draw()};im.decode?im.decode().then(ok,ok):ok()};im.src=PB+"seq/f"+String(i).padStart(2,"0")+".webp";F[i]=im};
  const go=s=>{setPlay(false);tw={a:t,b:TG[s],t0:performance.now(),d:Math.min(1800,500+Math.abs(TG[s]-t)*2600)}};
  const loop=ts=>{const dt=Math.min(.1,(ts-lastT)/1000||0);lastT=ts;
   if(tw){const k=Math.min(1,(ts-tw.t0)/tw.d);set(tw.a+(tw.b-tw.a)*(k*k*(3-2*k)));if(k>=1)tw=null}
-  else if(play&&vis&&ready>=N&&!document.hidden){if(hold>0)hold-=dt;else{set(t+dir*dt/(dir>0?15:6));if(t>=1){dir=-1;hold=2.6}else if(t<=0){dir=1;hold=1.2}}}
+  else if(play&&vis&&mva&&!document.hidden){if(hold>0)hold-=dt;else{set(t+dir*dt/(dir>0?15:6));if(t>=1){dir=-1;hold=2.6}else if(t<=0){dir=1;hold=1.2}}}
   requestAnimationFrame(loop)};
  const x2t=x=>{for(let k=0;k<4;k++){const b=segs[k].getBoundingClientRect();if(x<=b.right||k==3){const w=Math.max(0,Math.min(1,(x-b.left)/b.width));return SB[k]+w*(SB[k+1]-SB[k])}}return 1};
  let dn=null;
@@ -2483,14 +2500,11 @@ $("#hq").addEventListener("click",()=>openGS());$("#openSearch").addEventListene
  bar.addEventListener("pointercancel",()=>{dn=null});
  bar.addEventListener("click",e=>{if(e.detail===0){const b=e.target.closest("button");if(b)go(+b.dataset.s)}});
  bar.addEventListener("keydown",e=>{if(e.key=="ArrowRight"||e.key=="ArrowLeft"){e.preventDefault();tw=null;setPlay(false);set(t+(e.key=="ArrowRight"?.03:-.03))}});
- let cd=null;
- c.addEventListener("pointerdown",e=>{cd={x:e.clientX,t};try{c.setPointerCapture(e.pointerId)}catch(_){}});
- c.addEventListener("pointermove",e=>{if(!cd)return;const dx=e.clientX-cd.x;if(Math.abs(dx)>4){tw=null;setPlay(false);set(cd.t+dx/c.clientWidth*.9)}});
- c.addEventListener("pointerup",()=>{cd=null});c.addEventListener("pointercancel",()=>{cd=null});
- pl.addEventListener("click",()=>{tw=null;hold=0;if(!play&&t>=1)dir=-1;if(!play&&t<=0)dir=1;setPlay(!play)});
+ c.addEventListener("pointerdown",()=>{tw=null;setPlay(false)});
+ pl.addEventListener("click",()=>{tw=null;hold=0;if(mva)mva.unturn();if(!play&&t>=1)dir=-1;if(!play&&t<=0)dir=1;setPlay(!play)});
  document.querySelectorAll("#mvl li").forEach((li,k)=>li.addEventListener("click",()=>go(LI.indexOf(k))));
- get(0);
- new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)&&!ld){ld=1;for(let i=1;i<N;i++)get(i);o.disconnect()}},{rootMargin:"900px 0px"}).observe(c);
+ const boot=()=>{if(mvb||mva)return;mvb=true;h3boot(MS,{model:pick.model,auto:false,onFocus:p=>{if(p){tw=null;setPlay(false);if(t<.99)go(3)}}}).then(a=>{mva=a;a.setCase(pick.case);a.setDial(pick.dial);last="";draw()}).catch(()=>{})};
+ h3ctl(MS.parentNode,pick,()=>mva,boot,k=>{if(k=="model"&&mva)mva.unturn()});h3see(MS,boot);
  new IntersectionObserver(es=>{es.forEach(e=>{vis=e.isIntersecting})},{threshold:.3}).observe(c);
  addEventListener("resize",ui);setPlay(play);set(0);requestAnimationFrame(loop)}}
 if(/^#watch-/.test(location.hash))setView("shop");route();

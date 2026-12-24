@@ -41,4 +41,6 @@ The home page hero on staging is an interactive 3D concept watch ("Concept 01", 
 - `h3d/hero3d.js`: the bundled module (three.js included, about 160 KB compressed), loaded only when the hero is on screen.
 - `tools/h3d-src/`: source (`watch.js` model, `tex.js` textures and studio lighting, `geo.js` geometry helpers, `main.js` controller). Build: `npx esbuild main.js --bundle --format=esm --minify --outfile=../../h3d/hero3d.js` with `three` installed.
 - `photos/hero3d.webp`, `photos/hero3d-m.webp`: poster shown until the 3D starts, and kept if WebGL is unavailable.
-- Going live needs `h3d/hero3d.js` and the two poster files uploaded as well as the 48 page files.
+- The same module also drives the "Opened, measured, checked" section in the middle of the home page (24 Dec 2026). It replaces the 72-frame image sequence (`photos/seq`, removed from this repo) and offers two watches: "Classic automatic" (113 components, the earlier watch rebuilt in the live engine) and "Concept 01 tourbillon". Both stages have case and dial finishes and a lights-off mode that shows the lume.
+- `photos/classic3d.webp`: poster for the middle section.
+- Going live needs `h3d/hero3d.js` and the three poster files uploaded as well as the 48 page files.

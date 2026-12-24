@@ -13,19 +13,25 @@ export async function mount(el, opts = {}) {
   if (document.fonts && document.fonts.load) await Promise.race([Promise.all([document.fonts.load('600 40px Cinzel'), document.fonts.load('600 40px Archivo')]).catch(() => 0), new Promise(r => setTimeout(r, 1200))]);
   const scene = new THREE.Scene(); scene.environment = studio(renderer);
   const cam = new THREE.PerspectiveCamera(24, 1, .1, 100);
-  const W = createWatch(makeTextures());
+  const TX = makeTextures(), cache = {};
+  let W = cache[opts.model || 'concept'] = createWatch(TX, opts.model || 'concept');
   const pivot = new THREE.Group(); pivot.add(W.root); scene.add(pivot);
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
   // soft glow on highlights: a small blurred copy of each frame, screened over the canvas
   let glow = null, gctx = null;
   if (!opts.noGlow) { glow = document.createElement('canvas'); glow.className = 'h3-glow'; glow.setAttribute('aria-hidden', 'true'); canvas.after(glow); gctx = glow.getContext('2d'); }
   const t00 = performance.now();
-  const st = { e: 0, eT: 0, yaw: .3, yawT: .3, pitch: .2, pitchT: .2, dist: 9, auto: !reduce && !opts.manual, t: 0, focus: null, vyaw: 0, rot: Math.PI - .7, rv: 0, w: 1, h: 1, lab: 0, drag: false, seen: true };
-  const labels = W.parts.filter(p => p.id !== 'strap').map(p => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'h3-l'; b.dataset.p = p.id; b.innerHTML = '<span></span>'; b.firstChild.textContent = p.short; b.setAttribute('aria-label', p.name);
-    b.addEventListener('click', ev => { ev.stopPropagation(); api.focus(st.focus === p.id ? null : p.id); }); labelBox.appendChild(b); return { p, b };
-  });
-  const v = new THREE.Vector3(); let wk = -1;
+  const st = { e: 0, eT: 0, yaw: .3, yawT: .3, pitch: .2, pitchT: .2, dist: 9, auto: !reduce && !opts.manual && opts.auto !== false, t: 0, L: 1, LT: 1, hx: 0, hy: 0, px: 0, py: 0, kc: 'steel', kd: 'black', focus: null, vyaw: 0, rot: Math.PI - .7, rv: 0, w: 1, h: 1, lab: 0, drag: false, seen: true };
+  let labels = [];
+  function mkLabels() {
+    labelBox.textContent = '';
+    labels = W.parts.filter(p => p.id !== 'strap').map(p => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'h3-l'; b.dataset.p = p.id; b.innerHTML = '<span></span>'; b.firstChild.textContent = p.short; b.setAttribute('aria-label', p.name);
+      b.addEventListener('click', ev => { ev.stopPropagation(); api.focus(st.focus === p.id ? null : p.id); }); labelBox.appendChild(b); return { p, b };
+    });
+    wk = -1;
+  }
+  const v = new THREE.Vector3(); let wk = -1; mkLabels();
   function size() {
     const r = canvas.getBoundingClientRect(), w = Math.max(2, Math.round(r.width)), h = Math.max(2, Math.round(r.height));
     if (w === st.w && h === st.h) return; st.w = w; st.h = h; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, opts.maxDpr || 2)); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
@@ -56,12 +62,13 @@ export async function mount(el, opts = {}) {
       const y = up ? top - lv * 15 : bot + lv * 15, edge = up ? it.y - it.r : it.y + it.r;
       it.l.b.className = 'h3-l ' + k + (st.focus === it.l.p.id ? ' on' : '');
       it.l.b.style.setProperty('--len', Math.max(6, Math.abs(edge - y) - 2).toFixed(0) + 'px');
+      const hx = Math.max(w / 2 + 6, Math.min(st.w - w / 2 - 6, it.x)); it.l.b.firstChild.style.marginLeft = (hx - it.x).toFixed(1) + 'px';
       it.l.b.style.transform = `translate(${it.x.toFixed(1)}px,${y.toFixed(1)}px)`;
     });
   }
   let last = 0;
   function frame(now, force) {
-    const dt = force ? 0 : Math.min(.05, (now - last) / 1000 || 0); last = now; size();
+    const dt = force ? 0 : Math.max(0, Math.min(.05, (now - last) / 1000 || 0)); last = Math.max(last, now); size();
     if (st.auto && !force) {
       st.t = (st.t + dt) % KEYS[KEYS.length - 1][0];
       let i = 0; while (i < KEYS.length - 2 && st.t > KEYS[i + 1][0]) i++;
@@ -72,7 +79,9 @@ export async function mount(el, opts = {}) {
     st.e += (st.eT - st.e) * (dt ? 1 - Math.exp(-dt * (st.auto ? 12 : 3.2)) : 1);
     const dy = st.yaw - y0; st.rv += (-7 * Math.sin(st.rot - Math.PI) - 1.1 * st.rv) * dt + dy * 5; st.rot += st.rv * dt;
     for (const p of W.parts) { const tgt = st.focus === p.id ? 1 : 0; p.lift += (tgt - p.lift) * (dt ? 1 - Math.exp(-dt * 7) : 1); }
-    pivot.rotation.set(st.pitch, st.yaw, -.1 * (1 - st.e), 'XYZ');
+    const qh = dt ? 1 - Math.exp(-dt * 5) : 1; st.px += (st.hx - st.px) * qh; st.py += (st.hy - st.py) * qh; st.L += (st.LT - st.L) * (dt ? 1 - Math.exp(-dt * 3.5) : 1);
+    scene.environmentIntensity = .035 + .965 * st.L; W.light(st.L); if (glow) glow.style.opacity = st.L > .995 ? '' : String(.42 + .55 * (1 - st.L));
+    pivot.rotation.set(st.pitch + st.py * .07, st.yaw + st.px * .13, -.1 * (1 - st.e), 'XYZ');
     W.blend(dt ? 1 - Math.exp(-dt * 5) : 1); W.setExplode(st.e); W.tick(now, opts.date, st.rot);
     const tt = (now - t00) / 1000; if (!reduce) scene.environmentRotation.set(.05 * Math.sin(tt * .23), .55 * Math.sin(tt * .31) + .25 * Math.sin(tt * .13), 0);
     pivot.updateMatrixWorld(true); fit(dt); place(); renderer.render(scene, cam);
@@ -96,15 +105,24 @@ export async function mount(el, opts = {}) {
       api.focus(id && id !== st.focus ? id : null, true);
     }
   };
+  canvas.addEventListener('pointermove', e => { if (st.drag || e.pointerType !== 'mouse') return; const r = canvas.getBoundingClientRect(); st.hx = ((e.clientX - r.left) / r.width - .5) * 2; st.hy = ((e.clientY - r.top) / r.height - .5) * 2; });
+  canvas.addEventListener('pointerleave', () => { st.hx = st.hy = 0; });
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('lostpointercapture', up);
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { st.seen = es[0].isIntersecting; }, { threshold: .02 }).observe(canvas);
   if ('ResizeObserver' in window) new ResizeObserver(() => { if (opts.manual) return; size(); }).observe(canvas);
   const api = {
-    parts: W.parts.filter(p => p.id !== 'strap').map(p => ({ id: p.id, name: p.name, short: p.short, desc: p.desc })), count: W.count(), state: st,
+    get count() { return W.count(); }, get model() { return W.model; }, state: st,
+    setModel(k) {
+      if (k === W.model) return; pivot.remove(W.root); W = cache[k] || (cache[k] = createWatch(TX, k)); pivot.add(W.root);
+      W.setCase(st.kc); W.setDial(st.kd); W.blend(1); st.focus = null; if (opts.onFocus) opts.onFocus(null); mkLabels(); if (opts.onModel) opts.onModel(k, W.count());
+    },
+    lights(on) { st.LT = on === undefined ? (st.LT > .5 ? 0 : 1) : (on ? 1 : 0); return st.LT > .5; },
+    scrub(e, yaw) { st.auto = false; st.e = st.eT = Math.max(0, Math.min(1, e)); if (!st.turned && yaw !== undefined) { st.yawT = yaw; st.pitchT = .2; st.vyaw = 0; } },
+    unturn() { st.turned = false; },
     explode(x) { st.auto = false; st.eT = Math.max(0, Math.min(1, x)); if (!st.turned) { st.yawT = .42 + .56 * sm(st.eT); st.pitchT = .2; st.vyaw = 0; } if (x < .6 && st.focus) api.focus(null); },
     play(on) { st.auto = on === undefined ? !st.auto : !!on; if (st.auto) { st.turned = false; if (st.focus) api.focus(null); st.t = st.e > .5 ? 21 : 0; while (st.yaw > Math.PI) { st.yaw -= 2 * Math.PI; } while (st.yaw < -Math.PI) { st.yaw += 2 * Math.PI; } } },
     focus(id, soft) { st.focus = id; if (id) { st.auto = false; if (st.eT < .9) { st.eT = 1; if (!st.turned) { st.yawT = .98; st.pitchT = .2; st.vyaw = 0; } } } if (opts.onFocus) opts.onFocus(id ? W.byId[id] : null); },
-    setCase(k) { W.setCase(k); }, setDial(k) { W.setDial(k); },
+    setCase(k) { st.kc = k; W.setCase(k); }, setDial(k) { st.kd = k; W.setDial(k); },
     set(o) { Object.assign(st, o); if (o.e !== undefined) st.eT = o.e; if (o.yaw !== undefined) st.yawT = o.yaw; if (o.pitch !== undefined) st.pitchT = o.pitch; }, render(now) { frame(now === undefined ? performance.now() : now, true); },
     info() { return { calls: renderer.info.render.calls, tris: renderer.info.render.triangles, geos: renderer.info.memory.geometries, tex: renderer.info.memory.textures }; },
     shot(type = 'image/png', q) { frame(performance.now(), true); return canvas.toDataURL(type, q); }, stop() { run(false); }, start() { run(true); },
