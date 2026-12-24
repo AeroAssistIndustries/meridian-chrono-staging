@@ -48,3 +48,7 @@ The home page hero on staging is an interactive 3D concept watch ("Concept 01", 
 ## Type system (24 Dec 2026)
 
 Two families only: Cinzel for every h1 and h2 and for display figures, Archivo for everything else (body, labels, buttons, form controls). Cormorant Garamond was removed, including from the Google Fonts request. The rules are in the `v36 type system` block at the end of the stylesheet.
+
+## Live deploy, 23 Dec 2026 (local) / 24 Dec UTC
+
+meridianchrono.com now carries the 3D hero, the live 3D inspection section with both watches, and the two-font type system. Uploaded: all 48 page files (each keeps its own title, description, canonical and Open Graph lines), `h3d/hero3d.js`, and `photos/hero3d.webp`, `hero3d-m.webp`, `classic3d.webp`. Backup of the previous pages on the host, outside the web root: `site-backups/meridianchrono-before-3d-hero-20261223.zip`. `.htaccess`, `sitemap.xml`, `robots.txt` and `404.html` were not changed. The old `photos/seq` frames and unused slider images are still on the host.
