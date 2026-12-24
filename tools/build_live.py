@@ -25,7 +25,7 @@ def build(s):
         s = s.replace('href="#%s"' % v, 'href="/%s/"' % v)
     s = re.sub(r'href="#shop\?b=([^"]+)"', lambda m: 'href="/%s/"' % slug(m.group(1)), s)
     # static photo paths must be absolute: clean URLs like /about/ serve this same file
-    s = s.replace('src="photos/', 'src="/photos/').replace('href="photos/', 'href="/photos/').replace('url(photos/', 'url(/photos/')
+    s = s.replace('src="photos/', 'src="/photos/').replace('href="photos/', 'href="/photos/').replace('url(photos/', 'url(/photos/').replace('srcset="photos/', 'srcset="/photos/').replace(', photos/', ', /photos/')
     return s
 
 

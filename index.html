@@ -28,7 +28,7 @@
 <link rel="preload" as="image" href="photos/hero3d-m.webp" media="(max-width:900px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Cinzel:wght@400..700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Cinzel:wght@400..700&display=swap" rel="stylesheet">
 <style>
 /* VOICE  occasion: a private watch salon, hushed and exact, built to sell
    IDEA   the dealer's velvet tray and the hang-tagged case: every piece laid out, numbered, ready to try on
@@ -44,7 +44,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
 img,svg{max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:Cinzel,"Trajan Pro",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
 h1{font-size:clamp(40px,5.6vw,68px)}
 h2{font-size:clamp(32px,3.6vw,46px)}
 h3{font-size:24px}
@@ -52,7 +52,7 @@ p{margin:0 0 12px}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
 .lede{color:var(--mute);max-width:62ch;font-size:17px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:2px;border:1px solid var(--goldf);background:var(--goldf);color:#0b0b0b;font:600 15px Archivo,sans-serif;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:2px;border:1px solid var(--goldf);background:var(--goldf);color:#0b0b0b;font:600 15px Archivo,system-ui,sans-serif;cursor:pointer;text-decoration:none}
 .btn:hover{background:#d2b274}
 .btn.ghost{background:transparent;color:inherit;border-color:currentColor}
 .btn.ghost:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
@@ -60,7 +60,7 @@ p{margin:0 0 12px}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--velvet) 94%,transparent);backdrop-filter:blur(8px);color:#f1f1ef;border-bottom:1px solid #2a2a2a}
 .hd{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand b{font:600 21px "Cormorant Garamond",serif;letter-spacing:.04em;white-space:nowrap}
+.brand b{font:600 21px Cinzel,"Trajan Pro",Georgia,serif;letter-spacing:.04em;white-space:nowrap}
 .brand small{display:block;font:500 11px Archivo;color:#b5b3ae;letter-spacing:.12em}
 nav.main{display:flex;gap:22px;margin-left:auto}
 nav.main a{text-decoration:none;font-size:14px;color:#b5b3ae}
@@ -81,14 +81,14 @@ nav.main+.icons{margin-left:0}
 .proof .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
 .proof div{padding:18px 20px;border-left:1px solid #2a2a2a;font-size:14px}
 .proof div:first-child{border-left:0}
-.proof b{display:block;font:600 22px "Cormorant Garamond",serif;color:#f3e0b0}
+.proof b{display:block;font:600 22px Cinzel,"Trajan Pro",Georgia,serif;color:#f3e0b0}
 .sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
 .brands{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-bottom:20px}
-.brands button{flex:none;scroll-snap-align:start;min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 18px "Cormorant Garamond",serif;cursor:pointer;border-radius:2px;white-space:nowrap}
+.brands button{flex:none;scroll-snap-align:start;min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 18px Cinzel,"Trajan Pro",Georgia,serif;cursor:pointer;border-radius:2px;white-space:nowrap}
 .brands button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--goldf) 10%,var(--panel))}
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px;border:1px solid var(--line);background:var(--panel);margin-bottom:18px}
 .filters input[type=search]{flex:1 1 220px}
-input,select,textarea{font:16px Archivo,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;min-height:44px;padding:8px 12px;width:100%}
+input,select,textarea{font:16px Archivo,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;min-height:44px;padding:8px 12px;width:100%}
 .filters select{width:auto}
 label.chk{display:inline-flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap;min-height:44px}
 label.chk input{width:18px;min-height:18px;accent-color:#d2b274}
@@ -109,7 +109,7 @@ label.chk input{width:18px;min-height:18px;accent-color:#d2b274}
 .tag{font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:20px;white-space:nowrap}
 .tag.u{border-color:var(--gold);color:var(--gold)}
 .price{margin-top:auto;font-weight:700;font-size:18px;white-space:nowrap}
-.price.poa{font:italic 500 19px "Cormorant Garamond",serif;color:var(--gold)}
+.price.poa{font:italic 500 19px Cinzel,"Trajan Pro",Georgia,serif;color:var(--gold)}
 .empty{padding:48px 16px;text-align:center;border:1px dashed var(--line);color:var(--mute)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
 .dark{background:var(--velvet);color:#f1f1ef}
@@ -118,7 +118,7 @@ label.chk input{width:18px;min-height:18px;accent-color:#d2b274}
 .steps{display:grid;gap:14px;margin-top:22px}
 .step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
 .step svg{width:44px;height:44px;color:var(--goldf)}
-.step b{display:block;font:600 21px "Cormorant Garamond",serif}
+.step b{display:block;font:600 21px Cinzel,"Trajan Pro",Georgia,serif}
 .step span{font-size:15px;color:inherit;opacity:.8}
 form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:22px;border:1px solid var(--line);background:var(--panel)}
 .dark form.f{background:#141414;border-color:#2a2a2a}
@@ -139,13 +139,13 @@ form.f .full{grid-column:1/-1}
 .journal div{padding:16px 18px}
 .journal p{color:var(--mute);font-size:15px}
 .faq details{border-bottom:1px solid var(--line);padding:14px 0}
-.faq summary{cursor:pointer;font:600 22px "Cormorant Garamond",serif;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:32px}
+.faq summary{cursor:pointer;font:600 22px Cinzel,"Trajan Pro",Georgia,serif;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:32px}
 .faq summary::after{content:"+";color:var(--gold)}
 .faq details[open] summary::after{content:"−"}
 .faq p{color:var(--mute);margin:10px 0 0;max-width:70ch}
 footer{background:var(--velvet);color:#b5b3ae;font-size:14px}
 .ft{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
-footer h4{color:#f1f1ef;margin:0 0 10px;font:600 18px "Cormorant Garamond",serif}
+footer h4{color:#f1f1ef;margin:0 0 10px;font:600 18px Cinzel,"Trajan Pro",Georgia,serif}
 footer a{display:block;text-decoration:none;padding:3px 0}
 footer a:hover{color:#f3e0b0}
 .legal{border-top:1px solid #2a2a2a;margin-top:32px;padding-top:18px;font-size:13px;color:#8b8b8b}
@@ -175,7 +175,7 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;max-width:440px}
 .pay{display:flex;gap:16px;flex-wrap:wrap}
 .pr{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
 .pr .price{margin-top:0}
-.cmp{min-height:40px;padding:0 10px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 13px Archivo,sans-serif;cursor:pointer;border-radius:2px}
+.cmp{min-height:40px;padding:0 10px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 13px Archivo,system-ui,sans-serif;cursor:pointer;border-radius:2px}
 .cmp[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 .btn:disabled{opacity:.45;cursor:default}
 #cmpbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#141414;color:#f1f1ef;border:1px solid var(--goldf);max-width:calc(100vw - 24px);font-size:14px}
@@ -192,10 +192,10 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;max-width:440px}
 .qs{color:var(--mute);font-size:14px;margin:0 0 6px}
 .qo{display:grid;gap:10px;margin:18px 0 6px}
 .qr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
-.qc{display:grid;gap:2px;align-content:start;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:10px;cursor:pointer;font:14px Archivo,sans-serif}
+.qc{display:grid;gap:2px;align-content:start;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:10px;cursor:pointer;font:14px Archivo,system-ui,sans-serif}
 .qc:hover{border-color:var(--gold)}
 .qc .price{margin-top:4px;font-size:15px}
-.lk{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:44px;font:14px Archivo,sans-serif;padding:0}
+.lk{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:44px;font:14px Archivo,system-ui,sans-serif;padding:0}
 #seen h3{margin:40px 0 14px}
 .sv{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
 .sv .qc{flex:none;width:160px}
@@ -245,7 +245,7 @@ nav.main a:hover{color:var(--ink);text-decoration:underline;text-underline-offse
 .btiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .btiles button{display:grid;gap:4px;place-content:center;text-align:center;min-height:112px;padding:14px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);cursor:pointer}
 .btiles button:hover{background:var(--tile)}
-.btiles b{font:500 24px "Cormorant Garamond",Georgia,serif}
+.btiles b{font:500 24px Cinzel,"Trajan Pro",Georgia,serif}
 .btiles span{font-size:13px;color:var(--mute)}
 .row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
 .row .card{flex:none;width:min(264px,68vw);scroll-snap-align:start}
@@ -261,8 +261,8 @@ nav.main a:hover{color:var(--ink);text-decoration:underline;text-underline-offse
 .heart[aria-pressed=true]{color:var(--ink)}
 .cb{padding:12px 2px 16px}
 .cb h3{font-size:16px;line-height:1.3}
-.price.poa{font:500 15px Archivo,sans-serif;color:var(--mute)}
-.brands button{font:600 14px Archivo,sans-serif;border-radius:999px;background:var(--bg)}
+.price.poa{font:500 15px Archivo,system-ui,sans-serif;color:var(--mute)}
+.brands button{font:600 14px Archivo,system-ui,sans-serif;border-radius:999px;background:var(--bg)}
 .brands button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .filters{border:0;background:var(--soft);border-radius:14px}
 input,select,textarea{border-radius:8px}
@@ -273,16 +273,16 @@ input[type=range],label.chk input{accent-color:var(--ink)}
 .dark form.f{background:var(--panel);border-color:var(--line)}
 form.f{border-radius:16px}
 .step svg{color:var(--ink)}
-.step b{font:700 16px Archivo,sans-serif}
+.step b{font:700 16px Archivo,system-ui,sans-serif}
 .who div{border-color:var(--line);background:var(--panel);border-radius:12px}
 .who p{color:var(--mute)}
 .proof{background:var(--bg);color:var(--ink);border-top:1px solid var(--line)}
 .proof div{border-color:var(--line);color:var(--mute)}
-.proof b{font:700 16px Archivo,sans-serif;color:var(--ink)}
+.proof b{font:700 16px Archivo,system-ui,sans-serif;color:var(--ink)}
 .journal article{border:0;background:transparent}
 .journal .jart{background:var(--tile);border-radius:12px}
 .journal div{padding:14px 2px}
-.faq summary{font:600 17px Archivo,sans-serif}
+.faq summary{font:600 17px Archivo,system-ui,sans-serif}
 .done{border-color:var(--ink);background:var(--soft);border-radius:12px}
 .mini2,.ln .mini{background:var(--tile);border-radius:8px}
 .qc{border-radius:10px}
@@ -293,7 +293,7 @@ dialog.drawer{border-radius:0}
 #cmpbar{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:8px 10px 8px 20px}
 #cmpbar .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
 #cmpbar .btn.ghost{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 45%,transparent)}
-footer h4{font:700 14px Archivo,sans-serif}
+footer h4{font:700 14px Archivo,system-ui,sans-serif}
 footer a:hover{color:#ffffff}
 @media(max-width:1180px){#hq{display:none}}
 @media(max-width:760px){.promo{grid-template-columns:1fr}.btiles{grid-template-columns:repeat(2,minmax(0,1fr))}.btiles button{min-height:88px}.btiles b{font-size:20px}.util span{display:none}.util{justify-content:center}}
@@ -306,12 +306,12 @@ nav.main a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 #openMenu{display:none}
 .hsw{position:relative}
 #hs{position:absolute;top:calc(100% + 6px);left:0;width:330px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.14);padding:6px;z-index:40}
-#hs button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:6px;border-radius:8px;cursor:pointer;font:14px/1.35 Archivo,sans-serif}
+#hs button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:6px;border-radius:8px;cursor:pointer;font:14px/1.35 Archivo,system-ui,sans-serif}
 #hs button:hover{background:var(--soft)}
 .mini3{height:52px;background:var(--tile);border-radius:6px;display:grid;place-items:center}
 .mini3 svg{height:46px}
 h1.pg{font-size:clamp(36px,4.6vw,58px)}
-h2.big{font:500 clamp(34px,4.2vw,54px)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.015em}
+h2.big{font:500 clamp(34px,4.2vw,54px)/1.05 Cinzel,"Trajan Pro",Georgia,serif;letter-spacing:-.015em}
 .doc{max-width:760px}
 .doc h2{font-size:20px;margin:32px 0 8px}
 .doc p{color:var(--mute);font-size:17px}
@@ -350,7 +350,7 @@ h3{font-weight:600;letter-spacing:0}
 .more{text-transform:uppercase;color:var(--acc);text-decoration:none;font-size:13px;letter-spacing:.04em}
 .more:hover{text-decoration:underline;text-underline-offset:4px}
 .eyebrow{text-transform:uppercase;font-size:12px;letter-spacing:.08em;font-weight:700}
-.util{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:12.5px;font-stretch:112%}
+.util{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:12.5px;font-stretch:100%}
 .util>:last-child{justify-self:end}
 .hd{padding-block:0;min-height:66px;align-items:stretch;max-width:none}
 .brand{padding-right:28px;border-right:1px solid var(--line)}
@@ -472,7 +472,7 @@ html[data-theme=dark]{color-scheme:dark}html[data-theme=light]{color-scheme:ligh
 .bdg{position:absolute;left:10px;top:10px;z-index:2;background:#ffffff;color:#111111;font:600 10.5px Archivo,system-ui,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.05em;padding:5px 8px}
 #bintro{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap;padding:22px 24px;margin-bottom:18px;background:var(--band)}
 #bintro[hidden]{display:none}
-#bintro h3{font:500 34px/1.1 "Cormorant Garamond",serif;margin:4px 0 6px}
+#bintro h3{font:500 34px/1.1 Cinzel,"Trajan Pro",Georgia,serif;margin:4px 0 6px}
 #bintro p{margin:0;max-width:62ch;font-size:15.5px}
 #bintro .eb{font:600 11.5px Archivo,system-ui,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.08em;color:var(--acc)}
 #bintro .bs{display:grid;grid-template-columns:auto auto;gap:2px 10px;align-items:baseline}
@@ -631,7 +631,7 @@ dialog#td{max-width:min(1040px,94vw);width:100%;padding:0}
 #sp svg :is(circle,path){stroke-dasharray:100;stroke-dashoffset:100;animation:spd 1s .1s ease forwards}
 #sp svg path{stroke-width:2.6;animation-delay:.35s}
 #sp svg .g{fill:#d2b274;stroke:none;opacity:0;animation:spf .4s .9s forwards}
-#sp b{font:500 26px "Cormorant Garamond",Georgia,serif;letter-spacing:.34em;margin-right:-.34em;opacity:0;animation:spf .5s .7s forwards}
+#sp b{font:500 26px Cinzel,"Trajan Pro",Georgia,serif;letter-spacing:.34em;margin-right:-.34em;opacity:0;animation:spf .5s .7s forwards}
 #sp span{font:600 9.5px Archivo,system-ui,sans-serif;letter-spacing:.42em;margin-right:-.42em;opacity:0;animation:spf .5s .9s forwards}
 @keyframes spd{to{stroke-dashoffset:0}}@keyframes spf{to{opacity:1}}
 @media(max-width:760px){#cg{display:none}#cgP{right:12px;left:12px;width:auto;bottom:72px}#totop{bottom:74px}}
@@ -651,7 +651,7 @@ dialog#td{max-width:min(1040px,94vw);width:100%;padding:0}
 .story p+p{margin-top:10px}
 .wis{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,72px);counter-reset:wi}
 .wis li{counter-increment:wi;border-top:1px solid var(--line);padding:22px 0 24px;display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:8px}
-.wis li::before{content:counter(wi,decimal-leading-zero);font:500 30px "Cormorant Garamond",Georgia,serif;color:var(--acc);grid-row:1/3;line-height:1}
+.wis li::before{content:counter(wi,decimal-leading-zero);font:500 30px Cinzel,"Trajan Pro",Georgia,serif;color:var(--acc);grid-row:1/3;line-height:1}
 .wis b{font:600 19px/1.3 Archivo,system-ui,sans-serif}
 .wis p{grid-column:2;margin:8px 0 0;color:var(--mute);font-size:16px;max-width:52ch}
 .auth p{line-height:1.55}
@@ -661,7 +661,7 @@ dialog#td{max-width:min(1040px,94vw);width:100%;padding:0}
 .ana{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:center}
 .anw{background:var(--tile);padding:18px}
 #anS{width:100%;height:auto;display:block}
-.anp{cursor:pointer}.anp circle{fill:#ffffff;stroke:#111111;stroke-width:.8}.anp text{font:700 6.5px Archivo,sans-serif;fill:#111111;pointer-events:none}
+.anp{cursor:pointer}.anp circle{fill:#ffffff;stroke:#111111;stroke-width:.8}.anp text{font:700 6.5px Archivo,system-ui,sans-serif;fill:#111111;pointer-events:none}
 .anp.on circle{fill:#d2b274;stroke:#ffffff}.anp:focus{outline:none}.anp:focus-visible circle{stroke:#d2b274;stroke-width:2}
 #anL{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;counter-reset:an}
 #anL li{counter-increment:an}
@@ -674,7 +674,7 @@ dialog#td{max-width:min(1040px,94vw);width:100%;padding:0}
 .tl::-webkit-scrollbar{display:none}
 .tl article{flex:none;width:min(250px,72vw);scroll-snap-align:start;padding:20px 22px 6px 0;position:relative;display:grid;gap:3px;align-content:start}
 .tl article::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;background:var(--acc);transform:rotate(45deg)}
-.tl .yr{font:500 40px "Cormorant Garamond",Georgia,serif;color:var(--acc);line-height:1}
+.tl .yr{font:500 40px Cinzel,"Trajan Pro",Georgia,serif;color:var(--acc);line-height:1}
 .tl b{font:600 17px Archivo,system-ui,sans-serif;margin-top:6px}.tl small{font-size:12.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
 .tl p{color:var(--mute);font-size:15px;margin:8px 0 6px}.tl .lk{justify-self:start}
 #mega{position:absolute;left:0;right:0;top:100%;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(0,0,0,.12);animation:vfade .2s ease}
@@ -769,7 +769,7 @@ dialog#pd,dialog#td,#cgP,#mega{border-top:2px solid var(--g1)}
 #mvS .bal{animation:bal .5s ease-in-out infinite alternate;stroke:#f3e0b0}
 #mvS .hsp{stroke-width:.6}
 #mvS .br{fill:rgba(11,11,11,.86);stroke:#f3e0b0}
-#mvS text{font:600 8px Archivo,sans-serif;letter-spacing:.34em;fill:rgba(210,178,116,.7);stroke:none}
+#mvS text{font:600 8px Archivo,system-ui,sans-serif;letter-spacing:.34em;fill:rgba(210,178,116,.7);stroke:none}
 @keyframes gsp{to{transform:rotate(360deg)}}@keyframes bal{from{transform:rotate(-42deg)}to{transform:rotate(42deg)}}
 footer.band{background-image:repeating-radial-gradient(circle at 0 0,rgba(210,178,116,.04) 0 1px,transparent 1px 11px)}
 .card .art{transition:transform .25s ease;will-change:transform}
@@ -830,7 +830,7 @@ html[data-theme=dark] .lg{fill:url(#mgl)}
 h1.pg{font-family:Cinzel,"Trajan Pro",Georgia,serif;font-weight:500;letter-spacing:.06em}
 .btiles b,#bintro h3{font-family:Cinzel,"Trajan Pro",Georgia,serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
 .btiles b{font-size:19px}#bintro h3{font-size:28px}
-.wis li::before,.tl .yr{font-family:Cinzel,Georgia,serif;font-weight:500}
+.wis li::before,.tl .yr{font-family:Cinzel,"Trajan Pro",Georgia,serif;font-weight:500}
 .wis li::before{font-size:25px}.tl .yr{font-size:34px}
 .mvb h2,.acta h2{font-family:Cinzel,"Trajan Pro",Georgia,serif;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
 .mvb h2{font-size:clamp(26px,3.4vw,42px)}
@@ -960,7 +960,7 @@ footer .legal a{padding:0;text-decoration:underline;text-underline-offset:3px}
 .hbs{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:h}
 .hbs li{counter-increment:h;padding:22px 24px 6px 0;border-top:1px solid var(--gold-500);display:grid;gap:8px;align-content:start;position:relative}
 .hbs li+li{padding-left:24px;border-left:1px solid color-mix(in srgb,var(--gold-500) 35%,transparent)}
-.hbs li::before{content:"0" counter(h);font:500 34px Cinzel,serif;color:var(--acc);line-height:1}
+.hbs li::before{content:"0" counter(h);font:500 34px Cinzel,"Trajan Pro",Georgia,serif;color:var(--acc);line-height:1}
 .hbs b{font:600 15px Archivo,system-ui,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:.05em}
 .hbs span{font-size:14.5px;line-height:1.55;color:var(--mute)}
 .hbc{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
@@ -973,7 +973,7 @@ footer .legal a{padding:0;text-decoration:underline;text-underline-offset:3px}
  html,body{background:#fff!important;color:#000!important}
  dialog#pd{position:static!important;display:block!important;width:auto!important;max-width:none!important;max-height:none!important;height:auto!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#000!important;overflow:visible!important;padding:0!important;margin:0!important}
  dialog:not(#pd){display:none!important}
- #pd::before{content:"MERIDIAN CHRONO GROUP";display:block;font:600 20px Cinzel,serif;letter-spacing:.14em;border-bottom:1px solid #a5854a;padding-bottom:10px;margin-bottom:18px}
+ #pd::before{content:"MERIDIAN CHRONO GROUP";display:block;font:600 20px Cinzel,"Trajan Pro",Georgia,serif;letter-spacing:.14em;border-bottom:1px solid #a5854a;padding-bottom:10px;margin-bottom:18px}
  #pd::after{content:"+1 (520) 728-4553  |  info@meridianchrono.com  |  Price and availability are confirmed in writing. Independent dealer, not affiliated with any brand.";display:block;font-size:11px;color:#555;border-top:1px solid #ccc;margin-top:18px;padding-top:10px}
  #pd .pn,#pd .x,#pd .actions,#pd .fit,#pd .sim,#pd .acc,#pd .pst,#pd .seen,#pd .fine,#pd .fine+p{display:none!important}
  #pd .pd{display:grid;grid-template-columns:38% 1fr;gap:24px}
@@ -1278,7 +1278,7 @@ dialog#lb::backdrop{background:#050505}
 .mvs button>i{position:absolute;left:0;right:0;top:8px;height:3px;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden}
 .mvs button>i>i{position:absolute;inset:0;background:linear-gradient(90deg,#a5854a,#f3e0b0);transform-origin:0 50%;transform:scaleX(0)}
 .mvs b{font:600 18px/1 Archivo,system-ui,sans-serif;color:#d2b274;font-variant-numeric:tabular-nums}
-.mvs span{font:600 10px/1.3 Archivo,system-ui,sans-serif;font-stretch:110%;letter-spacing:.04em;text-transform:uppercase;padding-right:6px}
+.mvs span{font:600 10px/1.3 Archivo,system-ui,sans-serif;font-stretch:125%;letter-spacing:.04em;text-transform:uppercase;padding-right:6px}
 #mvN{position:absolute;left:-7px;top:2px;width:14px;height:14px;border-radius:50%;background:#f3e0b0;box-shadow:0 0 0 4px rgba(210,178,116,.25),0 2px 8px rgba(0,0,0,.6);pointer-events:none;will-change:transform}
 .mvd{max-width:520px;min-height:3.1em;margin:14px auto 0;text-align:center;font-size:15px;line-height:1.5;color:#e9e6df;opacity:0}
 .mvd.in{opacity:1;transition:opacity .6s ease}
@@ -1332,6 +1332,14 @@ dialog#gs::backdrop{background:rgba(4,4,4,.78);backdrop-filter:blur(6px)}
 @media(hover:none){.gsf{display:none}}
 /* vault spacing in step with the other dark bands */
 .vault{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+/* v36 type system: Cinzel for headings and display figures, Archivo for everything else */
+:root{--fd:Cinzel,"Trajan Pro",Georgia,serif;--fb:Archivo,system-ui,sans-serif}
+html,body,button,input,select,textarea,optgroup{font-family:var(--fb)}
+h1,h2,.h3-head h1,.hs .ht h1{font-family:var(--fd)!important;font-weight:500!important;font-style:normal!important;font-stretch:100%!important;text-transform:uppercase;letter-spacing:.04em}
+h3,h4,h5,h6{font-family:var(--fb)!important;font-style:normal}
+.h3-head h1{font-size:clamp(25px,3vw,40px);line-height:1.2}
+h1,h2{overflow-wrap:break-word}
+.igf h2{font-size:clamp(16px,5.2vw,34px);letter-spacing:.02em;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -1355,7 +1363,7 @@ dialog#gs::backdrop{background:rgba(4,4,4,.78);backdrop-filter:blur(6px)}
 
 <main id="home">
 <section class="hero h3" id="h3" data-view="home">
-<div class="h3-head"><p class="eyebrow">Concept 01 · Flying tourbillon chronograph</p><h1>Access you can't buy at retail.</h1></div>
+<div class="h3-head"><p class="eyebrow">Concept 01 · Tourbillon chronograph</p><h1>Access you can't buy at retail.</h1></div>
 <div class="h3-stage" id="h3s">
 <img class="h3-poster" src="photos/hero3d.webp" srcset="photos/hero3d-m.webp 720w, photos/hero3d.webp 1400w" sizes="(max-width:900px) 100vw, 60vw" width="1400" height="1400" alt="Meridian concept watch: an open-worked flying tourbillon chronograph in steel" fetchpriority="high">
 <canvas role="img" aria-label="Interactive 3D watch. Drag to turn it, use the slider to take it apart."></canvas>
@@ -2299,8 +2307,8 @@ $("#apptForm").addEventListener("submit",()=>{const d=$("#aDate").value,box=$("#
  $("#tuGo").onclick=()=>{const w=W.find(x=>x.id==+$("#tuW").value);$("#lToward").value=w.b+" "+w.m+" ("+w.r+")";$("#lWant").value="Trade toward another watch";$("#sellForm").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("#lBrand").focus(),500)}}
 /* size compare */
 {const o=W.filter(w=>!w.nomm).map(w=>`<option value="${w.id}">${esc(w.b+" "+w.m)} (${w.mm} mm)</option>`).join("");$("#szA").innerHTML=o;$("#szB").innerHTML=o;$("#szA").value=5;$("#szB").value=9;
- const go=()=>{const a=W.find(w=>w.id==+$("#szA").value),b=W.find(w=>w.id==+$("#szB").value),k=2.5,c=(x,mm,cl,ds)=>`<circle cx="${x}" cy="85" r="${mm/2*k}" fill="none" stroke="${cl}" stroke-width="2"${ds?' stroke-dasharray="5 4"':""}/><text x="${x}" y="${85+mm/2*k+14}" text-anchor="middle" font-size="10" fill="currentColor" font-family="Archivo,sans-serif">${mm} mm</text>`;
-  $("#szS").innerHTML=c(66,a.mm,"currentColor")+c(178,b.mm,"#d2b274")+`<circle cx="66" cy="85" r="${b.mm/2*k}" fill="none" stroke="#d2b274" stroke-width="1.2" stroke-dasharray="3 4" opacity=".8"/><circle cx="266" cy="85" r="${24.26/2*k}" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><text x="266" y="88" text-anchor="middle" font-size="8" fill="currentColor" opacity=".6" font-family="Archivo,sans-serif">25¢</text>`;
+ const go=()=>{const a=W.find(w=>w.id==+$("#szA").value),b=W.find(w=>w.id==+$("#szB").value),k=2.5,c=(x,mm,cl,ds)=>`<circle cx="${x}" cy="85" r="${mm/2*k}" fill="none" stroke="${cl}" stroke-width="2"${ds?' stroke-dasharray="5 4"':""}/><text x="${x}" y="${85+mm/2*k+14}" text-anchor="middle" font-size="10" fill="currentColor" font-family="Archivo,system-ui,sans-serif">${mm} mm</text>`;
+  $("#szS").innerHTML=c(66,a.mm,"currentColor")+c(178,b.mm,"#d2b274")+`<circle cx="66" cy="85" r="${b.mm/2*k}" fill="none" stroke="#d2b274" stroke-width="1.2" stroke-dasharray="3 4" opacity=".8"/><circle cx="266" cy="85" r="${24.26/2*k}" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><text x="266" y="88" text-anchor="middle" font-size="8" fill="currentColor" opacity=".6" font-family="Archivo,system-ui,sans-serif">25¢</text>`;
   const d=Math.round((b.mm-a.mm)*10)/10;$("#szR").innerHTML=d==0?"The same size on paper.":`The ${esc(b.m)} is <b>${Math.abs(d)} mm ${d>0?"larger":"smaller"}</b> across.`};
  $("#szA").oninput=go;$("#szB").oninput=go;go()}
 /* movement animation */
@@ -2384,7 +2392,7 @@ $("#ftop").onclick=()=>scrollTo({top:0,behavior:"smooth"});
 if(innerWidth<760)$("#imp").open=false;
 /* chronograph */
 {let tk="";for(let i=0;i<60;i++)tk+=`<line x1="100" y1="${i%5?10:8}" x2="100" y2="${i%5?15:20}" stroke="currentColor" stroke-width="${i%5?.8:1.8}" transform="rotate(${i*6} 100 100)"/>`;for(let i=0;i<30;i+=5)tk+=`<line x1="100" y1="118" x2="100" y2="122" stroke="currentColor" stroke-width="1" transform="rotate(${i*12} 100 142)"/>`;
- $("#chS").innerHTML=`<circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="1.8"/>${tk}<circle cx="100" cy="142" r="26" fill="none" stroke="currentColor" stroke-width=".8"/><text x="100" y="62" text-anchor="middle" font-family="Archivo,sans-serif" font-size="7.5" letter-spacing="2.5" fill="currentColor">MERIDIAN</text><line id="chM" x1="100" y1="142" x2="100" y2="121" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line id="chH" x1="100" y1="118" x2="100" y2="16" stroke="#d2b274" stroke-width="1.6" stroke-linecap="round"/><circle cx="100" cy="100" r="3.4" fill="#d2b274"/>`;
+ $("#chS").innerHTML=`<circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="1.8"/>${tk}<circle cx="100" cy="142" r="26" fill="none" stroke="currentColor" stroke-width=".8"/><text x="100" y="62" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-size="7.5" letter-spacing="2.5" fill="currentColor">MERIDIAN</text><line id="chM" x1="100" y1="142" x2="100" y2="121" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line id="chH" x1="100" y1="118" x2="100" y2="16" stroke="#d2b274" stroke-width="1.6" stroke-linecap="round"/><circle cx="100" cy="100" r="3.4" fill="#d2b274"/>`;
  let run=false,t0=0,acc=0,laps=[];const el=()=>acc+(run?performance.now()-t0:0),f=ms=>{const c=Math.floor(ms/10),m=Math.floor(c/6000),s2=Math.floor(c/100)%60;return String(m).padStart(2,"0")+":"+String(s2).padStart(2,"0")+"."+String(c%100).padStart(2,"0")};
  const draw=()=>{const ms=el();$("#chT").textContent=f(ms);$("#chH").setAttribute("transform",`rotate(${ms/1000*6%360} 100 100)`);$("#chM").setAttribute("transform",`rotate(${ms/60000*12%360} 100 142)`);if(run)requestAnimationFrame(draw)};
  $("#chGo").onclick=()=>{if(run){acc=el();run=false}else{t0=performance.now();run=true;requestAnimationFrame(draw)}$("#chGo").textContent=run?"Stop":"Start";draw()};
@@ -2399,7 +2407,7 @@ if(innerWidth<760)$("#imp").open=false;
 {const G=[[6.25,34,38],[7,36,40],[7.75,39,42],[99,41,45]],go=()=>{const v=+$("#wgI").value,g=G.find(x=>v<x[0]),n=W.filter(w=>w.mm>=g[1]&&w.mm<=g[2]).length;$("#wgV").textContent=v+" in ("+(v*2.54).toFixed(1)+" cm)";$("#wgR").innerHTML=`Look at <b>${g[1]} to ${g[2]} mm</b> cases. <span>${n} in hand right now.</span>`};$("#wgI").oninput=go;go()}
 /* about: team and promises */
 {const T=[["Rushik Dave","Founder","A collector before he was a dealer. Rushik leads sourcing personally and still makes many of the calls himself."],["Elena Marchetti","Head of Authentication","Elena runs the bench where every watch is opened, measured and checked against its reference. Nothing is offered until she has signed it off."],["Tomas Keller","Watchmaker","Tomas inspects movements, regulates timing and tells us plainly when a watch needs work before it can be sold."],["Daniel Okafor","Client Director","Daniel is the first call for most clients. He takes the brief, keeps you updated through a search and stays on it until the watch is on your wrist."],["Priya Raman","Sourcing, India and the Middle East","Priya looks after our dealer and collector relationships from Mumbai to Dubai, and often hears about a piece before it is listed anywhere."],["Hannah Brooks","Operations and Delivery","Hannah arranges payment, paperwork and shipping, and makes sure every watch arrives exactly as described."],["Arjun Mehta","Editor, the Journal","Arjun writes the journal and the glossary. His job is to explain watches in plain English."]];
- $("#team").innerHTML=T.map(t=>`<article><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="50" cy="50" r="43.5" fill="none" stroke="currentColor" stroke-width=".5"/><path d="M50 2l2.6 4-2.6 4-2.6-4z" fill="#d2b274"/><text x="50" y="61" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="27" fill="currentColor">${t[0].split(" ").map(x=>x[0]).join("")}</text></svg><div><h3>${t[0]}</h3><span>${t[1]}</span><p>${t[2]}</p></div></article>`).join("");
+ $("#team").innerHTML=T.map(t=>`<article><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="50" cy="50" r="43.5" fill="none" stroke="currentColor" stroke-width=".5"/><path d="M50 2l2.6 4-2.6 4-2.6-4z" fill="#d2b274"/><text x="50" y="61" text-anchor="middle" font-family="Cinzel,"Trajan Pro",Georgia,serif" font-size="27" fill="currentColor">${t[0].split(" ").map(x=>x[0]).join("")}</text></svg><div><h3>${t[0]}</h3><span>${t[1]}</span><p>${t[2]}</p></div></article>`).join("");
  $("#exp").innerHTML=[["search","Photos of the exact watch","You see the piece itself, with its papers, before you commit to anything."],["auth","A straight answer on price","One number, explained. If we think a watch is overpriced, we say so."],["people","One specialist throughout","The person who takes your brief is the person who hands over the watch."],["lock","No pressure and no publicity","Take the time you need. What you buy stays between us."]].map(x=>`<div>${ico(x[0])}<h3>${x[1]}</h3><p>${x[2]}</p></div>`).join("")}
 /* journal */
 $("#jr").innerHTML=J.map(j=>{const w=W.find(x=>x.id==[1,2,3][j.w-1]);return`<article><svg class="jart" viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="360" height="150" style="fill:var(--tile)"/><circle cx="270" cy="75" r="110" style="fill:var(--soft)"/><svg x="190" y="-20" width="140" height="210" viewBox="0 0 120 200">${art(w)}</svg></svg><div><h3>${esc(j.t)}</h3><p>${esc(j.x)}</p></div></article>`}).join("");

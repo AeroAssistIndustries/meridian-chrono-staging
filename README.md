@@ -44,3 +44,7 @@ The home page hero on staging is an interactive 3D concept watch ("Concept 01", 
 - The same module also drives the "Opened, measured, checked" section in the middle of the home page (24 Dec 2026). It replaces the 72-frame image sequence (`photos/seq`, removed from this repo) and offers two watches: "Classic automatic" (113 components, the earlier watch rebuilt in the live engine) and "Concept 01 tourbillon". Both stages have case and dial finishes and a lights-off mode that shows the lume.
 - `photos/classic3d.webp`: poster for the middle section.
 - Going live needs `h3d/hero3d.js` and the three poster files uploaded as well as the 48 page files.
+
+## Type system (24 Dec 2026)
+
+Two families only: Cinzel for every h1 and h2 and for display figures, Archivo for everything else (body, labels, buttons, form controls). Cormorant Garamond was removed, including from the Google Fonts request. The rules are in the `v36 type system` block at the end of the stylesheet.
