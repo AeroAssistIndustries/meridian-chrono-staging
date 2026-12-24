@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { TAU, V2, lathe, ring, ringProf, annulus, ext, circPath, circShape, sector, gearShape, windows, wheelShape, stadium, poly, spiralTube } from './geo.js';
 
 const rgb = (r, g, b) => new THREE.Color().setRGB(r, g, b);
@@ -320,6 +321,25 @@ export function createWatch(T, model = 'concept') {
   }
 
   (model === 'classic' ? buildClassic : buildConcept)();
+  // merge static meshes that share a material under each moving node: far fewer draw calls
+  (function bake() {
+    const dyn = new Set(parts.map(p => p.g)); Object.values(H).forEach(o => dyn.add(o));
+    if (byId.case.crown) dyn.add(byId.case.crown); (byId.case.push || []).forEach(o => dyn.add(o)); (byId.strap.halves || []).forEach(h => dyn.add(h[0]));
+    root.updateMatrixWorld(true);
+    for (const D of dyn) {
+      const inv = new THREE.Matrix4().copy(D.matrixWorld).invert(), sets = new Map();
+      const walk = o => { for (const c of o.children) { if (dyn.has(c) || c.isInstancedMesh) continue; if (c.isMesh) { const k = c.material.uuid + '|' + c.renderOrder; if (!sets.has(k)) sets.set(k, []); sets.get(k).push(c); } walk(c); } };
+      walk(D);
+      for (const list of sets.values()) {
+        if (list.length < 2) continue;
+        const gs = list.map(m => { const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); for (const n of Object.keys(g.attributes)) if (n !== 'position' && n !== 'normal' && n !== 'uv') g.deleteAttribute(n); g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld)); return g; });
+        const merged = mergeGeometries(gs, false); if (!merged) continue;
+        const mm = new THREE.Mesh(merged, list[0].material); mm.renderOrder = list[0].renderOrder; D.add(mm);
+        for (const m of list) m.parent.remove(m); gs.forEach(g => g.dispose());
+      }
+      const prune = o => { for (const c of [...o.children]) { if (dyn.has(c)) continue; prune(c); if (!c.isMesh && !c.isInstancedMesh && c.children.length === 0) o.remove(c); } }; prune(D);
+    }
+  })();
   const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
   let zc = 0;
   function setExplode(e) {

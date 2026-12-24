@@ -32,9 +32,10 @@ export async function mount(el, opts = {}) {
     wk = -1;
   }
   const v = new THREE.Vector3(); let wk = -1; mkLabels();
+  const slow = { n: 0, ema: .016, lvl: 0 }; let pr = Math.min(devicePixelRatio || 1, opts.maxDpr || 2);
   function size() {
     const r = canvas.getBoundingClientRect(), w = Math.max(2, Math.round(r.width)), h = Math.max(2, Math.round(r.height));
-    if (w === st.w && h === st.h) return; st.w = w; st.h = h; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, opts.maxDpr || 2)); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    if (w === st.w && h === st.h) return; st.w = w; st.h = h; renderer.setPixelRatio(pr); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
   }
   function fit(dt) {
     const tv = Math.tan(cam.fov * Math.PI / 360), pad = 1 - Math.min(.3, 2 * (34 * st.lab) / st.h), th = tv * cam.aspect;
@@ -68,7 +69,8 @@ export async function mount(el, opts = {}) {
   }
   let last = 0;
   function frame(now, force) {
-    const dt = force ? 0 : Math.max(0, Math.min(.05, (now - last) / 1000 || 0)); last = Math.max(last, now); size();
+    const raw = force ? 0 : Math.max(0, (now - last) / 1000 || 0), dt = Math.min(.05, raw); last = Math.max(last, now); size();
+    if (raw > 0 && raw < .5) { slow.n++; slow.ema += (raw - slow.ema) * .05; if (slow.n > 120 && slow.ema > .042 && slow.lvl < 2) { slow.lvl++; slow.n = 0; if (slow.lvl === 1 && glow) { glow.remove(); glow = gctx = null; } else { pr = Math.max(1, pr * .7); st.w = -1; size(); } } }
     if (st.auto && !force) {
       st.t = (st.t + dt) % KEYS[KEYS.length - 1][0];
       let i = 0; while (i < KEYS.length - 2 && st.t > KEYS[i + 1][0]) i++;
