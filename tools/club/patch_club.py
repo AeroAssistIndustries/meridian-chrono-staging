@@ -83,6 +83,6 @@ once('document.querySelectorAll("#faq details").forEach(d=>{', 'document.querySe
 once('go:()=>{location.hash="#faq";setTimeout(()=>{const f=$("#fq");if(f&&f.value){f.value="";f.dispatchEvent(new Event("input",{bubbles:true}))}d.hidden=false;d.open=true;d.scrollIntoView({block:"center"})},160)}})});', 'go:()=>{location.hash=CQ?"#club":"#faq";setTimeout(()=>{const f=$("#fq");if(!CQ&&f&&f.value){f.value="";f.dispatchEvent(new Event("input",{bubbles:true}))}d.hidden=false;d.open=true;d.scrollIntoView({block:"center"})},160)}})});')
 once('const GSY={refund:"return",', 'const GSY={membership:"club",member:"club",members:"club",rewards:"club",reward:"club",loyalty:"club",discount:"club",discounts:"club",deals:"club",deal:"club",refund:"return",')
 once('const run=T=>I.map(x=>{let sc=0;', 'const run=T=>I.map(x=>{if(x.w&&clLock(x.w.id))return null;let sc=0;')
-once('hero3d.js?v=4', 'hero3d.js?v=5', n=s.count('hero3d.js?v=4'), must=False)
+s = re.sub(r'hero3d\.js\?v=\d+', 'hero3d.js?v=6', s)
 open(P, 'w').write(s)
 print('patched', len(s))
