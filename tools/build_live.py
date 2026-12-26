@@ -2,7 +2,7 @@
 usage: build_live.py <staging index.html> <out index.html>
 Live differs from staging in: no noindex, canonical + og:url, absolute asset paths, clean URLs for page links."""
 import re, sys
-VIEWS = ["shop", "sell", "source", "authentication", "about", "journal", "faq", "contact", "tools", "terms", "privacy"]
+VIEWS = ["shop", "sell", "source", "authentication", "about", "journal", "faq", "contact", "tools", "terms", "privacy", "club", "cardstudio"]
 BASE_S = "https://aeroassistindustries.github.io/meridian-chrono-staging/"
 BASE_L = "https://meridianchrono.com/"
 

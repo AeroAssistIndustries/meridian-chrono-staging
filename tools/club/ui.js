@@ -1,0 +1,51 @@
+/* club-ui:start */
+function clGate(){const d=$("#clG");if(/^#watch-/.test(location.hash))history.replaceState(null,"",location.pathname+location.search+(LIVE||view=="home"?"":"#"+view));d.open||d.showModal()}
+function clNewNo(){const a=new Uint32Array(1);crypto.getRandomValues(a);const n=String(a[0]%1e6).padStart(6,"0");return"CC "+String(new Date().getFullYear()).slice(2)+" "+n.slice(0,3)+" "+n.slice(3)}
+let clA=null,clJ=null;
+const clPerson=()=>isMem()?{name:mem.n,nos:{club:mem.no},since:mem.since}:{name:($("#clName")||{}).value||"",nos:{},since:""};
+function clBoot(S,o){const L=document.getElementById("mlogo");return h3load().then(m=>m.mountCards(S,Object.assign({logo:L?L.innerHTML:"",person:clPerson()},o))).then(a=>{S.cl=a;S.querySelector("canvas").addEventListener("pointerdown",()=>S.classList.add("used"));requestAnimationFrame(()=>S.classList.add("on"));return a},e=>{S.classList.add("nogl");throw e})}
+function clCards(){const p=clPerson();[clA,clJ].forEach(a=>a&&a.person(p))}
+const clDl=(url,name)=>{const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()};
+function clJoinPaint(){const B=$("#clJB");if(!B)return;const F=$("#clForm"),H=B.querySelector("h2"),L=B.querySelector(".lede");B.querySelector(".clw")?.remove();
+ if(!isMem()){F.hidden=false;L.hidden=false;H.textContent="Join ChronoClub";$("#clJN").textContent="Your card updates as you type.";return}
+ F.hidden=true;L.hidden=true;H.textContent="Your membership";$("#clJN").textContent="Drag to turn. Tap to flip.";
+ const txt=`ChronoClub membership\nName: ${mem.n}\nMember no.: ${mem.no}\nEmail: ${mem.e}\nMobile: ${mem.p||"-"}\nInterested in: ${mem.i}\nFirst-look alerts: ${mem.ok?"Yes, by email or text":"No"}\nJoined: ${mem.d}`;
+ B.insertAdjacentHTML("beforeend",`<div class="clw"><h3>Welcome to ChronoClub, ${esc(mem.n.split(" ")[0])}.</h3><p class="no">MEMBER NO. ${esc(mem.no)}</p><p>Your card is saved on this device. First-look pieces are now open in the shop${CLUB.credit?`, and your ${usd(CLUB.credit)} first-purchase credit is attached to your number`:""}.</p><div class="ctas"><button type="button" class="btn" id="clSave">Save my card</button><a class="btn ghost" href="#shop">See first look</a></div><div class="last"><b>One last step</b><p>Send your membership to our concierge so we can add you to first-look alerts.</p>${done(txt,"Your ChronoClub membership is ready")}</div><button type="button" class="lk" id="clOut">Remove this card from this device</button></div>`)}
+function clSync(){const m=isMem(),P=CLUB.first.map(i=>W.find(w=>w.id==i)).filter(Boolean),n=P.length;
+ $("#clubN").hidden=!m;$("#openClub").setAttribute("aria-label",m?"Your ChronoClub membership":"ChronoClub membership");
+ const c=$("#clCta");if(c)c.textContent=m?"View my card":"Join free";
+ const sb=$("#clSB");if(sb){sb.hidden=!n;sb.innerHTML=m?`<p><b>ChronoClub member.</b> You have first look at ${n} ${n==1?"piece":"pieces"} before ${n==1?"it is":"they are"} listed.</p><div class="pcs">${P.map(w=>`<button type="button" data-fl="${w.id}">${esc(w.b)} ${esc(w.m)}</button>`).join("")}</div>`:`<p><b>ChronoClub first look.</b> ${n} ${n==1?"piece is":"pieces are"} being shown to members before ${n==1?"it is":"they are"} listed.</p><a class="btn" href="#club">Join free</a>`}
+ clJoinPaint()}
+document.querySelectorAll("[data-clv]").forEach(x=>{const k=x.dataset.clv;x.textContent=k=="credit"?usd(CLUB.credit).replace(" ","\u00a0"):k=="back"?CLUB.back+"%":CLUB[k]+" hours"});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-clgo]"),fl=e.target.closest("[data-fl]");if(fl){openPD(+fl.dataset.fl);return}if(!g)return;
+ const go=()=>{const t=$("#"+g.dataset.clgo);if(!t)return;t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});const f=t.querySelector("form:not([hidden]) input");if(f)setTimeout(()=>f.focus({preventScroll:true}),650)};
+ if(view!="club"){location.hash="club";setTimeout(go,120)}else go()});
+{const G=$("#clG");G.addEventListener("click",e=>{if(e.target==G||e.target.closest(".x,[data-x]"))G.close()})}
+{const I=$("#clInt");BR.forEach(b=>I.add(new Option(b)))}
+$("#clForm").addEventListener("submit",e=>{e.preventDefault();const n=$("#clName"),em=$("#clEmail"),nv=n.value.trim().replace(/\s+/g," "),ev=em.value.trim();
+ if(nv.length<2){n.focus();n.setAttribute("aria-invalid","true");return}n.removeAttribute("aria-invalid");
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ev)){em.focus();em.setAttribute("aria-invalid","true");return}em.removeAttribute("aria-invalid");
+ mem={n:nv,e:ev,p:$("#clPhone").value.trim(),i:$("#clInt").value,ok:$("#clOk").checked,no:clNewNo(),since:new Date().getFullYear(),d:new Date().toISOString().slice(0,10)};ls.set("mcg-club",mem);
+ clSync();rows();list();clCards();toast("Welcome to ChronoClub");$("#clJoin").scrollIntoView({block:"start"})});
+$("#clName").addEventListener("input",()=>{if(!isMem())clCards()});
+$("#clJB").addEventListener("click",e=>{
+ if(e.target.id=="clOut"){mem=null;try{localStorage.removeItem("mcg-club")}catch(_){}$("#clForm").reset();clSync();rows();list();clCards();toast("Card removed from this device");return}
+ if(e.target.id=="clSave"){const a=clJ||clA;if(!a){toast("Your card image needs 3D graphics, which are off in this browser");return}if(a===clA)a.select("club");a.flip("front");clDl(a.shot({w:1800,h:1200,single:true}),"ChronoClub-"+mem.no.replace(/\s+/g,"")+".png")}});
+hook("#clPForm",["#cpName","#cpContact","#cpWatch"],()=>`Chrono Plus activation\nName: ${$("#cpName").value}\nContact: ${$("#cpContact").value}\nWatch bought: ${$("#cpWatch").value}\nWhen: ${$("#cpWhen").value||"-"}\nInvoice: ${$("#cpInv").value||"-"}`,"Your Chrono Plus request is ready");
+{const S=$("#clS"),cap=$("#clCap"),CAP={club:"<b>ChronoClub</b> &middot; Brushed steel &middot; Free for everyone",plus:"<b>Chrono Plus</b> &middot; Black lacquer and gold &middot; For owners"},seg=k=>document.querySelectorAll(".clseg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.card==k)));let busy=0,want="club";
+ const boot=()=>{if(busy||clA)return;busy=1;clBoot(S,{card:want,onChange:s=>{cap.innerHTML=CAP[s.card]+(s.face=="back"?" &middot; Back":"");seg(s.card)}}).then(a=>{clA=a}).catch(()=>{})};
+ $(".clseg").addEventListener("click",e=>{const b=e.target.closest("[data-card]");if(!b)return;want=b.dataset.card;seg(want);cap.innerHTML=CAP[want];if(clA)clA.select(want);else boot()});
+ $("#clFlip").addEventListener("click",()=>{if(clA)clA.flip();else boot()});h3see(S,boot)}
+{const S=$("#clJS");let busy=0;h3see(S,()=>{if(busy||clJ)return;busy=1;clBoot(S,{only:"club",res:1024,pad:1.12}).then(a=>{clJ=a}).catch(()=>{})})}
+{const S=$("#czS"),F=$("#czForm"),M=$("#czMsg");let a=null,busy=0;$("#czSince").value=new Date().getFullYear();
+ const k=()=>$("#czCard").value,g=()=>({name:$("#czName").value,nos:{[k()]:$("#czNo").value.trim()},since:$("#czSince").value.trim()});
+ const msg=()=>{const f=($("#czName").value.trim().split(/\s+/)[0])||"there",no=$("#czNo").value.trim()||"(number)";M.textContent=k()=="plus"?`Welcome to Chrono Plus, ${f}.\n\nThank you for your purchase. Your owner's number is ${no}.\n\nAs an owner you now have:\n- First call on rare pieces, ${CLUB.plusEarly} hours before members\n- ${CLUB.back}% of every purchase back as Chrono Credit toward your next watch\n- Priority sourcing\n- A yearly care check and a valuation letter for watches bought from us\n\nYour card is attached. Quote your number whenever you get in touch.\n\nMeridian Chrono Group\n+1 (520) 728-4553`:`Welcome to ChronoClub, ${f}.\n\nYour member number is ${no}.\n\nMembership gives you:\n- First look at new arrivals, ${CLUB.early} hours before they are listed\n- ${usd(CLUB.credit)} off your first watch\n- Alerts on the watches you save\n\nYour card is attached. Quote your number whenever you get in touch.\n\nMeridian Chrono Group\n+1 (520) 728-4553`};
+ const boot=()=>{if(busy||a)return;busy=1;clBoot(S,{card:k(),pair:false,person:g()}).then(x=>{a=x}).catch(()=>{})};
+ F.addEventListener("input",()=>{msg();if(!a)return;a.select(k());a.person(g())});F.addEventListener("submit",e=>e.preventDefault());
+ F.addEventListener("click",e=>{const b=e.target.closest("[data-cz]");if(!b)return;const w=b.dataset.cz;
+  if(w=="msg"){(navigator.clipboard?navigator.clipboard.writeText(M.textContent):Promise.reject()).then(()=>toast("Message copied"),()=>toast("Copy is not available here"));return}
+  if(!a){boot();toast("The card is still loading");return}a.select(k());a.person(g());a.flip(w);
+  clDl(a.shot({w:2400,h:1600,single:true}),[k()=="plus"?"ChronoPlus":"ChronoClub",($("#czNo").value.trim()||"card").replace(/\s+/g,""),w].join("-")+".png")});
+ msg();h3see(S,boot)}
+clSync();
+/* club-ui:end */

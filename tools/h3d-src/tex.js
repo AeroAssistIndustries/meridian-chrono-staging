@@ -120,7 +120,7 @@ export function makeTextures() {
 }
 
 // studio environment for reflections: dark room with softboxes
-export function studio(renderer) {
+export function studio(renderer, o = {}) {
   const s = new THREE.Scene();
   const room = new THREE.Mesh(new THREE.BoxGeometry(40, 24, 40), new THREE.MeshBasicMaterial({ color: new THREE.Color(.05, .05, .056), side: THREE.BackSide }));
   s.add(room);
@@ -136,10 +136,12 @@ export function studio(renderer) {
   panel(9, 6, [-10, 6, -13], [.75, .85, 1], 5);         // cool back kicker
   panel(14, 9, [0, 1, -19], [.9, .93, 1], 1.4);         // back fill
   panel(18, 10, [0, -11, 3], [.6, .6, .66], 1.2);       // floor bounce
+  if (!o.noSparkle) {
   panel(1.2, 1.2, [5, 6, 13], [1, 1, 1], 60);           // sparkles
   panel(1, 1, [-7, 8, 9], [1, .95, .85], 55);
   panel(.8, .8, [2, 9, -10], [1, .9, .75], 50);
   panel(.8, .8, [-11, -2, 10], [.9, .95, 1], 40);
+  }
   const pm = new THREE.PMREMGenerator(renderer);
   const rt = pm.fromScene(s, 0.012);
   pm.dispose(); s.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });

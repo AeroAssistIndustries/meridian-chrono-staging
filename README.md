@@ -68,3 +68,19 @@ meridianchrono.com now carries the 3D hero, the live 3D inspection section with 
 ## Live deploy, 24 Dec 2026
 
 All 48 `index.html` files replaced with this build (per-page head lines kept), `h3d/hero3d.js` replaced. Backup on the host: `site-backups/meridianchrono-before-polish-20261224.zip`. `/blog/` is a separate WordPress install and is not part of this build.
+
+## ChronoClub and Chrono Plus (26 Dec 2026, staging only)
+
+Two linked programs, on a new page `#club` (live: `/club/`), plus hooks across the site.
+
+- **ChronoClub**: free, open to everyone. First look at new arrivals, a first-purchase credit, saved-watch alerts, a personal member card.
+- **Chrono Plus**: owners only, switched on by a purchase (past buyers activate with a form). First call on rare pieces, Chrono Credit on every purchase, priority sourcing, annual care check, valuation letter.
+- **All figures live in one line** of `index.html`: `const CLUB={credit:250,early:48,plusEarly:24,back:1,first:[6,7]}` (US$ credit, hours of first look, hours of owners' first call, % credit back, ids of the watches currently in first look). The page copy, shop, watch pages and card studio all read from it. These figures and the Chrono Plus benefits are stand-ins until Rushik confirms them.
+- **3D member cards**: `mountCards()` in `h3d/hero3d.js` (source `tools/h3d-src/cards.js`). ChronoClub is brushed steel, Chrono Plus is black lacquer and gold; both have a front and back, take a name, number and year, and can be exported as PNG at any size. Still images: `photos/club-cards.webp`, `club-cards-m.webp`, `club-card.webp` (made with `tools/club/cposter.py`).
+- **Joining** saves the member (name, email, mobile, interest, number) in the visitor's browser only, key `mcg-club`. Nothing is sent to a server: like every form on the site, the member sends the details on by email, text or Instagram. A member list therefore exists only once members send that message. Collecting sign-ups automatically needs a small sign-up service on the host, which is not built.
+- **First look in the shop**: watches listed in `CLUB.first` show as locked cards to visitors and open for members; a banner above the grid, a gate dialog, and locked pieces are left out of visitor search. This is a courtesy gate in the browser, not security.
+- **Watch pages** show the first-purchase credit (members) or a join prompt (visitors). Every enquiry, offer and reservation message carries the member number.
+- **Card studio** at `#cardstudio` (live: `/cardstudio/`, not linked from anywhere): type a name, number and year, download the front and back of either card, copy a welcome message. For issuing Chrono Plus cards by hand.
+- Terms and Privacy each gained a membership paragraph. Search knows membership, rewards, discount, deals.
+- Source for all of it is in `tools/club/`; `patch_club.py` re-applies it to `index.html` and is safe to re-run. Tests: `tools/tests/t40.py` (end to end), `t41.py` (live build), `t42.py` (member-state accessibility).
+- For the live site this adds two page folders (`club/`, `cardstudio/`), three images and the new `hero3d.js?v=5`; `cardstudio/` should carry `noindex` and `club/` should be added to `sitemap.xml`.
