@@ -26,7 +26,7 @@ const SANS = 'Archivo,"Helvetica Neue",Arial,sans-serif';
 let shared = null; // drawn once, used by every 3D view on the page
 export const makeTextures = () => shared || (shared = drawTextures());
 function drawTextures() {
-  const T = {}, BIG = (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 820) ? 1024 : 2048;
+  const T = {}, BIG = (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 820) ? 1024 : 1536;
   const lazy = (k, f) => Object.defineProperty(T, k, { configurable: true, enumerable: true, get() { const v = f(); Object.defineProperty(T, k, { value: v }); return v; } });
   const lineText = (g, str, y, size, font, sp, col) => { g.save(); g.font = font.replace('SIZE', size + 'px'); g.fillStyle = col; g.textBaseline = 'middle'; g.textAlign = 'left'; const ws = [...str].map(ch => g.measureText(ch).width + sp * size); let x = -(ws.reduce((a, b) => a + b, 0) - sp * size) / 2; [...str].forEach((ch, i) => { g.fillText(ch, x, y); x += ws[i]; }); g.restore(); };
   { // brushed: streaks along u
@@ -124,6 +124,11 @@ function drawTextures() {
 // studio environment for reflections: dark room with softboxes
 // envMapIntensity only works on a material that holds the environment itself: hand it over to the ones that ask for less
 export function dim(root, scene, L = 1) { root.traverse(o => { if (!o.isMesh) return; const m = o.material; if (!m || m.isMeshBasicMaterial || (m.envMapIntensity === 1 && m.userData.ei === undefined)) return; if (m.userData.ei === undefined) m.userData.ei = m.envMapIntensity; if (m.envMap !== scene.environment) { m.envMap = scene.environment; m.envMapRotation = scene.environmentRotation; m.needsUpdate = true; } m.envMapIntensity = m.userData.ei * L; }); }
+// get a watch ready before it is shown: textures on the graphics card, shaders built without holding up the page
+export async function ready(renderer, root, cam, scene, wait = 9000) {
+  const T = new Set(); root.traverse(o => { if (o.isMesh) for (const k of ['map', 'normalMap', 'bumpMap', 'roughnessMap', 'clearcoatNormalMap', 'alphaMap']) if (o.material[k]) T.add(o.material[k]); }); let n = 0; for (const t of T) { renderer.initTexture(t); if (++n % 3 === 0) await new Promise(r => setTimeout(r, 0)); }
+  await Promise.race([renderer.compileAsync(root, cam, scene).catch(() => 0), new Promise(r => setTimeout(r, wait))]);
+}
 export function studio(renderer, o = {}) {
   const s = new THREE.Scene();
   const room = new THREE.Mesh(new THREE.BoxGeometry(40, 24, 40), new THREE.MeshBasicMaterial({ color: new THREE.Color(.05, .05, .056), side: THREE.BackSide }));

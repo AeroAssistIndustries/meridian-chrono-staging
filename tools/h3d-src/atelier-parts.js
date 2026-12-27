@@ -83,18 +83,18 @@ export function sweep(sy, o) { // closed cross-section swept along the wrist cur
 }
 export function gator() { // scale plates: broad in the middle, smaller toward the edges
   const make = colour => {
-    const W = 1024, H = 2048, [c, g] = cv(W, H), r = rng(19); g.fillStyle = colour ? '#4a4a4a' : '#000'; g.fillRect(0, 0, W, H);
+    const W = 768, H = 1536, [c, g] = cv(W, H), r = rng(19); g.fillStyle = colour ? '#4a4a4a' : '#000'; g.fillRect(0, 0, W, H);
     const cols = [0, .075, .165, .285, .5, .715, .835, .925, 1], cell = (x, y, w, h) => {
-      const p = 5, rd = Math.min(w, h) * .3; g.save(); g.translate(x + w / 2, y + h / 2); g.rotate((r() - .5) * .05); g.beginPath(); g.roundRect(-w / 2 + p, -h / 2 + p, w - 2 * p, h - 2 * p, rd);
+      const p = 4, rd = Math.min(w, h) * .3; g.save(); g.translate(x + w / 2, y + h / 2); g.rotate((r() - .5) * .05); g.beginPath(); g.roundRect(-w / 2 + p, -h / 2 + p, w - 2 * p, h - 2 * p, rd);
       if (colour) { const v = 205 + r() * 50 | 0; g.fillStyle = `rgb(${v},${v},${v})`; g.filter = 'blur(3px)'; g.fill(); } else { g.filter = 'blur(6px)'; g.fillStyle = '#fff'; g.fill(); g.filter = 'none'; g.clip(); const q = g.createRadialGradient(0, 0, 0, 0, 0, Math.max(w, h) * .62); q.addColorStop(0, 'rgba(255,255,255,.8)'); q.addColorStop(1, 'rgba(110,110,110,.35)'); g.fillStyle = q; g.fillRect(-w, -h, 2 * w, 2 * h); for (let i = 0; i < 5; i++) { g.strokeStyle = `rgba(0,0,0,${r() * .13})`; g.lineWidth = 1 + r() * 2; g.beginPath(); g.moveTo((r() - .5) * w, -h / 2); g.quadraticCurveTo((r() - .5) * w, 0, (r() - .5) * w, h / 2); g.stroke(); } } g.restore();
     };
-    for (let i = 0; i < 8; i++) { const x = cols[i] * W, w = (cols[i + 1] - cols[i]) * W, mid = i === 3 || i === 4, base = mid ? 128 : i === 2 || i === 5 ? 84 : 54; let y = -r() * base; while (y < H) { const h = base * (.82 + r() * .4); cell(x, y, w, h); y += h; } } return ctex(c, { color: colour });
+    for (let i = 0; i < 8; i++) { const x = cols[i] * W, w = (cols[i + 1] - cols[i]) * W, mid = i === 3 || i === 4, base = mid ? 96 : i === 2 || i === 5 ? 63 : 41; let y = -r() * base; while (y < H) { const h = base * (.82 + r() * .4); cell(x, y, w, h); y += h; } } return ctex(c, { color: colour });
   };
   return [keepTex('gatB', () => make(false)), keepTex('gatC', () => make(true))];
 }
 // caseback lettering, texture radius 1.06
 export function engraveTex(line, pale) {
-  const S = small() ? 1024 : 2048, [c, g] = cv(S), k = S / 2 / 1.06; g.translate(S / 2, S / 2); g.fillStyle = pale ? 'rgba(226,204,150,.95)' : 'rgba(12,12,14,.85)'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const S = 1024, [c, g] = cv(S), k = S / 2 / 1.06; g.translate(S / 2, S / 2); g.fillStyle = pale ? 'rgba(226,204,150,.95)' : 'rgba(12,12,14,.85)'; g.textAlign = 'center'; g.textBaseline = 'middle';
   const arc = (str, a, size, font, sp, flip) => { g.save(); g.font = font.replace('SIZE', size * k + 'px'); let ws = [...str].map(x => g.measureText(x).width * sp), tot = ws.reduce((x, y) => x + y, 0), lim = 2.5 * .905 * k; if (tot > lim) { g.font = font.replace('SIZE', size * k * lim / tot + 'px'); ws = ws.map(x => x * lim / tot); tot = lim; } let t = a - (flip ? -1 : 1) * tot / (.905 * k) / 2;[...str].forEach((x, i) => { const d = ws[i] / (.905 * k); t += (flip ? -1 : 1) * d / 2; g.save(); g.rotate(flip ? t - Math.PI : t); g.fillText(x, 0, flip ? .905 * k : -.905 * k); g.restore(); t += (flip ? -1 : 1) * d / 2; }); g.restore(); };
   arc('MERIDIAN CHRONO GROUP', 0, .058, `600 SIZE ${SERIF}`, 1.25);
   arc(line || 'YOUR WORDS HERE', Math.PI, line ? .082 : .05, `600 SIZE ${SERIF}`, 1.16, true);

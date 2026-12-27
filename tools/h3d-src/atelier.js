@@ -1,6 +1,6 @@
 // Watch builder engine: the three signature watches, with a camera, lights and picture export.
 import * as THREE from 'three';
-import { makeTextures, studio, dim } from './tex.js';
+import { makeTextures, studio, dim, ready } from './tex.js';
 import { makeWatch } from './signature.js';
 import { clean, SIG } from './signature-data.js';
 const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, TAU = Math.PI * 2;
@@ -13,20 +13,26 @@ export const VIEWS = {
 
 export async function mountBuilder(el, opts = {}) {
   const canvas = el.querySelector('canvas'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.debug.checkShaderErrors = false; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   if (document.fonts && document.fonts.load) await Promise.race([Promise.all([document.fonts.load('600 40px Cinzel'), document.fonts.load('600 40px Archivo')]).catch(() => 0), new Promise(r => setTimeout(r, 1200))]);
   const scene = new THREE.Scene(); scene.environment = studio(renderer);
   const sun = new THREE.DirectionalLight(0xfff4e4, 1.7); sun.position.set(-2.4, 3.6, 5.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -1.3, right: 1.3, top: 1.3, bottom: -1.3, near: 3, far: 11 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .004; sun.shadow.radius = 3.5; scene.add(sun, sun.target);
   const cam = new THREE.PerspectiveCamera(24, 1, .1, 100), pivot = new THREE.Group(); scene.add(pivot);
   const TX = makeTextures();
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches, cache = {}, anim = {};
-  let Q = null, W = null, M = null, B = null, glow = null, gctx = null;
+  let turn = 0, Q = null, W = null, M = null, B = null, glow = null, gctx = null;
   if (!opts.noGlow) { glow = document.createElement('canvas'); glow.className = 'h3-glow'; glow.setAttribute('aria-hidden', 'true'); canvas.after(glow); gctx = glow.getContext('2d'); }
   const st = { yaw: opts.manual ? 0 : -2.6, pitch: .5, z: 1.25, x: 0, y: 0, view: 'all', v: { ...VIEWS.all }, e: 0, eT: 0, L: 1, LT: 1, dist: 9, w: 1, h: 1, drag: false, vy: 0, hx: 0, hy: 0, px: 0, py: 0, rot: Math.PI - .7, rv: 0, sweep: 0, idle: 0, seen: true, zoom: 1, ct: 0, run: false, k: opts.manual ? 1 : 0 };
   function set(next, o = {}) {
     next = clean(next); const swap = !Q || Q.build.sig !== next.sig, first = !Q; let ch = null;
-    if (swap) { if (W) pivot.remove(W.root); Q = cache[next.sig] || (cache[next.sig] = makeWatch(TX, next, { date: opts.date })); W = Q.W; M = Q.M; pivot.add(W.root); Q.set(next, true); st.run = false; st.ct = 0; if (!first && !o.now) ['bezel', 'dial', 'hands', 'strap'].forEach((k, i) => { anim[k] = -.1 * i; }); } else ch = Q.set(next, !!o.now);
-    B = next; if (!first && !o.now && !o.quiet) { st.sweep += 1.1; if (ch) for (const k in ch) if (ch[k]) anim[k] = 0; } light(st.L); if (opts.onChrono && swap) opts.onChrono(false); return B;
+    B = next; const wait = ++turn;
+    const show = () => { if (W) pivot.remove(W.root); Q = cache[B.sig]; W = Q.W; M = Q.M; pivot.add(W.root); Q.set(B, true); st.run = false; st.ct = 0; if (!first && !o.now) { ['bezel', 'dial', 'hands', 'strap'].forEach((k, i) => { anim[k] = -.1 * i; }); st.sweep += 1.1; } light(st.L); if (opts.onChrono) opts.onChrono(false); };
+    if (swap) {
+      if (first || o.now) { cache[next.sig] = cache[next.sig] || makeWatch(TX, next, { date: opts.date }); show(); return B; }
+      // keep the current watch on stage until the next one is ready
+      el.classList.add('busy'); setTimeout(async () => { if (wait !== turn && B.sig !== next.sig) return; const c = cache[next.sig] || (cache[next.sig] = makeWatch(TX, B.sig === next.sig ? B : next, { date: opts.date })); dim(c.W.root, scene); if (!c.warm) { await ready(renderer, c.W.root, cam, scene); c.warm = true; } if (B.sig !== next.sig || Q === c) { if (B.sig === Q.build.sig) el.classList.remove('busy'); return; } show(); el.classList.remove('busy'); }, 30); return B;
+    }
+    ch = Q.set(next, !!o.now); el.classList.remove('busy'); if (!first && !o.now && !o.quiet) { st.sweep += 1.1; if (ch) for (const k in ch) if (ch[k]) anim[k] = 0; } light(st.L); return B;
   }
   function light(L) { Q.light(L); dim(pivot, scene, .03 + .97 * L); sun.intensity = 1.7 * L; scene.environmentIntensity = .03 + .97 * L; }
   function size() { const r = canvas.getBoundingClientRect(), w = Math.max(2, Math.round(r.width)), h = Math.max(2, Math.round(r.height)); if (w === st.w && h === st.h) return; st.w = w; st.h = h; renderer.setPixelRatio(pr); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
@@ -91,5 +97,5 @@ export async function mountBuilder(el, opts = {}) {
     },
     render(now) { frame(now === undefined ? performance.now() : now, true); }, info() { return { calls: renderer.info.render.calls, tris: renderer.info.render.triangles, tex: renderer.info.memory.textures, geos: renderer.info.memory.geometries }; }, start() { run(true); }, stop() { run(false); },
   };
-  set(opts.build || {}, { now: true }); frame(performance.now(), true); run(true); return api;
+  set(opts.build || {}, { now: true }); if (!opts.manual) { size(); await ready(renderer, scene, cam, scene); } Q.warm = true; frame(performance.now(), true); run(true); return api;
 }

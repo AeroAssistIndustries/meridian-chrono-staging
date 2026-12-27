@@ -36,6 +36,9 @@
 .bl-hint{position:absolute;left:clamp(16px,2.4vw,40px);bottom:18px;height:44px;display:flex;align-items:center;max-width:150px;margin:0;font-size:13.5px;line-height:1.5;color:#b4b4b7;opacity:0;transition:opacity .5s;pointer-events:none}
 .bl-stage.on:not(.used) .bl-hint{opacity:1}
 .bl-stage.nogl :is(.bl-tl,.bl-zm,.bl-hint,canvas){display:none}
+.bl-stage canvas:not(.h3-glow){transition:opacity .45s ease}.bl-stage.on.busy canvas:not(.h3-glow){opacity:.35}.bl-stage.on.busy canvas.h3-glow{opacity:0}
+.bl-stage.busy::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border:2px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:blspin 1s linear infinite}
+@keyframes blspin{to{transform:rotate(1turn)}}
 /* panel */
 .bl-panel{display:flex;flex-direction:column;min-height:0;min-width:0;background:#101013;border-left:1px solid var(--line)}
 .bl-tabs{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);flex:none;padding:0 10px}

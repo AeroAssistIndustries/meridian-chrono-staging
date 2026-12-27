@@ -1,7 +1,7 @@
 // Two short 3D stories on one stage: how a watch is checked, and how it travels to its owner.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { makeTextures, studio, dim } from './tex.js';
+import { makeTextures, studio, dim, ready } from './tex.js';
 import { makeWatch } from './signature.js';
 import { lathe, ring, annulus } from './geo.js';
 import { mark, CROWN, arc as arcText3 } from './cards.js';
@@ -75,10 +75,10 @@ const STEPS = {
 };
 
 export async function mountStory(el, opts = {}) {
-  const canvas = el.querySelector('canvas'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.localClippingEnabled = true;
+  const canvas = el.querySelector('canvas'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); renderer.debug.checkShaderErrors = false; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.localClippingEnabled = true;
   if (document.fonts && document.fonts.load) await Promise.race([Promise.all([document.fonts.load('600 40px Cinzel'), document.fonts.load('600 40px Archivo')]).catch(() => 0), new Promise(r => setTimeout(r, 1200))]);
   const scene = new THREE.Scene(); scene.environment = studio(renderer); const cam = new THREE.PerspectiveCamera(28, 1, .1, 100), TX = makeTextures(), story = opts.story || 'qa', L = STEPS[story], reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const sun = new THREE.DirectionalLight(0xfff4e4, 1.5); sun.position.set(-3.2, 7.5, 6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -4.6, right: 4.6, top: 4.6, bottom: -4.6, near: 2, far: 18 }); sun.shadow.bias = -.0008; sun.shadow.normalBias = .012; sun.shadow.radius = 4; scene.add(sun, sun.target);
+  const sun = new THREE.DirectionalLight(0xfff4e4, 1.5); sun.position.set(-3.2, 7.5, 6); sun.castShadow = true; sun.shadow.mapSize.set(1536, 1536); Object.assign(sun.shadow.camera, { left: -4.6, right: 4.6, top: 4.6, bottom: -4.6, near: 2, far: 18 }); sun.shadow.bias = -.0008; sun.shadow.normalBias = .012; sun.shadow.radius = 4; scene.add(sun, sun.target);
   const Q = makeWatch(TX, story === 'qa' ? { sig: 'one', metal: 'steel', dial: 'blue', strap: 'bracelet' } : { sig: 'chrono', metal: 'rose', dial: 'storm', strap: 'alligator' }, { blank: 1, wrap: story === 'ship' ? .95 : 1.75, date: opts.date }), W = Q.W, wg = new THREE.Group(); wg.add(W.root); scene.add(wg); const clip = new THREE.Plane(new THREE.Vector3(0, 1, 0), 99); W.byId.strap.g.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.clippingPlanes = [clip]; } });
   const O = props(story, Q.M, TX); for (const k in O) scene.add(O[k].g); O.w = { g: wg, p: new THREE.Vector3(...(L[0].w.p)), r: new THREE.Vector3(...L[0].w.r), s: L[0].w.s, to: null, dl: 0 };
   // floor that fades away
@@ -115,5 +115,5 @@ export async function mountStory(el, opts = {}) {
   const api = { state: st, go(i) { go(i); }, play(on) { st.auto = on === undefined ? !st.auto : !!on; return st.auto; }, start() { run(true); }, stop() { run(false); }, info() { return { calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; },
     // a still of a step, some seconds in
     still(i, sec = 6, w = 1400, h = 1000) { st.hold = true; go(i, false); for (let k = 0; k < sec * 40; k++) sim(.025); st.w = w; st.h = h; renderer.setPixelRatio(1); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); frame(performance.now(), 0); const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(canvas, 0, 0); st.hold = false; st.w = -1; return c; } };
-  dim(scene, scene); go(0); frame(performance.now(), 0); run(true); return api;
+  dim(scene, scene); go(0); if (!opts.manual) await ready(renderer, scene, cam, scene); frame(performance.now(), 0); run(true); return api;
 }

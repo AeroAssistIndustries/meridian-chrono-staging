@@ -61,5 +61,5 @@ s = s.replace('<a href="#authentication">Authentication</a><a href="#contact">Bo
 0 and once('cardstudio:"Card studio"};', 'cardstudio:"Card studio",builder:"Watch Builder: Design Your Watch in 3D"};')
 0 and once('const DS={club:', 'const DS={builder:"Design a watch in 3D: choose the movement, metal, bezel, dial, hands and strap, engrave the case back, then send it to Meridian Chrono Group and we find the closest real piece.",club:')
 0 and once('["Terms of use","","terms","terms legal conditions"]', '["Watch builder","Design a watch in 3D and send it to us","builder","builder build your own watch design custom configurator configure customize bespoke 3d engraving dial bezel strap"],["Terms of use","","terms","terms legal conditions"]')
-s = re.sub(r'hero3d\.js\?v=\d+', 'hero3d.js?v=8', s)
+s = re.sub(r'hero3d\.js\?v=\d+', 'hero3d.js?v=9', s)
 open(P, 'w').write(s); print('patched', len(s))
