@@ -3053,7 +3053,7 @@ $("#hero").addEventListener("click",e=>{const d=e.target.closest("[data-i]"),a=e
 {let sx=null;const H=$("#hero");H.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});H.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50){hi=(hi+(dx<0?1:HS.length-1))%HS.length;hero();clearInterval(ht)}},{passive:true})}
 if(!H3)hero();
 /* 3D watches: one module, loaded when a stage comes on screen */
-const h3load=()=>h3load.p||(h3load.p=import(new URL(PB.replace("photos/","h3d/")+"hero3d.js?v=12",document.baseURI).href));
+const h3load=()=>h3load.p||(h3load.p=import(new URL(PB.replace("photos/","h3d/")+"hero3d.js?v=13",document.baseURI).href));
 const h3boot=(S,o)=>{const C=S.querySelector(".h3-cap");return h3load().then(m=>m.mount(S,Object.assign({},o,{onFocus:p=>{C.innerHTML=p?`<button type="button" aria-label="Close">×</button><b>${p.name}</b>${p.desc}`:"";C.classList.toggle("on",!!p);S.classList.toggle("foc",!!p);if(o.onFocus)o.onFocus(p)}}))).then(a=>{S.h3=a;C.addEventListener("click",e=>{if(e.target.closest("button"))a.focus(null)});S.querySelector("canvas").addEventListener("pointerdown",()=>S.classList.add("used"));requestAnimationFrame(()=>S.classList.add("on"));return a},e=>{S.classList.add("nogl");throw e})};
 const h3ctl=(root,pick,api,boot,chg)=>root.addEventListener("click",e=>{const b=e.target.closest("[data-case],[data-dial],[data-model],[data-lume]");if(!b)return;const a=api();
  if(b.hasAttribute("data-lume")){if(a){const on=a.lights();root.querySelectorAll("[data-lume]").forEach(x=>{x.setAttribute("aria-pressed",String(!on))})}else boot();return}
