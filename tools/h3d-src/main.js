@@ -5,6 +5,7 @@ export { CASES, DIALS };
 export { mountCards, CARDS } from './cards.js';
 export { mountBuilder } from './atelier.js';
 export { mountStory } from './story.js';
+export { mountHand, HANDCARDS } from './handcards.js';
 
 const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 const KEYS = [[0, 0, .30], [4, 0, .52], [9.5, 1, .98], [13.5, 1, 1.10], [18, 1, 2.14], [21, 1, 2.26], [27, 0, .30]];

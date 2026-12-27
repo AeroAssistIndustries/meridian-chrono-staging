@@ -1499,6 +1499,21 @@ a.clpd:hover{border-color:var(--acc)}
 @media(max-width:480px){.clseg button,.clflip{padding:0 13px;font-size:11px}.clh .ctas .btn,.clw .ctas .btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){.clst canvas,.clst .clps{transition:none}}
 .clsb[hidden],#openClub i[hidden],.clv form[hidden],.clv [hidden]{display:none!important}
+
+.chd{margin-top:clamp(56px,7vw,104px);padding-top:clamp(36px,4vw,60px);border-top:1px solid #2a2a2a}
+.chd .lede{margin-top:10px;max-width:62ch}
+.chd-g{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,.8fr);gap:clamp(22px,3.4vw,56px);align-items:start;margin-top:22px}
+.chd .clst{aspect-ratio:3/1.9;max-height:min(64vh,620px)}
+.chd-t{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.chd-t button{background:#121212;border:1px solid #2a2a2a;padding:8px 10px 12px;color:#d9d6cf;text-align:left;cursor:pointer;font:13px/1.35 var(--fb)}
+.chd-t img{display:block;width:100%;height:auto;margin-bottom:6px}
+.chd-t b{display:block;font-weight:600;color:#fff}.chd-t span{color:#a9a498}
+.chd-t button:hover{border-color:#6b6453}.chd-t button[aria-pressed=true]{border-color:#c9a45c;background:#17140d}
+.chd-i h3{font:500 clamp(24px,2.2vw,32px)/1.15 var(--fd)}
+.chd-i>p{margin-top:10px}.chd-i dl{margin:20px 0 22px}.chd-i dt{font:600 13px/1.4 var(--fb);color:#c9a45c;margin-top:14px}.chd-i dd{margin:3px 0 0}
+.chd .ctas{justify-content:flex-start}.chd-i .chd-n{font-size:14px;color:#a9a498;margin-top:16px}
+@media(max-width:980px){.chd-g{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.chd .clst{aspect-ratio:1/.86;min-height:0}.chd-t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.chd-t button{flex:0 0 44%;scroll-snap-align:start}}
 /* club-css:end */
 /* builder-css:start */
 /* watch builder */
@@ -2312,6 +2327,23 @@ body:has(#builder:not([hidden])) #cg{display:none}
         <pre id="czMsg" aria-live="polite"></pre>
       </div>
     </div>
+    <div class="chd" id="inhand">
+      <h2>The card in their hand</h2>
+      <p class="lede">Five designs for the real card. Pick one, turn it over, and see it with the name and number typed above.</p>
+      <div class="chd-g">
+        <div>
+          <div class="clst" id="mhcS"><picture class="clps"><img src="photos/hand-meridian.webp" alt="" width="900" height="600" loading="lazy"></picture><canvas role="img" aria-label="Member card in 3D"></canvas><span class="clhint">Drag to turn. Tap to flip.</span></div>
+          <div class="chd-t" role="group" aria-label="Card design"><button type="button" data-ch="meridian" aria-pressed="true"><img src="photos/hand-meridian.webp" alt="" width="900" height="600" loading="lazy"><b>The Meridian</b><span>Black steel, engraved</span></button><button type="button" data-ch="guilloche" aria-pressed="false"><img src="photos/hand-guilloche.webp" alt="" width="900" height="600" loading="lazy"><b>The Guilloché</b><span>Gold, wave pattern</span></button><button type="button" data-ch="movement" aria-pressed="false"><img src="photos/hand-movement.webp" alt="" width="900" height="600" loading="lazy"><b>The Movement</b><span>Cut-through steel</span></button><button type="button" data-ch="enamel" aria-pressed="false"><img src="photos/hand-enamel.webp" alt="" width="900" height="600" loading="lazy"><b>The Dial</b><span>Blue enamel, upright</span></button><button type="button" data-ch="carbon" aria-pressed="false"><img src="photos/hand-carbon.webp" alt="" width="900" height="600" loading="lazy"><b>The Crown</b><span>Forged carbon and gold</span></button></div>
+        </div>
+        <div class="chd-i">
+          <h3 id="mhcN">The Meridian</h3>
+          <p id="mhcF"></p>
+          <dl><dt>Material</dt><dd id="mhcM"></dd><dt>How it is made</dt><dd id="mhcW"></dd><dt>Size</dt><dd id="mhcZ"></dd><dt>On the back</dt><dd>Phone, email and a code that opens the club page when scanned.</dd></dl>
+          <div class="ctas"><button class="btn" type="button" data-hc="flip">Turn it over</button><button class="btn ghost" type="button" data-hc="pic">Download picture</button><button class="btn ghost" type="button" data-hc="print">Download print file</button></div>
+          <p class="chd-n">The print file holds both sides at true size, with each process on its own layer, ready to send to a card maker.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 <!-- club-view:end -->
@@ -3019,7 +3051,7 @@ $("#hero").addEventListener("click",e=>{const d=e.target.closest("[data-i]"),a=e
 {let sx=null;const H=$("#hero");H.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});H.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50){hi=(hi+(dx<0?1:HS.length-1))%HS.length;hero();clearInterval(ht)}},{passive:true})}
 if(!H3)hero();
 /* 3D watches: one module, loaded when a stage comes on screen */
-const h3load=()=>h3load.p||(h3load.p=import(new URL(PB.replace("photos/","h3d/")+"hero3d.js?v=10",document.baseURI).href));
+const h3load=()=>h3load.p||(h3load.p=import(new URL(PB.replace("photos/","h3d/")+"hero3d.js?v=11",document.baseURI).href));
 const h3boot=(S,o)=>{const C=S.querySelector(".h3-cap");return h3load().then(m=>m.mount(S,Object.assign({},o,{onFocus:p=>{C.innerHTML=p?`<button type="button" aria-label="Close">×</button><b>${p.name}</b>${p.desc}`:"";C.classList.toggle("on",!!p);S.classList.toggle("foc",!!p);if(o.onFocus)o.onFocus(p)}}))).then(a=>{S.h3=a;C.addEventListener("click",e=>{if(e.target.closest("button"))a.focus(null)});S.querySelector("canvas").addEventListener("pointerdown",()=>S.classList.add("used"));requestAnimationFrame(()=>S.classList.add("on"));return a},e=>{S.classList.add("nogl");throw e})};
 const h3ctl=(root,pick,api,boot,chg)=>root.addEventListener("click",e=>{const b=e.target.closest("[data-case],[data-dial],[data-model],[data-lume]");if(!b)return;const a=api();
  if(b.hasAttribute("data-lume")){if(a){const on=a.lights();root.querySelectorAll("[data-lume]").forEach(x=>{x.setAttribute("aria-pressed",String(!on))})}else boot();return}
@@ -3171,6 +3203,16 @@ hook("#clPForm",["#cpName","#cpContact","#cpWatch"],()=>`Chrono Plus activation\
   if(!a){boot();toast("The card is still loading");return}a.select(k());a.person(g());a.flip(w);
   clDl(a.shot({w:2400,h:1600,single:true}),[k()=="plus"?"ChronoPlus":"ChronoClub",($("#czNo").value.trim()||"card").replace(/\s+/g,""),w].join("-")+".png")});
  msg();h3see(S,boot)}
+/* the real card: five designs */
+{const S=$("#mhcS"),F=$("#czForm"),T=[...document.querySelectorAll("[data-ch]")];let a=null,H=null,busy=0,want="meridian";
+ const g=()=>({name:$("#czName").value.trim(),no:$("#czNo").value.trim()}),paint=()=>{T.forEach(b=>b.setAttribute("aria-pressed",b.dataset.ch==want));if(!H)return;const d=H[want];$("#mhcN").textContent=d.n;$("#mhcF").textContent=d.feel;$("#mhcM").textContent=d.finish;$("#mhcW").textContent=d.make;$("#mhcZ").textContent=`${d.w} × ${d.h} mm, ${d.mm} thick. The size of a bank card.`};
+ const boot=()=>{if(busy)return;busy=1;h3load().then(m=>{H=m.HANDCARDS;paint();const L=document.getElementById("mlogo");return m.mountHand(S,{card:want,tier:$("#czCard").value,logo:L?L.innerHTML:"",person:g()})}).then(x=>{a=S.hc=x;a.select(want);S.querySelector("canvas").addEventListener("pointerdown",()=>S.classList.add("used"));requestAnimationFrame(()=>S.classList.add("on"))},e=>{S.classList.add("nogl");console.warn(e)})};
+ T.forEach(b=>b.addEventListener("click",()=>{want=b.dataset.ch;S.querySelector(".clps img").src=`photos/hand-${want}.webp`;paint();if(a)a.select(want);else boot()}));
+ let it=0;F.addEventListener("input",()=>{clearTimeout(it);it=setTimeout(()=>{if(a)a.set({tier:$("#czCard").value,person:g()})},260)});
+ $("#inhand").addEventListener("click",e=>{const b=e.target.closest("[data-hc]");if(!b)return;if(!a){boot();toast("The card is still loading");return}const w=b.dataset.hc,n=["Meridian-card",want,(g().no||"sample").replace(/[^A-Za-z0-9]+/g,"")].join("-");
+  if(w=="flip")a.flip();else if(w=="pic")clDl(a.shot({w:2400,h:1600,back:a.face=="back",bg:"#101012"}).toDataURL("image/png"),`${n}-${a.face}.png`);
+  else{const l=URL.createObjectURL(new Blob([a.print()],{type:"image/svg+xml"}));clDl(l,n+"-print.svg");setTimeout(()=>URL.revokeObjectURL(l),4000);toast("Print file saved")}});
+ h3see(S,boot)}
 clSync();
 /* club-ui:end */
 if(/^#watch-/.test(location.hash))setView("shop");route();

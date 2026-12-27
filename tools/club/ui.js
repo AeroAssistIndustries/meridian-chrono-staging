@@ -47,5 +47,15 @@ hook("#clPForm",["#cpName","#cpContact","#cpWatch"],()=>`Chrono Plus activation\
   if(!a){boot();toast("The card is still loading");return}a.select(k());a.person(g());a.flip(w);
   clDl(a.shot({w:2400,h:1600,single:true}),[k()=="plus"?"ChronoPlus":"ChronoClub",($("#czNo").value.trim()||"card").replace(/\s+/g,""),w].join("-")+".png")});
  msg();h3see(S,boot)}
+/* the real card: five designs */
+{const S=$("#mhcS"),F=$("#czForm"),T=[...document.querySelectorAll("[data-ch]")];let a=null,H=null,busy=0,want="meridian";
+ const g=()=>({name:$("#czName").value.trim(),no:$("#czNo").value.trim()}),paint=()=>{T.forEach(b=>b.setAttribute("aria-pressed",b.dataset.ch==want));if(!H)return;const d=H[want];$("#mhcN").textContent=d.n;$("#mhcF").textContent=d.feel;$("#mhcM").textContent=d.finish;$("#mhcW").textContent=d.make;$("#mhcZ").textContent=`${d.w} × ${d.h} mm, ${d.mm} thick. The size of a bank card.`};
+ const boot=()=>{if(busy)return;busy=1;h3load().then(m=>{H=m.HANDCARDS;paint();const L=document.getElementById("mlogo");return m.mountHand(S,{card:want,tier:$("#czCard").value,logo:L?L.innerHTML:"",person:g()})}).then(x=>{a=S.hc=x;a.select(want);S.querySelector("canvas").addEventListener("pointerdown",()=>S.classList.add("used"));requestAnimationFrame(()=>S.classList.add("on"))},e=>{S.classList.add("nogl");console.warn(e)})};
+ T.forEach(b=>b.addEventListener("click",()=>{want=b.dataset.ch;S.querySelector(".clps img").src=`photos/hand-${want}.webp`;paint();if(a)a.select(want);else boot()}));
+ let it=0;F.addEventListener("input",()=>{clearTimeout(it);it=setTimeout(()=>{if(a)a.set({tier:$("#czCard").value,person:g()})},260)});
+ $("#inhand").addEventListener("click",e=>{const b=e.target.closest("[data-hc]");if(!b)return;if(!a){boot();toast("The card is still loading");return}const w=b.dataset.hc,n=["Meridian-card",want,(g().no||"sample").replace(/[^A-Za-z0-9]+/g,"")].join("-");
+  if(w=="flip")a.flip();else if(w=="pic")clDl(a.shot({w:2400,h:1600,back:a.face=="back",bg:"#101012"}).toDataURL("image/png"),`${n}-${a.face}.png`);
+  else{const l=URL.createObjectURL(new Blob([a.print()],{type:"image/svg+xml"}));clDl(l,n+"-print.svg");setTimeout(()=>URL.revokeObjectURL(l),4000);toast("Print file saved")}});
+ h3see(S,boot)}
 clSync();
 /* club-ui:end */
