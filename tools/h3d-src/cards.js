@@ -20,25 +20,26 @@ const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
 const ease = (dt, k) => dt ? 1 - Math.exp(-dt * k) : 1;
 const ax = x => (x + CW / 2) / CW * AW, ay = y => (CH / 2 - y) / CH * AH, al = l => l / CW * AW;   // card units -> artboard
 
+export const FONTSET = FONTS;
 export const CARDS = {
   club: { key: 'club', name: 'ChronoClub', word: 'CHRONOCLUB', lines: ['CHRONO', 'CLUB'], tier: 'MEMBER', prefix: 'CC', finish: 'Brushed steel' },
   plus: { key: 'plus', name: 'Chrono Plus', word: 'CHRONO PLUS', lines: ['CHRONO', 'PLUS'], tier: 'OWNER', prefix: 'CP', finish: 'Black lacquer and gold' },
 };
 
 function cv(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.scale(w / AW, h / AH); return [c, g]; }
-function rng(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
-function tex(c, color) { const t = new THREE.CanvasTexture(c); if (color) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; return t; }
-function spaced(g, str, x, y, track, align = 'left', maxW = 0) {
+export function rng(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
+export function tex(c, color) { const t = new THREE.CanvasTexture(c); if (color) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; return t; }
+export function spaced(g, str, x, y, track, align = 'left', maxW = 0) {
   const ch = [...str]; let ws = ch.map(c => g.measureText(c).width), total = ws.reduce((a, b) => a + b, 0) + track * (ch.length - 1), k = 1;
   if (maxW && total > maxW) k = maxW / total;
   g.save(); g.textAlign = 'left'; g.translate(align === 'right' ? x - total * k : align === 'center' ? x - total * k / 2 : x, y); g.scale(k, 1);
   let cx = 0; ch.forEach((c, i) => { g.fillText(c, cx, 0); cx += ws[i] + track; }); g.restore(); return total * k;
 }
-const goldGrad = (x0, y0, x1, y1) => g => { const q = g.createLinearGradient(x0, y0, x1, y1); q.addColorStop(0, '#f3d58a'); q.addColorStop(.35, '#cfa24a'); q.addColorStop(.62, '#ecca78'); q.addColorStop(1, '#a67c2c'); return q; };
+export const goldGrad = (x0, y0, x1, y1) => g => { const q = g.createLinearGradient(x0, y0, x1, y1); q.addColorStop(0, '#f3d58a'); q.addColorStop(.35, '#cfa24a'); q.addColorStop(.62, '#ecca78'); q.addColorStop(1, '#a67c2c'); return q; };
 
 // ---- maps ----------------------------------------------------------------------------------------------------------
 // each sheet set is colour, surface (G = roughness, B = metalness) and height, painted together
-function sheets(S) {
+export function sheets(S) {
   const H = Math.round(S * AH / AW), S2 = Math.max(512, S >> 1), H2 = Math.round(S2 * AH / AW);
   const [cC, gC] = cv(S, H), [cO, gO] = cv(S2, H2), [cB, gB] = cv(S2, H2);
   const put = (fn, col, r, m, h, blur) => {
@@ -48,7 +49,7 @@ function sheets(S) {
   };
   return { cC, cO, cB, gC, gO, gB, put };
 }
-function paintBase(L, k) {
+export function paintBase(L, k) {
   const r = rng(k === 'plus' ? 77 : 31);
   if (k === 'club') {
     L.put(g => g.fillRect(0, 0, AW, AH), g => { const q = g.createLinearGradient(0, 0, AW, AH); q.addColorStop(0, '#93979e'); q.addColorStop(.5, '#7f848b'); q.addColorStop(1, '#8c9097'); return q; }, .44, 1, .5);
@@ -69,7 +70,7 @@ function paintBase(L, k) {
   }
 }
 // soft contact shadow where a raised part meets the face: it is what makes relief read as relief
-function shade(L, fn, blur, a) { const g = L.gC; g.save(); g.filter = `blur(${blur}px)`; g.globalAlpha = a; g.fillStyle = g.strokeStyle = '#000'; g.translate(3, 5); fn(g); g.restore(); }
+export function shade(L, fn, blur, a) { const g = L.gC; g.save(); g.filter = `blur(${blur}px)`; g.globalAlpha = a; g.fillStyle = g.strokeStyle = '#000'; g.translate(3, 5); fn(g); g.restore(); }
 function paintFace(L, k, back) {
   paintBase(L, k); const plus = k === 'plus', a = plus ? .75 : .42, cx = ax(back ? -DX : DX), cy = ay(0);
   shade(L, g => { g.lineWidth = al(.09); g.beginPath(); g.arc(cx, cy, al(DR + .005), 0, TAU); g.stroke(); }, 16, a);
@@ -87,11 +88,11 @@ function paintFace(L, k, back) {
   }
 }
 // the dial: sunray cut, printed minute track and signature
-function paintDial(k, S) {
+export function paintDial(k, S, o = {}) {
   const plus = k === 'plus', mk = () => { const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'); g.scale(S / 1000, S / 1000); return [c, g]; };
   const [cC, gC] = mk(), [cO, gO] = mk(), [cB, gB] = mk(), c0 = 500, R = 500;
   const all = fn => [gC, gO, gB].forEach((g, i) => fn(g, i));
-  gC.fillStyle = plus ? '#0d0d10' : '#12284f'; gC.fillRect(0, 0, 1000, 1000); gO.fillStyle = 'rgb(0,92,255)'; gO.fillRect(0, 0, 1000, 1000); gB.fillStyle = 'rgb(128,128,128)'; gB.fillRect(0, 0, 1000, 1000);
+  gC.fillStyle = o.base || (plus ? '#0d0d10' : '#12284f'); gC.fillRect(0, 0, 1000, 1000); gO.fillStyle = 'rgb(0,92,255)'; gO.fillRect(0, 0, 1000, 1000); gB.fillStyle = 'rgb(128,128,128)'; gB.fillRect(0, 0, 1000, 1000);
   const N = 240;
   for (let i = 0; i < N; i++) {
     const a0 = i / N * TAU, a1 = (i + 1) / N * TAU, hi = i % 2 === 0;
@@ -100,18 +101,20 @@ function paintDial(k, S) {
   // shade under the bezel lip and a soft vignette
   { const q = gC.createRadialGradient(c0, c0, R * .55, c0, c0, R); q.addColorStop(0, 'rgba(0,0,0,0)'); q.addColorStop(.86, 'rgba(0,0,0,.12)'); q.addColorStop(1, 'rgba(0,0,0,.6)'); gC.fillStyle = q; gC.fillRect(0, 0, 1000, 1000); }
   const pc = plus ? '#e7c983' : '#e9ebef', print = fn => { gC.save(); gC.fillStyle = gC.strokeStyle = pc; fn(gC); gC.restore(); gO.save(); gO.fillStyle = gO.strokeStyle = plus ? 'rgb(0,60,255)' : 'rgb(0,150,40)'; fn(gO); gO.restore(); gB.save(); gB.fillStyle = gB.strokeStyle = 'rgb(150,150,150)'; fn(gB); gB.restore(); };
+  if (!o.plain) {
   print(g => { g.lineWidth = 2.2; g.beginPath(); g.arc(c0, c0, R * .945, 0, TAU); g.stroke(); for (let i = 0; i < 60; i++) { if (i % 5 === 0) continue; const a = i / 60 * TAU; g.lineWidth = 2.4; g.beginPath(); g.moveTo(c0 + Math.cos(a) * R * .9, c0 + Math.sin(a) * R * .9); g.lineTo(c0 + Math.cos(a) * R * .945, c0 + Math.sin(a) * R * .945); g.stroke(); } });
   print(g => { g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `600 44px ${SERIF}`; spaced(g, 'MERIDIAN', c0, c0 - 188, 7, 'center'); g.font = `600 17px ${SANS}`; spaced(g, 'CHRONO GROUP', c0, c0 - 150, 7, 'center'); g.font = `600 19px ${SANS}`; spaced(g, CARDS[k].word, c0, c0 + 196, 8, 'center'); g.font = `500 14px ${SANS}`; spaced(g, CARDS[k].tier, c0, c0 + 226, 7, 'center'); });
-  const o = tex(cO);
-  return new THREE.MeshPhysicalMaterial({ map: tex(cC, true), roughnessMap: o, metalnessMap: o, bumpMap: tex(cB), bumpScale: 1.5, roughness: 1, metalness: 1, envMapIntensity: plus ? .8 : .72 });
+  }
+  const om = tex(cO);
+  return new THREE.MeshPhysicalMaterial({ map: tex(cC, true), roughnessMap: om, metalnessMap: om, bumpMap: tex(cB), bumpScale: 1.5, roughness: 1, metalness: 1, envMapIntensity: plus ? .8 : .72 });
 }
 
 // ---- lettering and logo as geometry ---------------------------------------------------------------------------------
 const svg = new SVGLoader(), GC = {};
-const shapesOf = markup => { const out = []; svg.parse(`<svg xmlns="http://www.w3.org/2000/svg">${markup}</svg>`).paths.forEach(p => out.push(...p.toShapes())); return out; };
+export const shapesOf = markup => { const out = []; svg.parse(`<svg xmlns="http://www.w3.org/2000/svg">${markup}</svg>`).paths.forEach(p => out.push(...p.toShapes())); return out; };
 const solid = g => { const n = g.index ? g.toNonIndexed() : g; n.clearGroups(); if (!n.attributes.uv) n.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(n.attributes.position.count * 2), 2)); return n; };
-const join = gs => { gs = gs.filter(Boolean).map(solid); if (!gs.length) return null; return gs.length === 1 ? gs[0] : mergeGeometries(gs, false); };
-function extrude(shapes, depth, bevel, curve) { const g = new THREE.ExtrudeGeometry(shapes, { depth: Math.max(depth - bevel, 1e-4), bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel * .75, bevelOffset: -bevel * .75, bevelSegments: 1, curveSegments: curve }); g.translate(0, 0, 0); return g; }
+export const join = gs => { gs = gs.filter(Boolean).map(solid); if (!gs.length) return null; return gs.length === 1 ? gs[0] : mergeGeometries(gs, false); };
+export function extrude(shapes, depth, bevel, curve) { const g = new THREE.ExtrudeGeometry(shapes, { depth: Math.max(depth - bevel, 1e-4), bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel * .75, bevelOffset: -bevel * .75, bevelSegments: 1, curveSegments: curve }); g.translate(0, 0, 0); return g; }
 function glyph(font, ch, dU, bU, curve) {
   const key = font + ch + '|' + dU + '|' + bU + '|' + curve; if (GC[key] !== undefined) return GC[key];
   const g = FONTS[font].g[ch]; if (!g || !g[1]) return GC[key] = null;
@@ -143,8 +146,8 @@ export function mark(inner, width, depth, bevel, curve = 4) {
 }
 
 // ---- parts ---------------------------------------------------------------------------------------------------------
-function rrShape(w, h, r, cls = THREE.Shape) { const s = new cls(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0, false); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2, false); s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI, false); s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5, false); return s; }
-function faceGeo() { const f = BEV + RIM, g = new THREE.ShapeGeometry(rrShape(CW - 2 * f, CH - 2 * f, CR - f), 20), p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + CW / 2) / CW, (p.getY(i) + CH / 2) / CH); return g; }
+export function rrShape(w, h, r, cls = THREE.Shape) { const s = new cls(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0, false); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2, false); s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI, false); s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5, false); return s; }
+export function faceGeo() { const f = BEV + RIM, g = new THREE.ShapeGeometry(rrShape(CW - 2 * f, CH - 2 * f, CR - f), 20), p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + CW / 2) / CW, (p.getY(i) + CH / 2) / CH); return g; }
 function regionGeo(x, y, w, h) { const g = new THREE.PlaneGeometry(w / AW * CW, h / AH * CH); g.translate((x + w / 2) / AW * CW - CW / 2, CH / 2 - (y + h / 2) / AH * CH, 0); return g; }
 // fluted bezel: ridges running across a sloped band, each a pair of flat facets that flash as the card turns
 export function flutes(N, r1, z1, r0, z0, h) {
@@ -157,7 +160,7 @@ export function flutes(N, r1, z1, r0, z0, h) {
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return g;
 }
-const poly = pts => new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1])));
+export const poly = pts => new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1])));
 // glow drawn once on a small sheet: a ring or a line of light with a soft fall-off
 function glowTex(ring) { const c = document.createElement('canvas'); c.width = ring ? 512 : 512; c.height = ring ? 512 : 64; const g = c.getContext('2d'); g.strokeStyle = '#fff'; g.lineCap = 'round'; const draw = (w, b, a) => { g.save(); g.filter = `blur(${b}px)`; g.globalAlpha = a; g.lineWidth = w; g.beginPath(); if (ring) g.arc(256, 256, 214, 0, TAU); else { g.moveTo(40, 32); g.lineTo(472, 32); } g.stroke(); g.restore(); }; draw(26, 14, .5); draw(10, 6, .7); draw(3, 1.2, 1); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 let GT = null;
