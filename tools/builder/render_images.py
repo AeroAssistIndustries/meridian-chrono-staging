@@ -1,30 +1,35 @@
-import asyncio,base64,io,os
+"""Render the builder pictures from the same 3D engine. Needs dev.html, hero3d.js and data.js served on :8812 (see README)."""
+import asyncio,base64,io,os,sys
 from playwright.async_api import async_playwright
-from PIL import Image
+from PIL import Image,ImageChops
 GL=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']
-O='/home/claude/meridian-chrono-staging/photos/builder/'; os.makedirs(O,exist_ok=True)
-base=dict(p='meridian')
-V={'arch':dict(yaw=-.2,pitch=.16,z=.68,x=0,y=0),'bezel':dict(yaw=-.25,pitch=.42,z=.40,x=.12,y=.72),'finish':dict(yaw=.12,pitch=.22,z=.27,x=-.38,y=-.42),'marker':dict(yaw=.12,pitch=.13,z=.36,x=.18,y=.58),'hand':dict(yaw=-.1,pitch=.12,z=.42,x=.06,y=.18),'strap':dict(yaw=-.4,pitch=-.32,z=.52,x=0,y=-1.12)}
+O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../photos/builder/')
+A=dict(yaw=-.42,pitch=.26,z=1.02,x=0,y=0); V=lambda y,p,z,x,Y:dict(yaw=y,pitch=p,z=z,x=x,y=Y)
+S={'one':('steel',['blue','green','silver'],['bracelet','rubber'],'blue','bracelet'),'chrono':('rose',['storm','ivory','black'],['alligator','link'],'ivory','alligator'),'tourb':('rose',['black','rhodium','blue'],['alligator','rubber'],'black','alligator')}
 J=[]
-for a in ['date','moon','chrono','tourb']: J.append(('arch-'+a,'meridian',{'arch':a,'bezel':'polished','bmetal':'match','trim':'match','color':'blue' if a!='tourb' else 'black','strap':'alligator','marker':'baton'},V['arch'],(300,300)))
-for a in ['polished','fluted','diver','tachy','brilliant','baguette']: J.append(('bezel-'+a,'meridian',{'bezel':a,'bmetal':'match','trim':'match','color':'black','strap':'alligator'},V['bezel'],(300,300)))
-for a in ['sunray','lacquer','fume','hobnail','wave','meteor','pearl']: J.append(('finish-'+a,'meridian',{'finish':a,'trim':'match','color':'silver' if a in('meteor','pearl') else 'blue'},V['finish'],(300,300)))
-for a in ['baton','wedge','roman','arabic','dots','gem']: J.append(('marker-'+a,'meridian',{'marker':a,'bezel':'polished','bmetal':'match','color':'black','finish':'lacquer','hand':'leaf','trim':'yellow'},V['marker'],(300,300)))
-for a in ['dauphine','sword','leaf','open']: J.append(('hand-'+a,'meridian',{'hand':a,'bmetal':'match','color':'black','finish':'lacquer','trim':'yellow'},V['hand'],(300,300)))
-for a in ['alligator','calf','rubber','link3','link5','mesh']: J.append(('strap-'+a,'meridian',{'strap':a,'hide':'brown' if a!='rubber' else 'navy','link':'match','bezel':'polished','bmetal':'match'},V['strap'],(300,300)))
-A=dict(yaw=-.42,pitch=.26,z=1.1,x=0,y=0)
-for p in ['meridian','circuit','abyss','nocturne','atelier','spectrum','meteor','lagoon']: J.append(('p-'+p,p,{},dict(A,z=1.02),(800,1000)))
-J.append(('stage','meridian',{},A,(1300,1300)))
-import sys
-only=sys.argv[1:] 
+for s,(m,ds,ss,d0,t0) in S.items():
+    J.append((f'card-{s}',f'{s}-{m}-{d0}-{t0}',dict(A,z=.92),480,480)); J.append((f'big-{s}',f'{s}-{m}-{d0}-{t0}',A,1000,1250))
+    for d in ds: J.append((f'{s}-dial-{d}',f'{s}-{m}-{d}-{t0}',V(.14,.25,.62,0,0),360,360))
+    for t in ss: J.append((f'{s}-strap-{t}',f'{s}-{m}-{d0}-{t}',V(-.42,-.26,.60,0,-1.12),360,360))
+J+=[('close-one-1','one-steel-blue-bracelet',V(.28,.30,.34,-.10,-.10),900,1125),('close-one-2','one-steel-blue-bracelet',V(-.62,.30,.46,.42,-1.05),900,1125),('close-one-3','one-steel-blue-bracelet',V(2.86,.10,.52,0,-.05),900,1125),
+('close-chrono-1','chrono-steel-storm-alligator',V(.22,.28,.30,-.22,-.26),900,1125),('close-chrono-2','chrono-rose-ivory-alligator',V(-.40,.34,.38,.12,.40),900,1125),('close-chrono-3','chrono-steel-storm-alligator',V(-.85,.22,.40,.72,.12),900,1125),
+('close-tourb-1','tourb-rose-black-alligator',V(.20,.26,.27,0,-.42),900,1125),('close-tourb-2','tourb-titanium-rhodium-rubber',V(-.24,.30,.34,.06,.14),900,1125),('close-tourb-3','tourb-rose-rhodium-alligator',V(2.90,.12,.46,0,-.14),900,1125),('stage','one-steel-blue-bracelet',dict(A,z=1.1),1300,1300)]
+def fade(im,a=.14,b=.16):
+    w,h=im.size; m=Image.new('L',(1,h))
+    for y in range(h): t=min(1,y/(h*a),(h-1-y)/(h*b)); m.putpixel((0,y),int(255*(t*t*(3-2*t))))
+    im.putalpha(ImageChops.multiply(im.getchannel('A'),m.resize((w,h)))); return im
 async def main():
+    only=sys.argv[1:]; big={}
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=GL); pg=await b.new_page(viewport={'width':920,'height':920}); pg.on('pageerror',lambda e:print('E',e))
-        await pg.goto('http://127.0.0.1:8812/dev.html'); await pg.wait_for_function('window.A||window.ERR',timeout=120000)
-        for n,pr,kv,v,(w,h) in J:
+        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=GL); pg=await b.new_page(viewport={'width':920,'height':920}); await pg.goto('http://127.0.0.1:8812/dev.html'); await pg.wait_for_function('window.A||window.ERR',timeout=120000)
+        for n,c,v,w,h in J:
             if only and not any(n.startswith(o) for o in only): continue
-            u=await pg.evaluate('''async([p,kv,v,w,h])=>{const D=await import('./data.js');A.set(Object.assign({},D.PRESET[p],kv),{now:true});return A.shot(Object.assign({w,h},v)).toDataURL('image/png')}''',[pr,kv,v,w*2,h*2])
-            im=Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).resize((w,h),Image.LANCZOS); im.save(O+n+'.webp',quality=86,method=6)
-            if n.startswith('p-') : im.resize((400,500),Image.LANCZOS).save(O+n+'-s.webp',quality=84,method=6)
+            u=await pg.evaluate("async([c,v,w,h])=>{const D=await import('./data.js');A.set({...D.decode(c),engrave:'SAPPHIRE  ·  AUTOMATIC'},{now:true});return A.shot({w,h,...v}).toDataURL('image/png')}",[c,v,w*2,h*2]); im=Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).resize((w,h),Image.LANCZOS)
+            if n.startswith('big-'): big[n[4:]]=im
+            else: im.save(O+n+'.webp',quality=88,method=6)
         await b.close()
+    if len(big)==3:
+        C=Image.new('RGBA',(1800,1125),(0,0,0,0))
+        for n,x,y,k in [('chrono',10,140,.66),('tourb',1130,140,.66),('one',450,20,.86)]: im=big[n]; q=(int(1000*k),int(1250*k)); C.alpha_composite(fade(im.resize(q,Image.LANCZOS)),(x,y))
+        C.save(O+'trio.webp',quality=87,method=6); C.resize((900,562),Image.LANCZOS).save(O+'trio-m.webp',quality=85,method=6)
 asyncio.run(main())

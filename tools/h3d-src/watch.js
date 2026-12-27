@@ -44,13 +44,17 @@ export function createWatch(T, model = 'concept', { shell = false } = {}) {
   };
   const INKS = [];
   const ink = t => { const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); INKS.push(m); return m; };
+  M.edge = S({ color: rgb(.86, .87, .9), metalness: 1, roughness: .05 }); // hand-bevelled edges
+  const cut = (g, i) => { const q = g.groups.find(x => x.materialIndex === i), o = new THREE.BufferGeometry(); for (const n of ['position', 'normal', 'uv']) { const a = g.attributes[n], k = a.itemSize; o.setAttribute(n, new THREE.Float32BufferAttribute(a.array.slice(q.start * k, (q.start + q.count) * k), k)); } return o; };
+  const BV = shell ? .017 : .009;
   const root = new THREE.Group(), parts = [], byId = {};
   let count = 0;
   function part(id, name, short, desc, z1, d, R = 1, anchor = [0, 0]) {
     const g = new THREE.Group(); root.add(g);
     const p = { id, name, short, desc, g, z1, d, R, anchor, off: new THREE.Vector3(), lift: 0 }; parts.push(p); byId[id] = p; return g;
   }
-  function add(g, geom, mat, x = 0, y = 0, z = 0, nc = false) { const m = new THREE.Mesh(geom, mat); m.position.set(x, y, z); g.add(m); if (!nc) count++; return m; }
+  function add(g, geom, mat, x = 0, y = 0, z = 0, nc = false) {
+    if (shell && (mat === M.bridge || mat === M.bridgeBack || mat === M.plate || mat === M.goldB) && geom.groups && geom.groups.length === 2) { const w = cut(geom, 1), c = cut(geom, 0); add(g, w, mat === M.goldB ? M.gold : M.edge, x, y, z, true); geom = c; } const m = new THREE.Mesh(geom, mat); m.position.set(x, y, z); g.add(m); if (!nc) count++; return m; }
   function grp(g, x = 0, y = 0, z = 0) { const n = new THREE.Group(); n.position.set(x, y, z); g.add(n); return n; }
   const gScrew = {}, gSlot = {};
   function screw(g, r, x, y, z, mat = M.blue, back = false, rot = 0) {
@@ -168,7 +172,7 @@ export function createWatch(T, model = 'concept', { shell = false } = {}) {
   const B = [0, .47], Tc = [0, -.47], W2 = [-.37, -.16], W3 = [.37, -.16], K = [.63, .5];
   {
     const g = part('bridges', 'Bridges and chronograph works', 'Bridges', 'Anthracite bridges hold every pivot in a ruby jewel. The blued column wheel is the switch that starts, stops and resets the chronograph.', 2.05, .55, .95);
-    const z = .002, d = .043, o = { z, bevel: .009, bs: 2 };
+    const z = .002, d = .043, o = { z, bevel: BV, bs: shell ? 1 : 2 };
     for (const [x, y] of [[0, .86], [-.66, .30], [.40, .16]]) add(g, ext(stadium(B[0], B[1], x, y, .07), d, o), M.bridge);
     add(g, ext(circShape(B[0], B[1], .105, [circPath(B[0], B[1], .03)]), d + .004, o), M.bridge);
     const pl = [[-.78, -.16], W2, [0, 0], W3, [.78, -.16]];
@@ -231,7 +235,7 @@ export function createWatch(T, model = 'concept', { shell = false } = {}) {
     const g = part('backb', 'Back bridges', 'Back bridges', 'Seen through the case back: Geneva-striped bridges, gold chatons and blued screws, with a polished steel bridge carrying the tourbillon.', -.8, .45, .95);
     const s = new THREE.Shape(); s.absarc(0, 0, .88, -.35, Math.PI + .35, false); s.lineTo(-.36, -.13); s.lineTo(.36, -.13); s.closePath();
     [circPath(-.5, .28, .13), circPath(.5, .28, .13), circPath(B[0], B[1], .16), circPath(-.2, -.02, .05), circPath(.2, -.02, .05)].forEach(h => s.holes.push(h));
-    add(g, ext(s, .055, { z: -.3, bevel: .01, curve: 48 }), M.bridgeBack);
+    add(g, ext(s, .055, { z: -.3, bevel: shell ? .018 : .01, bs: shell ? 1 : 2, curve: 48 }), M.bridgeBack);
     for (const p of [W2, W3, [-.6, .22], [.6, .2], [0, .18]]) jewel(g, p[0], p[1], -.298, true, 1.1);
     for (let i = 0; i < 7; i++) { const a = -.2 + i / 6 * (Math.PI + .4); screw(g, .034, .78 * Math.cos(a), .78 * Math.sin(a), -.29, M.blue, true, a * 2); }
     add(g, ext(stadium(-.47, Tc[1], .47, Tc[1], .085, [circPath(0, Tc[1], .022)]), .045, { z: -.3, bevel: .012 }), M.steel);
@@ -312,13 +316,13 @@ export function createWatch(T, model = 'concept', { shell = false } = {}) {
       const g = part('bridges', 'Bridges', 'Bridges', 'Rhodium-finished bridges, striped by hand, hold each wheel in a ruby jewel. Blued screws fasten them down.', -1.2, .5, .95);
       const s = new THREE.Shape(); s.absarc(0, 0, .88, -.82, Math.PI + .3, false); s.lineTo(-.16, -.02); s.lineTo(.06, -.2); s.closePath();
       [circPath(.1, .62, .075), circPath(.62, .2, .06), circPath(-.66, -.02, .05), circPath(.5, .5, .045)].forEach(h => s.holes.push(h));
-      add(g, ext(s, .055, { z: -.3, bevel: .011, curve: 48 }), M.bridgeBack);
+      add(g, ext(s, .055, { z: -.3, bevel: shell ? .018 : .011, bs: shell ? 1 : 2, curve: 48 }), M.bridgeBack);
       add(g, ext(gearShape(.2, .214, 60, [circPath(0, 0, .03)]), .016, { z: -.322, bevel: .003 }), M.steel, BR[0], BR[1], 0); screw(g, .045, BR[0], BR[1], -.324, M.blue, true, .6);
       add(g, ext(gearShape(.11, .122, 34, [circPath(0, 0, .025)]), .016, { z: -.322, bevel: .003 }), M.steel, -.02, .7, 0); screw(g, .03, -.02, .7, -.324, M.blue, true, 1.2);
       for (const p of [W1, W3, W4]) jewel(g, p[0], p[1], -.298, true, 1.15);
       for (const a of [-.6, .1, .85, 1.6, 2.35, 3.2]) screw(g, .034, .79 * Math.cos(a), .79 * Math.sin(a), -.29, M.blue, true, a * 2);
-      add(g, ext(stadium(-.78, -.46, BL[0], BL[1], .13, [circPath(BL[0], BL[1], .024)]), .05, { z: -.3, bevel: .012 }), M.bridgeBack);
-      add(g, ext(circShape(BL[0], BL[1], .1, [circPath(BL[0], BL[1], .024)]), .054, { z: -.302, bevel: .012 }), M.bridgeBack, 0, 0, 0, true);
+      add(g, ext(stadium(-.78, -.46, BL[0], BL[1], .13, [circPath(BL[0], BL[1], .024)]), .05, { z: -.3, bevel: shell ? .018 : .012, bs: shell ? 1 : 2 }), M.bridgeBack);
+      add(g, ext(circShape(BL[0], BL[1], .1, [circPath(BL[0], BL[1], .024)]), .054, { z: -.302, bevel: shell ? .018 : .012, bs: shell ? 1 : 2 }), M.bridgeBack, 0, 0, 0, true);
       jewel(g, BL[0], BL[1], -.3, true, 1.2); screw(g, .034, -.74, -.45, -.292, M.blue, true, .4);
       add(g, ext(poly([[BL[0] - .012, BL[1]], [BL[0] + .012, BL[1]], [BL[0] + .2, BL[1] - .16], [BL[0] + .18, BL[1] - .18]]), .008, { z: -.312 }), M.blue);
       add(g, ext(stadium(.0, -.66, .34, -.5, .1, [circPath(ES[0], ES[1] - .02, .02)]), .045, { z: -.3, bevel: .01 }), M.bridgeBack);

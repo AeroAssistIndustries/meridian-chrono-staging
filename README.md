@@ -85,16 +85,20 @@ Two linked programs, on a new page `#club` (live: `/club/`), plus hooks across t
 - Source for all of it is in `tools/club/`; `patch_club.py` re-applies it to `index.html` and is safe to re-run. Tests: `tools/tests/t40.py` (end to end), `t41.py` (live build), `t42.py` (member-state accessibility).
 - For the live site this adds two page folders (`club/`, `cardstudio/`), three images and the new `hero3d.js?v=6`; `cardstudio/` should carry `noindex` and `club/` should be added to `sitemap.xml`.
 
-## Watch builder (27 Dec 2026, staging only)
+## Watch builder, second version (27 Dec 2026, staging only)
 
-A new page, `#builder` (live: `/builder/`), where a visitor designs a watch in 3D and sends it to Meridian as a sourcing brief.
+`#builder` (live: `/builder/`): three Meridian signature watches, each with three metals, three dials and two straps, plus case back engraving. A visitor finishes one, saves or shares it, downloads a picture, and sends it as a sourcing brief.
 
-- **Choices**: 4 movements (date, moon phase, chronograph, open-worked tourbillon), 8 case metals, 6 bezels with 6 insert colours or 5 stones, 7 dial finishes in 12 colours, 6 marker styles, 4 hand styles, 3 straps in 8 colours, 3 bracelets, case back engraving. Catalogue and the eight ready-made designs: `tools/h3d-src/atelier-data.js`.
-- **3D**: `mountBuilder()` in `h3d/hero3d.js`. Source: `atelier.js` (camera, lights, picture export) and `atelier-parts.js` (every part). The movement, rotor and back come from `watch.js` in `shell` mode.
-- **Page code**: `h3d/builder.js` (source `tools/h3d-src/builder.js`), fetched only when the page opens. Markup, styles and wiring are in `tools/builder/`; `patch_builder.py` re-applies them to `index.html` and is safe to re-run.
-- **Build**: `npx esbuild main.js --bundle --format=esm --minify --outfile=../../h3d/hero3d.js` and the same for `builder.js`. Raise the `?v=` numbers in `index.html` after a change.
-- **Pictures**: `photos/builder/`, rendered from the same 3D engine.
-- **Saved watches** and the current design stay in the visitor's browser (`mcg-builds`, `mcg-build`). A shared link carries the whole design in the address.
-- **Sending** works like the other forms: it prepares the message, with the link to the 3D watch, for email, text or Instagram.
-- Test: `tools/tests/t50.py`.
-- Going live also needs a `builder/` page folder, `h3d/builder.js`, `h3d/hero3d.js?v=7`, `photos/builder/`, and a `sitemap.xml` entry.
+- **Meridian One** (integrated case and bracelet, globe-line dial), **Meridian Chronograph** (enamel, smoked sapphire counters with turning wheels), **Meridian Tourbillon** (open-worked, bevelled bridges). Names, choices and wording: `tools/h3d-src/signature-data.js`. Geometry: `signature-parts.js`, on shared helpers in `atelier-parts.js`. Assembly: `signature.js`. Camera and export: `atelier.js`. Page: `builder.js`.
+- Sizes and movement descriptions are the design of these concept watches, not of stock.
+
+## 3D stories (27 Dec 2026, staging only)
+
+`mountStory()` in `h3d/hero3d.js` (source `tools/h3d-src/story.js`): `qa` shows the four checks, `ship` shows the journey to the client. There is one stage for each; it moves between the home page and its own page (`#authentication`, `#delivery`), so only one copy of each runs. They play by themselves; choosing a step pauses them.
+
+- The four checks use the wording already on the authentication page. **The delivery steps "Set in its box" and "Packed and sealed", and the arrival advice on `#delivery`, are drafted and need Rushik's confirmation.** Terms are described only as agreed and stated on the invoice.
+- The readings on the timing machine and the warranty card in the scene are illustrations.
+- The take-apart section moved from the home page to the authentication page.
+- Globe: Natural Earth land outlines (public domain), sampled to points in `land.js`.
+- Build both bundles with esbuild from `tools/h3d-src` (`main.js` to `h3d/hero3d.js`, `builder.js` to `h3d/builder.js`), then raise the `?v=` numbers. Wiring: `tools/builder/patch_builder.py`. Pictures: `tools/builder/render_images.py`. Test: `tools/tests/t51.py`.
+- Going live also needs page folders `builder/` and `delivery/`, both bundles, `photos/builder/`, `photos/story/` and two `sitemap.xml` entries.
