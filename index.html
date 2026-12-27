@@ -1631,6 +1631,8 @@ body:has(#builder:not([hidden])) #cg{display:none}
 @media(max-width:900px) and (max-height:560px){.bl-stage{position:relative;top:0;height:80svh}.bl-tabs{top:var(--hh,60px)}}
 @media(max-width:480px){.bl-m{grid-template-columns:minmax(0,1fr)!important}.bl-spec div{grid-template-columns:92px minmax(0,1fr)}.bl-f>*{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.bl-stage canvas,.bl-poster,.blhb img,.bl-tabs button::after{transition:none}}
+/* header: room for eight menu items */
+@media(min-width:981px) and (max-width:1500px){nav.main{gap:clamp(10px,1.35vw,20px)}nav.main a{font-size:12px;letter-spacing:0}#hq{width:190px}#hq kbd{display:none}}
 /* builder-css:end */
 </style>
 </head>
