@@ -1500,6 +1500,138 @@ a.clpd:hover{border-color:var(--acc)}
 @media(prefers-reduced-motion:reduce){.clst canvas,.clst .clps{transition:none}}
 .clsb[hidden],#openClub i[hidden],.clv form[hidden],.clv [hidden]{display:none!important}
 /* club-css:end */
+/* builder-css:start */
+/* watch builder */
+.bld{color-scheme:dark;background:#08080a;color:#f1f1ef;--line:#2b2b2f;--mute:#b4b4b7;--bg:#08080a;--ink:#f1f1ef;--panel:#131316;--tile:#17171b}
+.bld .btn{background:#f1f1ef;border-color:#f1f1ef;color:#0b0b0b}
+.bld .btn.ghost{background:transparent;color:#f1f1ef;border-color:rgba(255,255,255,.38)}
+.bld .btn:disabled{opacity:.35;cursor:default}
+.bld :is(button,a,input,select,textarea):focus-visible{outline:2px solid #fff;outline-offset:2px}
+.bl-app{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,29vw,470px);height:calc(100svh - var(--hh,70px));min-height:560px;max-height:1100px;border-bottom:1px solid var(--line);background:#08080a}
+.bl-stage{position:relative;min-width:0;overflow:hidden;background:radial-gradient(58% 58% at 50% 48%,#2b2b31 0,#151518 46%,#08080a 100%);transition:background .8s}
+.bl-stage::before{content:"";position:absolute;inset:0;background:#030304;opacity:0;transition:opacity .8s;pointer-events:none}
+.bl-stage.dark::before{opacity:1}
+.bl-stage{--bt:76px;--bb:80px}
+.bl-stage canvas,.bl-poster{position:absolute;left:0;top:var(--bt);width:100%;height:calc(100% - var(--bt) - var(--bb));display:block}
+.bl-poster{object-fit:contain;transition:opacity .8s ease}
+.bl-stage canvas{opacity:0;transition:opacity .8s ease;touch-action:pan-y;cursor:grab;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 90%,transparent 100%)}
+.bl-stage canvas:active{cursor:grabbing}
+.bl-stage.on canvas{opacity:1}.bl-stage.on .bl-poster{opacity:0}
+.bl-stage canvas.h3-glow{pointer-events:none;cursor:default;mix-blend-mode:screen;filter:blur(6px) contrast(3.2) brightness(.5) saturate(1.3)}
+.bl-stage.on canvas.h3-glow{opacity:.34}
+.bl-hd{position:absolute;left:clamp(16px,2.4vw,40px);top:16px;height:44px;display:flex;align-items:center;gap:8px 22px;max-width:calc(100% - 330px);pointer-events:none}
+.bld .bl-hd h1{margin:0;font-size:clamp(20px,2vw,30px)!important;line-height:1.15}
+.bld .bl-hd h1{white-space:nowrap}
+.bl-hd p{margin:0;padding-left:22px;border-left:1px solid rgba(255,255,255,.22);font-size:13px;color:#b4b4b7;line-height:1.4;min-width:0}
+.bl-hd b{display:block;font-weight:600;font-size:15px;color:#fff}
+.bl-hd :is(b,span){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bl-ur,.bl-zm,.bl-tl{position:absolute;display:flex;gap:8px}
+.bl-ur{right:clamp(12px,1.8vw,28px);top:16px}
+.bl-zm{right:clamp(12px,1.8vw,28px);bottom:18px}
+.bl-tl{left:50%;bottom:18px;transform:translateX(-50%)}
+.bl-stage button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:44px;height:44px;padding:0 12px;border:1px solid rgba(255,255,255,.17);border-radius:22px;background:rgba(18,18,21,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#f1f1ef;font:500 13.5px var(--fb);white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.bl-stage button:has(span){padding:0 17px 0 14px}
+.bl-stage button svg{width:18px;height:18px;flex:none}
+.bl-stage button:hover:not(:disabled){background:rgba(52,52,58,.85);border-color:rgba(255,255,255,.4)}
+.bl-stage button[aria-pressed=true]{background:#f1f1ef;color:#0b0b0b;border-color:#f1f1ef}
+.bl-stage button:disabled{opacity:.35;cursor:default}
+.bl-stage button[hidden]{display:none}
+.bl-hint{position:absolute;left:clamp(16px,2.4vw,40px);bottom:18px;height:44px;display:flex;align-items:center;max-width:150px;margin:0;font-size:13.5px;line-height:1.5;color:#b4b4b7;opacity:0;transition:opacity .5s;pointer-events:none}
+.bl-stage.on:not(.used) .bl-hint{opacity:1}
+.bl-stage.nogl :is(.bl-tl,.bl-zm,.bl-hint,canvas){display:none}
+/* panel */
+.bl-panel{display:flex;flex-direction:column;min-height:0;min-width:0;background:#101013;border-left:1px solid var(--line)}
+.bl-tabs{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);flex:none;padding:0 10px}
+.bl-tabs::-webkit-scrollbar{display:none}
+.bl-tabs button{position:relative;flex:1 0 auto;min-height:56px;padding:0 9px;border:0;background:none;color:#a5a5a9;font:500 13.5px var(--fb);cursor:pointer;transition:color .2s}
+.bl-tabs button:hover{color:#fff}
+.bl-tabs button::after{content:"";position:absolute;left:9px;right:9px;bottom:-1px;height:2px;background:#fff;transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.bl-tabs button[aria-selected=true]{color:#fff}
+.bl-tabs button[aria-selected=true]::after{transform:none}
+.bl-opts{flex:1;min-height:0;overflow-y:auto;padding:24px clamp(16px,1.7vw,28px) 28px;scrollbar-width:thin;scrollbar-color:#3a3a40 transparent}
+.bl-g+.bl-g,.bl-no+.bl-g,.bl-g+.bl-no{margin-top:30px}
+.bld .bl-g h3{display:flex;justify-content:space-between;gap:12px;margin:0 0 14px;font:600 15px var(--fb);letter-spacing:0;text-transform:none}
+.bl-g h3 em{font-style:normal;font-weight:400;color:#b4b4b7;text-align:right}
+.bl-no{margin:0;font-size:14px;line-height:1.5;color:#b4b4b7}
+.bl-hp{margin:-6px 0 12px;font-size:14px;line-height:1.5;color:#b4b4b7}
+.bl-ti{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.bl-ti button{display:flex;flex-direction:column;padding:0;border:0;border-radius:10px;background:none;color:#cfcfd2;font:500 13px/1.3 var(--fb);text-align:left;cursor:pointer}
+.bl-ti img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;border-radius:10px;background:radial-gradient(circle at 50% 40%,#2b2b31,#141417);box-shadow:inset 0 0 0 1px #2b2b2f;outline:1px solid #2b2b2f;outline-offset:-1px;transition:outline-color .2s,filter .2s;filter:brightness(.86)}
+.bl-ti button:hover img{filter:none;outline-color:#77777d}
+.bl-ti button[aria-pressed=true]{color:#fff}
+.bl-ti button[aria-pressed=true] img{filter:none;outline:2px solid #fff;outline-offset:-2px}
+.bl-ti span{padding:8px 2px 2px}
+.bl-cs{display:flex;flex-wrap:wrap;gap:8px}
+.bl-cs button{width:48px;height:48px;padding:5px;border:1.5px solid transparent;border-radius:50%;background:none;cursor:pointer;transition:border-color .2s}
+.bl-cs button:hover{border-color:#6d6d73}
+.bl-cs button[aria-pressed=true]{border-color:#fff}
+.bl-sw{position:relative;display:block;width:100%;height:100%;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 6px 10px -4px rgba(255,255,255,.34),inset 0 -7px 10px -5px rgba(0,0,0,.6)}
+.bl-sw.mt::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,rgba(255,255,255,.55),rgba(0,0,0,.38) 14%,rgba(255,255,255,.5) 27%,rgba(0,0,0,.3) 42%,rgba(255,255,255,.55) 55%,rgba(0,0,0,.4) 70%,rgba(255,255,255,.42) 84%,rgba(255,255,255,.55));mix-blend-mode:overlay}
+.bl-sw.gm{clip-path:polygon(30% 3%,70% 3%,97% 30%,97% 70%,70% 97%,30% 97%,3% 70%,3% 30%);border-radius:0}
+.bl-sw.gm::after{content:"";position:absolute;inset:0;background:conic-gradient(rgba(255,255,255,.75) 0 12.5%,rgba(0,0,0,.2) 0 25%,rgba(255,255,255,.35) 0 37.5%,rgba(0,0,0,.38) 0 50%,rgba(255,255,255,.2) 0 62.5%,rgba(0,0,0,.3) 0 75%,rgba(255,255,255,.55) 0 87.5%,rgba(0,0,0,.12) 0)}
+.bl-sw.gl{box-shadow:0 0 14px var(--c)}
+.bl-opts input{width:100%;box-sizing:border-box;min-height:50px;padding:0 14px;border:1px solid #3a3a40;border-radius:8px;background:#17171b;color:#fff;font:500 17px var(--fb)}
+.bl-ft{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:14px clamp(16px,1.7vw,28px);border-top:1px solid var(--line);flex:none}
+.bl-ft .btn{min-height:50px;text-transform:none;letter-spacing:0;font-size:15px}
+body:has(#builder:not([hidden])) #cg{display:none}
+@media(max-width:1360px) and (min-width:901px){.bl-hint{display:none}.bl-hd p span{display:none}}
+@media(max-width:1100px) and (min-width:901px){.bl-hd p{display:none}.bl-tl{left:16px;transform:none}.bl-tl button{padding:0!important;width:44px}.bl-tl button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* specification, form, presets */
+.bl-end{padding:clamp(40px,5vw,84px) max(5vw,16px);scroll-margin-top:var(--hh,70px)}
+.bl-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:start}
+.bld h2{font-size:clamp(22px,2.4vw,34px);overflow-wrap:anywhere}
+.bl-spec{margin:22px 0 0}
+.bl-spec div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.bl-spec div:last-child{border-bottom:1px solid var(--line)}
+.bl-spec dt{color:#b4b4b7;font-size:15px}.bl-spec dd{margin:0;font-size:15.5px;overflow-wrap:anywhere}
+.bl-act{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:20px}
+.bl-act button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0;border:0;background:none;color:#f1f1ef;font:500 15px var(--fb);cursor:pointer}
+.bl-act button:hover span{text-decoration:underline;text-underline-offset:4px}
+.bl-act svg{width:19px;height:19px}
+.bl-lk{display:flex;gap:8px;margin-top:12px}.bl-lk[hidden]{display:none}
+.bl-lk input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:1px solid #3a3a40;background:#17171b;color:#fff;font:14px var(--fb)}
+.bl-lk button{border:1px solid #3a3a40;background:none;color:#fff;padding:0 14px;cursor:pointer}
+.bl-f .lede{margin:10px 0 4px;font-size:16px}
+.bl-sec{padding:0 max(5vw,16px) clamp(44px,5vw,80px)}
+.bl-ti.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bl-pre{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.bl-pre img{aspect-ratio:4/5}
+.bl-saved{display:flex;gap:14px;margin:0;padding:0 0 8px;list-style:none;overflow-x:auto}
+.bl-saved li{position:relative;flex:0 0 190px}
+.bl-saved li>button:first-child{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.bl-saved img{width:100%;height:auto;display:block}
+.bl-saved b{display:block;margin-top:9px;font:600 15px var(--fb);overflow-wrap:anywhere}.bl-saved span{display:block;font-size:13px;line-height:1.4;color:#b4b4b7}
+.bl-x{position:absolute;top:4px;right:4px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.bl-m{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+/* home page band */
+.blhb{color-scheme:dark;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(12px,2vw,40px);align-items:center;padding:clamp(20px,2.6vw,44px) max(5vw,16px) clamp(20px,2.6vw,44px) 0;background:radial-gradient(52% 78% at 32% 50%,#2a2a30 0,#131316 52%,#08080a 100%);color:#f1f1ef;overflow:clip}
+.blhb-i{display:block}
+.blhb img{width:100%;height:auto;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.blhb-i:hover img{transform:scale(1.018)}
+.blhb .eyebrow{color:#f1f1ef}
+.blhb h2{font-size:clamp(24px,2.8vw,40px);line-height:1.2;text-wrap:balance}
+.blhb .lede{color:#b4b4b7;margin:16px 0 24px;max-width:46ch}
+.blhb .btn{background:#f1f1ef;border-color:#f1f1ef;color:#0b0b0b}
+@media(max-width:1180px){.bl-m{grid-template-columns:repeat(3,minmax(0,1fr))!important}.bl-m>:nth-child(4){display:none}.bl-ur #blDice span{display:none}.bl-ur #blDice{padding:0 12px}}
+@media(max-width:900px){
+.bl-app{display:block;height:auto;max-height:none;min-height:0}
+.bl-stage{position:sticky;top:var(--hh,60px);z-index:4;height:50svh;min-height:330px;max-height:560px}
+.bl-stage{--bt:58px;--bb:62px}
+.bl-hd{top:0;height:60px;display:flex;align-items:center;max-width:none}.bl-hd p,.bl-hint,#blRedo{display:none!important}.bld .bl-hd h1{font-size:clamp(15px,4.6vw,22px)!important}.bl-ur{top:8px}
+.bl-tl button{padding:0!important;width:44px}.bl-tl button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bl-tl{left:12px;transform:none;bottom:10px}.bl-zm{bottom:10px}.bl-zm #blFull{display:none}
+.bl-panel{border-left:0}
+.bl-tabs{position:sticky;top:calc(var(--hh,60px) + min(max(50svh,330px),560px));z-index:4;background:#101013}
+.bl-tabs button{padding:0 14px;font-size:15px;min-height:52px}
+.bl-opts{overflow:visible;padding-top:20px}
+.bl-ti{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bl-two{grid-template-columns:minmax(0,1fr)}
+.bl-m{grid-template-columns:repeat(2,minmax(0,1fr))!important}.bl-m>:nth-child(4){display:block}
+.blhb{grid-template-columns:minmax(0,1fr);padding:18px max(5vw,16px) 40px}.blhb-i{margin:0 calc(-1*max(5vw,16px))}}
+@media(max-width:900px) and (max-height:560px){.bl-stage{position:relative;top:0;height:80svh}.bl-tabs{top:var(--hh,60px)}}
+@media(max-width:480px){.bl-m{grid-template-columns:minmax(0,1fr)!important}.bl-spec div{grid-template-columns:92px minmax(0,1fr)}.bl-f>*{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.bl-stage canvas,.bl-poster,.blhb img,.bl-tabs button::after{transition:none}}
+/* builder-css:end */
 </style>
 </head>
 <body>
@@ -1510,7 +1642,7 @@ a.clpd:hover{border-color:var(--acc)}
   <div class="hd">
     <a class="brand" href="#home" aria-label="Meridian Chrono Group home"><svg class="lg" viewBox="6 8 388 162" role="img" aria-label="Meridian Chrono Group"><use href="#mlogo"/></svg></a>
     <nav class="main" aria-label="Main">
-      <a href="#shop">Buy</a><a href="#sell">Sell</a><a href="#source">Source</a><a href="#club">Club</a><a href="#journal">Learn</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#shop">Buy</a><a href="#sell">Sell</a><a href="#source">Source</a><a href="#builder">Build</a><a href="#club">Club</a><a href="#journal">Learn</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
     <div class="hsw"><button type="button" id="hq" aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search the site</span><kbd>/</kbd></button></div>
     <div class="icons">
@@ -1534,8 +1666,8 @@ a.clpd:hover{border-color:var(--acc)}
 </div>
 <div class="h3-body">
 <p class="h3-sub">We know these watches inside out. Turn this one, take it apart, and tap any part to see what it does.</p>
-<div class="h3-cta"><a class="btn" href="#shop">Shop now</a><a class="btn ghost" href="#source">Source a watch</a></div>
-<div class="h3-fin"><div><span id="h3lc">Case</span><span class="sw" role="group" aria-labelledby="h3lc"><button type="button" data-case="steel" aria-pressed="true" aria-label="Steel" title="Steel" style="--c:#c9ccd2"></button><button type="button" data-case="gold" aria-pressed="false" aria-label="Yellow gold" title="Yellow gold" style="--c:#d9b25a"></button><button type="button" data-case="rose" aria-pressed="false" aria-label="Rose gold" title="Rose gold" style="--c:#d49a82"></button><button type="button" data-case="black" aria-pressed="false" aria-label="Black" title="Black" style="--c:#26262a"></button></span></div><div><span id="h3ld">Dial</span><span class="sw" role="group" aria-labelledby="h3ld"><button type="button" data-dial="black" aria-pressed="true" aria-label="Black" title="Black" style="--c:#0f0f11"></button><button type="button" data-dial="blue" aria-pressed="false" aria-label="Blue" title="Blue" style="--c:#16305f"></button><button type="button" data-dial="green" aria-pressed="false" aria-label="Green" title="Green" style="--c:#12402b"></button><button type="button" data-dial="burgundy" aria-pressed="false" aria-label="Burgundy" title="Burgundy" style="--c:#551423"></button></span></div><a class="h3-src" href="#source" id="h3src">Source this style: steel case, black dial</a></div>
+<div class="h3-cta"><a class="btn" href="#shop">Shop now</a><a class="btn ghost" href="#builder">Build your watch</a></div>
+<div class="h3-fin"><div><span id="h3lc">Case</span><span class="sw" role="group" aria-labelledby="h3lc"><button type="button" data-case="steel" aria-pressed="true" aria-label="Steel" title="Steel" style="--c:#c9ccd2"></button><button type="button" data-case="gold" aria-pressed="false" aria-label="Yellow gold" title="Yellow gold" style="--c:#d9b25a"></button><button type="button" data-case="rose" aria-pressed="false" aria-label="Rose gold" title="Rose gold" style="--c:#d49a82"></button><button type="button" data-case="black" aria-pressed="false" aria-label="Black" title="Black" style="--c:#26262a"></button></span></div><div><span id="h3ld">Dial</span><span class="sw" role="group" aria-labelledby="h3ld"><button type="button" data-dial="black" aria-pressed="true" aria-label="Black" title="Black" style="--c:#0f0f11"></button><button type="button" data-dial="blue" aria-pressed="false" aria-label="Blue" title="Blue" style="--c:#16305f"></button><button type="button" data-dial="green" aria-pressed="false" aria-label="Green" title="Green" style="--c:#12402b"></button><button type="button" data-dial="burgundy" aria-pressed="false" aria-label="Burgundy" title="Burgundy" style="--c:#551423"></button></span></div><a class="h3-src" href="#builder" id="h3src">Change every part in the watch builder</a></div>
 <p class="h3-n"><b id="h3n">165</b> components, rendered live in your browser</p>
 </div>
 </section>
@@ -1544,6 +1676,17 @@ a.clpd:hover{border-color:var(--acc)}
 
 
 <div class="mq" data-view="home" aria-hidden="true"><div><span>Authenticated in-house</span><span>Sourced to order</span><span>Sell or trade</span><span>By appointment</span><span>Private clients worldwide</span><span>Authenticated in-house</span><span>Sourced to order</span><span>Sell or trade</span><span>By appointment</span><span>Private clients worldwide</span><span>Authenticated in-house</span><span>Sourced to order</span><span>Sell or trade</span><span>By appointment</span><span>Private clients worldwide</span><span>Authenticated in-house</span><span>Sourced to order</span><span>Sell or trade</span><span>By appointment</span><span>Private clients worldwide</span></div></div>
+<!-- builder-home:start -->
+<section class="blhb" data-view="home" id="blHB">
+  <a href="#builder" class="blhb-i" aria-label="Open the watch builder"><img src="photos/builder/trio.webp" srcset="photos/builder/trio-m.webp 900w, photos/builder/trio.webp 1800w" sizes="(max-width:900px) 100vw, 62vw" alt="Three watches made in the builder: rainbow baguettes on gold, a fluted steel and gold watch with a blue dial, and a blue diver" width="1800" height="1125" loading="lazy"></a>
+  <div>
+    <p class="eyebrow">Watch builder</p>
+    <h2>The one in your head. Now in your hands.</h2>
+    <p class="lede">Choose the movement, metal, bezel, dial, hands and strap, and watch it come together in 3D. Send it to us and we go looking for the real thing.</p>
+    <div class="ctas"><a class="btn" href="#builder">Build your watch</a></div>
+  </div>
+</section>
+<!-- builder-home:end -->
 <section class="band stband" data-view="home">
   <div class="wrap"><div class="stamps" id="stamps"></div></div>
 </section>
@@ -2133,6 +2276,46 @@ a.clpd:hover{border-color:var(--acc)}
   </div>
 </section>
 <!-- club-view:end -->
+<!-- builder-view:start -->
+<section class="bld" data-view="builder" id="builder" hidden>
+  <div class="bl-app">
+    <div class="bl-stage" id="blS">
+      <img class="bl-poster" src="photos/builder/stage.webp" alt="A watch in steel and gold with a blue dial, ready to be changed" width="1300" height="1300">
+      <canvas role="img" aria-label="Your watch in 3D. Drag to turn it, tap a part to change it."></canvas>
+      <div class="bl-hd"><h1>Build your watch</h1><p><b id="blName">The Meridian</b><span id="blLine"></span></p></div>
+      <div class="bl-ur"><button type="button" id="blUndo" data-ic="undo" aria-label="Undo" title="Undo" disabled></button><button type="button" id="blRedo" data-ic="redo" aria-label="Redo" title="Redo" disabled></button><button type="button" id="blDice" data-ic="dice"><span>Surprise me</span></button></div>
+      <p class="bl-hint" aria-hidden="true">Drag to turn. Tap a part to change it.</p>
+      <div class="bl-zm"><button type="button" id="blIn" data-ic="plus" aria-label="Zoom in" title="Zoom in"></button><button type="button" id="blOut" data-ic="minus" aria-label="Zoom out" title="Zoom out"></button><button type="button" id="blFull" data-ic="full" aria-label="Full screen" title="Full screen"></button></div>
+      <div class="bl-tl" role="group" aria-label="View"><button type="button" id="blApart" data-ic="apart" aria-pressed="false"><span>Take apart</span></button><button type="button" id="blBack" data-ic="back"><span>Turn over</span></button><button type="button" id="blDark" data-ic="moon" aria-pressed="false"><span>Lights off</span></button><button type="button" id="blStop" data-ic="stop" aria-pressed="false" aria-label="Start or stop the chronograph" hidden><span>Start</span></button></div>
+    </div>
+    <div class="bl-panel">
+      <div class="bl-tabs" id="blT" role="tablist" aria-label="Parts of the watch"></div>
+      <div class="bl-opts" id="blO" role="tabpanel"></div>
+      <div class="bl-ft"><button type="button" class="btn ghost" id="blPrev">Back</button><button type="button" class="btn" id="blNext">Next</button></div>
+    </div>
+  </div>
+  <div class="bl-end" id="blE">
+    <div class="wrap bl-two">
+      <div>
+        <h2 id="blST">The Meridian</h2>
+        <dl class="bl-spec" id="blSpec"></dl>
+        <div class="bl-act"><button type="button" data-a="save" data-ic="save"><span>Save</span></button><button type="button" data-a="share" data-ic="link"><span>Share a link</span></button><button type="button" data-a="pic" data-ic="pic"><span>Download picture</span></button></div>
+        <div class="bl-lk" id="blLk" hidden><input readonly aria-label="Link to this watch"><button type="button" id="blLkX">Close</button></div>
+      </div>
+      <form class="f bl-f" id="blF" novalidate>
+        <div class="full"><h2>Send it to us</h2><p class="lede">We look for the closest real watch, first in our own collection and then through our network, and come back with photos and a price.</p></div>
+        <label>Name<input id="blN" required autocomplete="name"></label>
+        <label>Email or phone<input id="blC" required autocomplete="email"></label>
+        <label class="full">Budget<select id="blB"><option>Under $15,000</option><option>$15,000 to $50,000</option><option>$50,000 to $100,000</option><option>$100,000 and up</option><option selected>Open</option></select></label>
+        <label class="full">Anything else<textarea id="blX" rows="3" placeholder="A brand you prefer, case size, gift date..."></textarea></label>
+        <div class="full"><button class="btn" type="submit">Send my watch</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="bl-sec" id="blV" hidden><div class="wrap"><div class="sechead"><h2>Your saved watches</h2></div><ul class="bl-saved" id="blVL"></ul></div></div>
+  <div class="bl-sec"><div class="wrap"><div class="sechead"><h2>Closest in our collection</h2><a class="more" href="#shop">Shop all</a></div><div class="grid bl-m" id="blM"></div></div></div>
+</section>
+<!-- builder-view:end -->
 <section class="band" id="terms" data-view="terms">
   <div class="wrap doc">
     <p class="eyebrow">Last updated November 2026</p>
@@ -2217,7 +2400,7 @@ a.clpd:hover{border-color:var(--acc)}
     </div>
     <div class="ft">
       <div><h4>Shop</h4><a href="#shop">All watches</a><a href="#shop" data-brand="Rolex">Rolex</a><a href="#shop" data-brand="Patek Philippe">Patek Philippe</a><a href="#shop" data-brand="Audemars Piguet">Audemars Piguet</a><a href="#shop" data-brand="Omega">Omega</a><a href="#shop" data-brand="Cartier">Cartier</a></div>
-      <div><h4>Services</h4><a href="#source">Source a watch</a><a href="#sell">Sell or trade</a><a href="#authentication">Authentication</a><a href="#contact">Book an appointment</a><a href="#club">ChronoClub membership</a><a href="#tools">Virtual try-on</a></div>
+      <div><h4>Services</h4><a href="#source">Source a watch</a><a href="#sell">Sell or trade</a><a href="#authentication">Authentication</a><a href="#contact">Book an appointment</a><a href="#club">ChronoClub membership</a><a href="#builder">Watch builder</a><a href="#tools">Virtual try-on</a></div>
       <div><h4>Learn</h4><a href="#journal">Journal</a><a href="https://meridianchrono.com/blog/">Blog</a><a href="#journal">Glossary</a><a href="#tools">The watch desk</a><a href="#faq">Questions</a></div>
       <div><h4>Company</h4><a href="#about">About us</a><a href="#contact">Contact</a><a href="#terms">Terms of use</a><a href="#privacy">Privacy policy</a></div>
       <div class="f3"><h4>ChronoClub</h4><p>Free membership. See new arrivals before they are listed.</p><a class="fl1" href="#club">Join free</a></div>
@@ -2262,7 +2445,7 @@ a.clpd:hover{border-color:var(--acc)}
 <div id="cmpbar" hidden><span id="cmpn"></span><button class="btn" id="cmpgo" type="button">Compare</button><button class="btn ghost" id="cmpclr" type="button">Clear</button></div>
 <dialog id="cd" aria-label="Compare watches"></dialog>
 <dialog id="qd" aria-label="Help me choose"></dialog>
-<dialog id="menu" class="drawer" aria-label="Menu"><div class="in"><div class="hd2"><h3>Menu</h3><button id="closeMenu" aria-label="Close">×</button></div><nav class="mnav"><a href="#home">Home</a><a href="#shop">Buy</a><a href="#sell">Sell or trade</a><a href="#source">Source a watch</a><a href="#club">ChronoClub membership</a><a href="#authentication">Authentication</a><a href="#journal">Learn</a><a href="#tools">Tools</a><a href="#faq">Questions</a><a href="#about">About us</a><a href="#contact">Contact</a></nav><label class="mcur">Show prices in <select class="curS" aria-label="Show prices in"></select></label></div></dialog>
+<dialog id="menu" class="drawer" aria-label="Menu"><div class="in"><div class="hd2"><h3>Menu</h3><button id="closeMenu" aria-label="Close">×</button></div><nav class="mnav"><a href="#home">Home</a><a href="#shop">Buy</a><a href="#sell">Sell or trade</a><a href="#source">Source a watch</a><a href="#builder">Build your watch</a><a href="#club">ChronoClub membership</a><a href="#authentication">Authentication</a><a href="#journal">Learn</a><a href="#tools">Tools</a><a href="#faq">Questions</a><a href="#about">About us</a><a href="#contact">Contact</a></nav><label class="mcur">Show prices in <select class="curS" aria-label="Show prices in"></select></label></div></dialog>
 <!-- club-gate:start -->
 <dialog id="clG" aria-label="ChronoClub first look"><div class="in"><button type="button" class="x" aria-label="Close">×</button><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg><h3>Members' first look</h3><p>This piece is being shown to ChronoClub members before it is listed for everyone.</p><p>Membership is free and takes about a minute.</p><div class="ctas"><a class="btn" href="#club" data-x>Join free</a><button type="button" class="btn ghost" data-x>Not now</button></div></div></dialog>
 <!-- club-gate:end -->
@@ -2483,10 +2666,10 @@ function drawFit(w){const el=$("#wr");if(!el.dataset.i){el.value=ls.get("mcg-wri
  $("#wrv").textContent=c.toFixed(2).replace(/\.?0+$/,"")+" in ("+(c*2.54).toFixed(1)+" cm)";
  $("#wsvg").innerHTML=`<defs><clipPath id="armc"><rect x="-500" y="${100-h/2}" width="1300" height="${h}"/></clipPath></defs><rect x="-500" y="${100-h/2}" width="1300" height="${h}" style="fill:var(--line)"/><g clip-path="url(#armc)"><svg x="${150-60*u}" y="${100-100*u}" width="${120*u}" height="${200*u}" viewBox="0 0 120 200">${art(w)}</svg></g>`;
  $("#wtxt").textContent=(r<.75?"Wears small on this wrist.":r<.9?"A balanced fit on this wrist.":r<=1?"Wears large, with presence.":"Likely to overhang this wrist.")+" An approximate guide for a "+w.mm+" mm case."}
-const VIEWS=["home","shop","sell","source","authentication","about","journal","faq","contact","tools","terms","privacy","club","cardstudio"];let view="home";
-const TT={home:"",shop:"Buy Authenticated Luxury Watches",sell:"Sell or Trade Your Luxury Watch",source:"Source a Luxury Watch",authentication:"How We Authenticate Watches",about:"About Us",journal:"Watch Blog, Guides and Glossary",faq:"Buying and Selling Questions",contact:"Contact and Appointments",tools:"Watch Tools: World Time, Try-On and More",terms:"Terms of use",privacy:"Privacy policy",club:"ChronoClub Membership and Chrono Plus Rewards",cardstudio:"Card studio"};
+const VIEWS=["home","shop","sell","source","authentication","about","journal","faq","contact","tools","terms","privacy","club","cardstudio","builder"];let view="home";
+const TT={home:"",shop:"Buy Authenticated Luxury Watches",sell:"Sell or Trade Your Luxury Watch",source:"Source a Luxury Watch",authentication:"How We Authenticate Watches",about:"About Us",journal:"Watch Blog, Guides and Glossary",faq:"Buying and Selling Questions",contact:"Contact and Appointments",tools:"Watch Tools: World Time, Try-On and More",terms:"Terms of use",privacy:"Privacy policy",club:"ChronoClub Membership and Chrono Plus Rewards",cardstudio:"Card studio",builder:"Watch Builder: Design Your Watch in 3D"};
 const LIVE=/(^|\.)meridianchrono\.com$|^localhost$/.test(location.hostname),pathView=()=>{const m=/^\/([a-z]+)\/?$/.exec(location.pathname);return m&&VIEWS.includes(m[1])?m[1]:""};
-const DS={club:"Join ChronoClub free for first look at new arrivals and a credit toward your first watch. Owners move up to Chrono Plus, with first call on rare pieces and credit on every purchase.",home:"Buy, sell, trade or source authenticated luxury watches with Meridian Chrono Group. Rolex, Patek Philippe, Audemars Piguet, Omega and Cartier, by appointment in Arizona and delivered worldwide.",shop:"Browse authenticated pre-owned and unworn luxury watches from Rolex, Patek Philippe, Audemars Piguet, Omega and Cartier. Filter by brand, price, size and dial.",sell:"Sell your Rolex, Patek Philippe, Audemars Piguet, Omega or Cartier, or trade it toward your next watch. Send the details and a Meridian specialist replies with an offer.",source:"Looking for a specific reference? Tell us the watch and Meridian Chrono Group searches its dealer network to source it for you.",authentication:"How Meridian Chrono Group authenticates every watch: provenance, movement, case and bracelet, and a second specialist review.",about:"The story, team and principles behind Meridian Chrono Group, an independent luxury watch dealer based in Arizona.",journal:"Guides for watch buyers and collectors: box and papers, reference numbers, allocations, plus a glossary of watch terms.",faq:"Answers to common questions about buying, selling, trading, authentication, payment and delivery at Meridian Chrono Group.",contact:"Call, text or email Meridian Chrono Group, or book a private appointment with a watch specialist in Arizona.",tools:"Free watch tools: world time, currency converter, Rolex reference decoder, wrist size guide, size comparison and a virtual try-on.",terms:"Terms of use for the Meridian Chrono Group website.",privacy:"Privacy policy for the Meridian Chrono Group website."};
+const DS={builder:"Design a watch in 3D: choose the movement, metal, bezel, dial, hands and strap, engrave the case back, then send it to Meridian Chrono Group and we find the closest real piece.",club:"Join ChronoClub free for first look at new arrivals and a credit toward your first watch. Owners move up to Chrono Plus, with first call on rare pieces and credit on every purchase.",home:"Buy, sell, trade or source authenticated luxury watches with Meridian Chrono Group. Rolex, Patek Philippe, Audemars Piguet, Omega and Cartier, by appointment in Arizona and delivered worldwide.",shop:"Browse authenticated pre-owned and unworn luxury watches from Rolex, Patek Philippe, Audemars Piguet, Omega and Cartier. Filter by brand, price, size and dial.",sell:"Sell your Rolex, Patek Philippe, Audemars Piguet, Omega or Cartier, or trade it toward your next watch. Send the details and a Meridian specialist replies with an offer.",source:"Looking for a specific reference? Tell us the watch and Meridian Chrono Group searches its dealer network to source it for you.",authentication:"How Meridian Chrono Group authenticates every watch: provenance, movement, case and bracelet, and a second specialist review.",about:"The story, team and principles behind Meridian Chrono Group, an independent luxury watch dealer based in Arizona.",journal:"Guides for watch buyers and collectors: box and papers, reference numbers, allocations, plus a glossary of watch terms.",faq:"Answers to common questions about buying, selling, trading, authentication, payment and delivery at Meridian Chrono Group.",contact:"Call, text or email Meridian Chrono Group, or book a private appointment with a watch specialist in Arizona.",tools:"Free watch tools: world time, currency converter, Rolex reference decoder, wrist size guide, size comparison and a virtual try-on.",terms:"Terms of use for the Meridian Chrono Group website.",privacy:"Privacy policy for the Meridian Chrono Group website."};
 function setView(v){view=v;{const d=document.querySelector('meta[name="description"]'),c=document.querySelector('link[rel="canonical"]');if(d&&DS[v])d.content=DS[v];if(c)c.href="https://meridianchrono.com/"+(v=="home"||!DS[v]?"":v+"/")}{const ig=document.querySelector(".igf");if(ig)ig.hidden=!["home","about","contact"].includes(v)}document.title=v=="article"?(document.querySelector('[data-view="article"] h1')?.textContent||"Journal")+" | Meridian Chrono Group":TT[v]?TT[v]+" | Meridian Chrono Group":"Meridian Chrono Group | Authenticated Luxury Watches, Sourcing and Trade-Ins";document.querySelectorAll("[data-view]").forEach(x=>x.hidden=x.dataset.view!=v);document.querySelectorAll("nav a").forEach(a=>["#"+v,"/"+v+"/"].includes(a.getAttribute("href"))?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo(0,0);topfx()}
 const artMeta=i=>{const d=document.querySelector('meta[name="description"]'),c=document.querySelector('link[rel="canonical"]');if(d)d.content=J[i].x;if(c)c.href="https://meridianchrono.com/"+(i>=6?"blog":"journal")+"/"+SLUG[i]+"/"};
 const route=()=>{if(LIVE&&location.pathname!="/"&&/^#shop\?/.test(location.hash))history.replaceState(null,"","/"+location.hash);if(LIVE&&!location.hash){const am=/^\/journal\/([a-z0-9-]+)\/?$/.exec(location.pathname),ai=am?SLUG.indexOf(am[1]):-1;if(ai>=0){if(pd.open)pd.close();article(ai);setView("article");artMeta(ai);return}const bm=/^\/([a-z-]+)\/?$/.exec(location.pathname),bb=bm&&BRS[bm[1]];if(bb){if(pd.open)pd.close();setView("shop");setBrand(bb);brandMeta(bb);return}}const raw=location.hash.slice(1)||(LIVE?pathView():"")||"home",h=raw.split("?")[0],qs=raw.split("?")[1],m=/^watch-(\d+)$/.exec(h),ar=/^article-(\d+)$/.exec(h);if(m){if(!(pd.open&&cur==+m[1]))openPD(+m[1]);return}if(pd.open)pd.close();if(ar&&J[+ar[1]-1]){article(+ar[1]-1);setView("article");if(LIVE){history.replaceState(null,"","/journal/"+SLUG[+ar[1]-1]+"/");artMeta(+ar[1]-1)}return}if(h=="shop"&&qs){const P=new URLSearchParams(qs);setBrand(BR.concat(XB).includes(P.get("b"))?P.get("b"):"");coll=COL[P.get("c")]?P.get("c"):null;[["p","#fPrice"],["z","#fSize"],["m","#fMat"],["k","#fCond"],["s","#fSort"]].forEach(([k,q])=>{const el=$(q),v=P.get(k)||"";el.value=[...el.options].some(o=>o.value==v)?v:el.options[0].value});$("#q").value=P.get("q")||"";$("#fSet").checked=P.get("f")=="1";dialF=DN.some(x=>x[0]==P.get("d"))?P.get("d"):"";drawDials();list()}setView(VIEWS.includes(h)?h:"home");if(LIVE&&!qs&&DS[view]){const p=view=="home"?"/":"/"+view+"/";if(location.pathname!=p||location.hash)history.replaceState(null,"",p)}};
@@ -2751,7 +2934,7 @@ $("#hero").addEventListener("click",e=>{const d=e.target.closest("[data-i]"),a=e
 {let sx=null;const H=$("#hero");H.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});H.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50){hi=(hi+(dx<0?1:HS.length-1))%HS.length;hero();clearInterval(ht)}},{passive:true})}
 if(!H3)hero();
 /* 3D watches: one module, loaded when a stage comes on screen */
-const h3load=()=>h3load.p||(h3load.p=import(new URL(PB.replace("photos/","h3d/")+"hero3d.js?v=6",document.baseURI).href));
+const h3load=()=>h3load.p||(h3load.p=import(new URL(PB.replace("photos/","h3d/")+"hero3d.js?v=7",document.baseURI).href));
 const h3boot=(S,o)=>{const C=S.querySelector(".h3-cap");return h3load().then(m=>m.mount(S,Object.assign({},o,{onFocus:p=>{C.innerHTML=p?`<button type="button" aria-label="Close">×</button><b>${p.name}</b>${p.desc}`:"";C.classList.toggle("on",!!p);S.classList.toggle("foc",!!p);if(o.onFocus)o.onFocus(p)}}))).then(a=>{S.h3=a;C.addEventListener("click",e=>{if(e.target.closest("button"))a.focus(null)});S.querySelector("canvas").addEventListener("pointerdown",()=>S.classList.add("used"));requestAnimationFrame(()=>S.classList.add("on"));return a},e=>{S.classList.add("nogl");throw e})};
 const h3ctl=(root,pick,api,boot,chg)=>root.addEventListener("click",e=>{const b=e.target.closest("[data-case],[data-dial],[data-model],[data-lume]");if(!b)return;const a=api();
  if(b.hasAttribute("data-lume")){if(a){const on=a.lights();root.querySelectorAll("[data-lume]").forEach(x=>{x.setAttribute("aria-pressed",String(!on))})}else boot();return}
@@ -2760,11 +2943,16 @@ const h3ctl=(root,pick,api,boot,chg)=>root.addEventListener("click",e=>{const b=
 const h3see=(S,boot)=>{if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();("requestIdleCallback" in window?requestIdleCallback:setTimeout)(boot,{timeout:1200})}},{rootMargin:"300px 0px"});io.observe(S)}else setTimeout(boot,300)};
 {const S=$("#h3s");if(S){const R=$("#h3r"),P=$("#h3p"),A=$("#h3src"),pick={case:"steel",dial:"black"},nm={steel:"steel",gold:"yellow gold",rose:"rose gold",black:"black",blue:"blue",green:"green",burgundy:"burgundy"};let api=null,busy=false;
 const boot=()=>{if(busy||api)return;busy=true;h3boot(S,{model:"concept",onState:s=>{const v=String(Math.round((s.auto?s.e:s.eT)*100));if(R.value!==v)R.value=v;const a=String(!!s.auto);if(P.getAttribute("aria-pressed")!==a){P.setAttribute("aria-pressed",a);P.setAttribute("aria-label",s.auto?"Pause":"Play")}S.classList.toggle("open",s.e>.5)}}).then(a=>{api=a;$("#h3n").textContent=a.count;a.setCase(pick.case);a.setDial(pick.dial)}).catch(()=>{})};
-h3ctl($("#h3"),pick,()=>api,boot,()=>{A.textContent=`Source this style: ${nm[pick.case]} case, ${nm[pick.dial]} dial`});
-A.addEventListener("click",()=>{const n=$("#sNotes");if(n&&!n.value)n.value=`Style I built on the home page: ${nm[pick.case]} case, ${nm[pick.dial]} dial.`});
+h3ctl($("#h3"),pick,()=>api,boot,()=>{});
 R.addEventListener("input",()=>{if(api)api.explode(R.value/100)});P.addEventListener("click",()=>{if(api)api.play()});R.addEventListener("pointerdown",()=>S.classList.add("used"));
 h3see(S,boot)}}
 if(matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const H=$("#hero");H.addEventListener("pointermove",e=>{const im=H.querySelector(".hp:not(.hpo)");if(!im)return;const r=H.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;im.style.translate=(-x*26).toFixed(1)+"px "+(-y*16).toFixed(1)+"px"});H.addEventListener("pointerleave",()=>{const im=H.querySelector(".hp:not(.hpo)");if(im)im.style.translate=""})}
+/* builder-js:start  watch builder: the page code is h3d/builder.js, the 3D engine is h3d/hero3d.js */
+{const BS=$("#blS");if(BS){const boot=()=>{if(boot.p)return;boot.p=import(new URL(PB.replace("photos/","h3d/")+"builder.js?v=1",document.baseURI).href).then(m=>{window.mcgBuilder=m.init({W,usd,esc,toast,done,openPD,dialOf,card,locked:clLock,memLine,ls,photos:PB,engine:h3load,base:LIVE?"https://meridianchrono.com/":location.href.split("#")[0]})}).catch(e=>{BS.classList.add("nogl");console.warn(e)})};
+const chk=()=>{if(view=="builder")boot()};addEventListener("hashchange",()=>setTimeout(chk,0));addEventListener("popstate",()=>setTimeout(chk,0));document.addEventListener("click",()=>setTimeout(chk,60));setTimeout(chk,0);
+$("#blM").addEventListener("click",e=>{rowClick(e);if(e.target.closest(".heart,.cmp")&&window.mcgBuilder)window.mcgBuilder.rematch()});$("#blM").addEventListener("keydown",e=>{const c=e.target.closest(".card");if(c&&!e.target.closest("button")&&(e.key=="Enter"||e.key==" ")){e.preventDefault();openPD(+c.dataset.id)}});
+$("#h3src").addEventListener("click",()=>{const c=$("#h3 [data-case][aria-pressed=true]").dataset.case,d=$("#h3 [data-dial][aria-pressed=true]").dataset.dial,g=c=="gold"?"yellow":c,m=g=="black"||g=="steel"?"yellow":"match";ls.set("mcg-build",{arch:"tourb",metal:g,bezel:"tachy",bmetal:"match",insert:"black",stone:"diamond",finish:"sunray",color:d,counter:"match",marker:"baton",trim:m,hand:"open",second:"red",glow:"green",strap:"calf",hide:"black",link:"match",engrave:"",name:"Concept 01"})})}}
+/* builder-js:end */
 /* site search: watches, brands, collections, pages, journal, glossary, questions */
 const gs=$("#gs"),gsq=$("#gsq"),gsr=$("#gsr");let GI=null,GR=[],gsel=0;
 function gsIndex(){if(GI)return GI;GI=[];const go=h=>()=>{location.hash=h};
@@ -2773,7 +2961,7 @@ function gsIndex(){if(GI)return GI;GI=[];const go=h=>()=>{location.hash=h};
  BR.forEach(b=>{const n=W.filter(w=>w.b==b).length;GI.push({g:"Brands",t:b,s:n+(n==1?" watch":" watches")+" in hand",k:b+" brand",i:"medal",wt:2,go:go("#shop?b="+encodeURIComponent(b))})});
  XB.forEach(b=>GI.push({g:"Brands",t:b,s:"Sourced to order",k:b+" brand source",i:"medal",wt:1,go:go("#shop?b="+encodeURIComponent(b))}));
  Object.entries(COL).forEach(([k,c])=>GI.push({g:"Collections",t:c.t,s:W.filter(c.f).length+" watches",k:c.t+" collection",i:"box",wt:1.5,go:go("#shop?c="+k)}));
- [["Buy a watch","Every watch in hand","shop","buy shop all watches for sale stock inventory price"],["Sell or trade your watch","Get an offer, or put your watch toward the next one","sell","sell trade trade-in offer valuation worth value trade up calculator consign"],["Source a watch","Tell us the reference and we find it","source","source find request brief hard to find waitlist allocation specific"],["How we authenticate","The four checks every watch passes","authentication","authentic authentication authenticity fake real genuine provenance serial movement checks counterfeit"],["About Meridian","Our story and how we work","about","about story founder rushik who team company"],["Contact and appointments","Call, text, email or book a time","contact","contact phone email appointment call text book visit arizona instagram whatsapp"],["Watch tools","World time, try-on, size compare, currency and more","tools","tools world time zone currency converter virtual try-on try on wrist size guide compare moon phase chronograph stopwatch rolex reference decoder birth year"],["Questions","Buying, selling, payment and delivery","faq","faq questions help payment shipping delivery returns warranty wire card insurance"],["Journal","Guides for collectors, and a glossary","journal","journal articles guides learn glossary blog read"],["ChronoClub membership","Free to join: first look and a first-purchase credit. Chrono Plus for owners","club","club chronoclub chrono plus membership member join free rewards reward loyalty card discount credit first look early access deals owners program"],["Terms of use","","terms","terms legal conditions"],["Privacy policy","","privacy","privacy data cookies"]].forEach(p=>GI.push({g:"Pages",t:p[0],s:p[1],k:p[0]+" "+p[3],i:"home",wt:1.6,go:go("#"+p[2])}));
+ [["Buy a watch","Every watch in hand","shop","buy shop all watches for sale stock inventory price"],["Sell or trade your watch","Get an offer, or put your watch toward the next one","sell","sell trade trade-in offer valuation worth value trade up calculator consign"],["Source a watch","Tell us the reference and we find it","source","source find request brief hard to find waitlist allocation specific"],["How we authenticate","The four checks every watch passes","authentication","authentic authentication authenticity fake real genuine provenance serial movement checks counterfeit"],["About Meridian","Our story and how we work","about","about story founder rushik who team company"],["Contact and appointments","Call, text, email or book a time","contact","contact phone email appointment call text book visit arizona instagram whatsapp"],["Watch tools","World time, try-on, size compare, currency and more","tools","tools world time zone currency converter virtual try-on try on wrist size guide compare moon phase chronograph stopwatch rolex reference decoder birth year"],["Questions","Buying, selling, payment and delivery","faq","faq questions help payment shipping delivery returns warranty wire card insurance"],["Journal","Guides for collectors, and a glossary","journal","journal articles guides learn glossary blog read"],["ChronoClub membership","Free to join: first look and a first-purchase credit. Chrono Plus for owners","club","club chronoclub chrono plus membership member join free rewards reward loyalty card discount credit first look early access deals owners program"],["Watch builder","Design a watch in 3D and send it to us","builder","builder build your own watch design custom configurator configure customize bespoke 3d engraving dial bezel strap"],["Terms of use","","terms","terms legal conditions"],["Privacy policy","","privacy","privacy data cookies"]].forEach(p=>GI.push({g:"Pages",t:p[0],s:p[1],k:p[0]+" "+p[3],i:"home",wt:1.6,go:go("#"+p[2])}));
  J.forEach((a,i)=>GI.push({g:"Journal",t:a.t,s:a.x,k:a.t+" "+a.x+" "+((typeof JB!="undefined"&&JB[i])||[]).join(" "),i:"book",wt:1.2,go:go("#article-"+(i+1))}));
  G.forEach(x=>GI.push({g:"Glossary",t:x[0],s:x[1],k:x[0]+" "+x[1],i:"book",wt:1,go:()=>{location.hash="#journal";setTimeout(()=>{const q=$("#gq");q.value=x[0];q.dispatchEvent(new Event("input",{bubbles:true}));$("#gl").scrollIntoView({block:"center"})},160)}}));
  document.querySelectorAll("#faq details,#clFaq details").forEach(d=>{const CQ=!!d.closest("#clFaq");const t=d.querySelector("summary").textContent.trim(),b=(d.querySelector("p")||d).textContent.trim();GI.push({g:"Questions",t,s:b,k:t+" "+b,i:"q",wt:1.1,go:()=>{location.hash=CQ?"#club":"#faq";setTimeout(()=>{const f=$("#fq");if(!CQ&&f&&f.value){f.value="";f.dispatchEvent(new Event("input",{bubbles:true}))}d.hidden=false;d.open=true;d.scrollIntoView({block:"center"})},160)}})});

@@ -1,0 +1,38 @@
+<section class="bld" data-view="builder" id="builder" hidden>
+  <div class="bl-app">
+    <div class="bl-stage" id="blS">
+      <img class="bl-poster" src="photos/builder/stage.webp" alt="A watch in steel and gold with a blue dial, ready to be changed" width="1300" height="1300">
+      <canvas role="img" aria-label="Your watch in 3D. Drag to turn it, tap a part to change it."></canvas>
+      <div class="bl-hd"><h1>Build your watch</h1><p><b id="blName">The Meridian</b><span id="blLine"></span></p></div>
+      <div class="bl-ur"><button type="button" id="blUndo" data-ic="undo" aria-label="Undo" title="Undo" disabled></button><button type="button" id="blRedo" data-ic="redo" aria-label="Redo" title="Redo" disabled></button><button type="button" id="blDice" data-ic="dice"><span>Surprise me</span></button></div>
+      <p class="bl-hint" aria-hidden="true">Drag to turn. Tap a part to change it.</p>
+      <div class="bl-zm"><button type="button" id="blIn" data-ic="plus" aria-label="Zoom in" title="Zoom in"></button><button type="button" id="blOut" data-ic="minus" aria-label="Zoom out" title="Zoom out"></button><button type="button" id="blFull" data-ic="full" aria-label="Full screen" title="Full screen"></button></div>
+      <div class="bl-tl" role="group" aria-label="View"><button type="button" id="blApart" data-ic="apart" aria-pressed="false"><span>Take apart</span></button><button type="button" id="blBack" data-ic="back"><span>Turn over</span></button><button type="button" id="blDark" data-ic="moon" aria-pressed="false"><span>Lights off</span></button><button type="button" id="blStop" data-ic="stop" aria-pressed="false" aria-label="Start or stop the chronograph" hidden><span>Start</span></button></div>
+    </div>
+    <div class="bl-panel">
+      <div class="bl-tabs" id="blT" role="tablist" aria-label="Parts of the watch"></div>
+      <div class="bl-opts" id="blO" role="tabpanel"></div>
+      <div class="bl-ft"><button type="button" class="btn ghost" id="blPrev">Back</button><button type="button" class="btn" id="blNext">Next</button></div>
+    </div>
+  </div>
+  <div class="bl-end" id="blE">
+    <div class="wrap bl-two">
+      <div>
+        <h2 id="blST">The Meridian</h2>
+        <dl class="bl-spec" id="blSpec"></dl>
+        <div class="bl-act"><button type="button" data-a="save" data-ic="save"><span>Save</span></button><button type="button" data-a="share" data-ic="link"><span>Share a link</span></button><button type="button" data-a="pic" data-ic="pic"><span>Download picture</span></button></div>
+        <div class="bl-lk" id="blLk" hidden><input readonly aria-label="Link to this watch"><button type="button" id="blLkX">Close</button></div>
+      </div>
+      <form class="f bl-f" id="blF" novalidate>
+        <div class="full"><h2>Send it to us</h2><p class="lede">We look for the closest real watch, first in our own collection and then through our network, and come back with photos and a price.</p></div>
+        <label>Name<input id="blN" required autocomplete="name"></label>
+        <label>Email or phone<input id="blC" required autocomplete="email"></label>
+        <label class="full">Budget<select id="blB"><option>Under $15,000</option><option>$15,000 to $50,000</option><option>$50,000 to $100,000</option><option>$100,000 and up</option><option selected>Open</option></select></label>
+        <label class="full">Anything else<textarea id="blX" rows="3" placeholder="A brand you prefer, case size, gift date..."></textarea></label>
+        <div class="full"><button class="btn" type="submit">Send my watch</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="bl-sec" id="blV" hidden><div class="wrap"><div class="sechead"><h2>Your saved watches</h2></div><ul class="bl-saved" id="blVL"></ul></div></div>
+  <div class="bl-sec"><div class="wrap"><div class="sechead"><h2>Closest in our collection</h2><a class="more" href="#shop">Shop all</a></div><div class="grid bl-m" id="blM"></div></div></div>
+</section>

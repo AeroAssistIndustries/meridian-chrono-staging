@@ -16,7 +16,8 @@ export const DIALS = {
   burgundy: { name: 'Burgundy', c: [.09, .006, .015], s: [.2, .012, .03] },
 };
 
-export function createWatch(T, model = 'concept') {
+// o.shell: build only the movement, rotor and back. Case, bezel, dial, hands and strap stay empty groups that the watch builder (atelier.js) fills.
+export function createWatch(T, model = 'concept', { shell = false } = {}) {
   const S = o => new THREE.MeshStandardMaterial(o), P = o => new THREE.MeshPhysicalMaterial(o);
   const M = {
     caseP: S({ color: rgb(.84, .85, .88), metalness: 1, roughness: .045 }),
@@ -63,6 +64,7 @@ export function createWatch(T, model = 'concept') {
   const H = {};
   function mkCase(z1, d, pushers, desc) {
     const g = part('case', 'Case', 'Case', desc, z1, d, 1.15);
+    if (shell) { byId.case.crown = grp(g, 1.125, 0, -.17); byId.case.push = []; return; }
     add(g, lathe([[1.125, -.385], [1.125, .045]], { segs: 160 }), M.caseB);
     add(g, lathe([[.945, -.46], [1.05, -.46], [1.125, -.385]], { segs: 160 }), M.caseP, 0, 0, 0, true);
     add(g, lathe([[1.125, .045], [1.09, .12], [.945, .12], [.945, -.46]], { segs: 160 }), M.caseP, 0, 0, 0, true);
@@ -106,7 +108,7 @@ export function createWatch(T, model = 'concept') {
     add(g, lathe([[0, -.5], [.76, -.5]], { segs: 96 }), M.glass).renderOrder = 10;
   }
   function mkStrap() {
-    const g = part('strap', 'Strap', 'Strap', 'Fitted between the lugs on quick-release spring bars.', 0, .1, 1.2); byId.strap.halves = [];
+    const g = part('strap', 'Strap', 'Strap', 'Fitted between the lugs on quick-release spring bars.', 0, .1, 1.2); byId.strap.halves = []; if (shell) return;
     const basis = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0));
     for (const sy of [1, -1]) {
       const top = [], bot = [], N = 26;
@@ -124,16 +126,17 @@ export function createWatch(T, model = 'concept') {
   // ---------- bezel ----------
   {
     const g = part('bezel', 'Tachymeter bezel', 'Bezel', 'A polished ring with a ceramic-style insert. The scale turns the chronograph into a speed gauge.', 3.45, .12, 1.15);
+    if (!shell) {
     add(g, lathe([[.955, .12], [1.10, .12], [1.118, .14], [1.118, .185], [1.095, .212], [.985, .262], [.955, .262], [.955, .12]], { segs: 200 }), M.caseP);
     add(g, annulus(.992, .2603, 1.088, .2167, 1.1, { segs: 200 }), M.ceramic);
-    const t = add(g, annulus(.992, .2618, 1.088, .2182, 1.1, { segs: 200 }), ink(T.bezel), 0, 0, 0, true); t.renderOrder = 2;
+    const t = add(g, annulus(.992, .2618, 1.088, .2182, 1.1, { segs: 200 }), ink(T.bezel), 0, 0, 0, true); t.renderOrder = 2; }
   }
   // ---------- dial ring ----------
   {
     const g = part('dial', 'Dial ring and counters', 'Dial', 'No solid dial. A floating minute ring, applied markers and two counters leave the movement on show.', 2.6, .4, 1.0);
     add(g, lathe([[.865, .035], [.955, .035], [.955, .125], [.865, .07], [.865, .035]], { segs: 200 }), M.dial);
     add(g, annulus(.868, .0725, .953, .1245, 1.0, { segs: 200 }), ink(T.chapter), 0, 0, 0, true).renderOrder = 2;
-    for (let h = 0; h < 12; h++) {
+    for (let h = 0; h < 12 && !shell; h++) {
       const a = h / 12 * TAU, r0 = h % 6 === 0 ? .80 : h % 3 === 0 ? .775 : .66, w = h % 3 === 0 ? .06 : .045;
       const n = grp(g); n.rotation.z = -a;
       add(n, ext(poly([[-w / 2, r0], [w / 2, r0], [w / 2, .87], [-w / 2, .87]]), .04, { z: .06, bevel: .008 }), M.accent);
@@ -149,6 +152,7 @@ export function createWatch(T, model = 'concept') {
   // ---------- hands ----------
   {
     const g = part('hands', 'Hands', 'Hands', 'Open-worked hour and minute hands with luminous tips, a central chronograph seconds hand and two counter hands.', 3.0, .26, .9);
+    if (!shell) {
     const mk = (z, outer, hole, lume) => { const n = grp(g, 0, 0, z); add(n, ext(poly(outer, [hole]), .014, { bevel: .004 }), M.accent); add(n, ext(poly(lume), .004, { z: .014 }), M.lume, 0, 0, 0, true); return n; };
     H.h = mk(.128, [[-.035, -.12], [.035, -.12], [.052, .30], [0, .50], [-.052, .30]], [[-.017, .03], [.017, .03], [.028, .275], [-.028, .275]], [[-.03, .30], [.03, .30], [0, .455]]);
     H.m = mk(.146, [[-.028, -.14], [.028, -.14], [.042, .52], [0, .80], [-.042, .52]], [[-.013, .03], [.013, .03], [.023, .495], [-.023, .495]], [[-.024, .52], [.024, .52], [0, .75]]);
@@ -156,7 +160,7 @@ export function createWatch(T, model = 'concept') {
     add(H.s, ext(poly([[-.007, -.17], [.007, -.17], [.0045, .62], [-.0045, .62]]), .008, {}), M.accent);
     add(H.s, ext(poly([[-.0045, .62], [.0045, .62], [.003, .87], [-.003, .87]]), .008, {}), M.red, 0, 0, 0, true);
     add(H.s, ext(circShape(0, -.2, .036, [circPath(0, -.2, .02)]), .008, {}), M.accent, 0, 0, 0, true);
-    add(g, ring(0, .042, .12, .182, .008, { segs: 32 }), M.accent);
+    add(g, ring(0, .042, .12, .182, .008, { segs: 32 }), M.accent); }
     const sub = sx => { const n = grp(g, sx * .5, 0, .078); add(n, ext(poly([[-.012, -.045], [.012, -.045], [.003, .2], [-.003, .2]]), .007, {}), sx > 0 ? M.accent : M.red); add(n, ring(0, .022, 0, .014, .004, { segs: 20 }), M.accent, 0, 0, 0, true); return n; };
     H.min = sub(1); H.sec = sub(-1);
   }
@@ -241,13 +245,15 @@ export function createWatch(T, model = 'concept') {
     mkCase(1.5, 1, false, 'Brushed flanks, mirror-polished bevels and a screw-down crown. It carries the movement and keeps water and dust out.');
     { // bezel
       const g = part('bezel', 'Polished bezel', 'Bezel', 'A mirror-polished ring that locks the crystal in place and frames the dial.', 3.55, .12, 1.15);
+      if (!shell) {
       add(g, lathe([[.955, .12], [1.10, .12], [1.118, .14], [1.118, .178]], { segs: 200 }), M.caseP);
       add(g, lathe([[1.118, .178], [1.108, .208], [1.08, .236], [1.04, .254], [.99, .262]], { segs: 200, smooth: true }), M.caseP, 0, 0, 0, true);
       add(g, lathe([[.99, .262], [.955, .262], [.955, .12]], { segs: 200 }), M.caseP, 0, 0, 0, true);
-      add(g, ring(1.085, 1.122, .146, .172, .004, { segs: 200 }), M.accent);
+      add(g, ring(1.085, 1.122, .146, .172, .004, { segs: 200 }), M.accent); }
     }
     { // dial
       const g = part('dial', 'Sunburst dial', 'Dial', 'Brushed outward from the centre so it catches light like a sunburst, with applied markers and a date at three.', 2.45, .4, 1.0);
+      if (!shell) {
       add(g, ring(0, .945, .03, .058, .004, { segs: 128 }), M.dial);
       add(g, annulus(.0001, .0584, .94, .0584, .94, { segs: 128 }), M.sun, 0, 0, 0, true);
       add(g, annulus(.0001, .0592, .94, .0592, .94, { segs: 128 }), ink(T.dialPrint), 0, 0, 0, true).renderOrder = 2;
@@ -264,16 +270,17 @@ export function createWatch(T, model = 'concept') {
       add(g, new THREE.PlaneGeometry(.19, .13), new THREE.MeshStandardMaterial({ map: T.date, roughness: .55, metalness: 0 }), .70, 0, .0605, true);
       const k = .0042, cr = [[183.5, 41.5], [179, 25], [188.5, 32.5], [194, 20], [200, 30.5], [206, 20], [211.5, 32.5], [221, 25], [216.5, 41.5]].map(([x, y]) => [(x - 200) * k, (31 - y) * k]);
       const lg = grp(g, 0, .5, .058);
-      add(lg, ext(poly(cr), .02, { bevel: .005 }), M.accent); add(lg, ext(poly([[-17 * k, -13 * k], [17 * k, -13 * k], [17 * k, -18 * k], [-17 * k, -18 * k]]), .02, { bevel: .004 }), M.accent, 0, 0, 0, true); add(lg, new THREE.SphereGeometry(2.4 * k, 12, 8), M.accent, 0, 13.5 * k, .012, true);
+      add(lg, ext(poly(cr), .02, { bevel: .005 }), M.accent); add(lg, ext(poly([[-17 * k, -13 * k], [17 * k, -13 * k], [17 * k, -18 * k], [-17 * k, -18 * k]]), .02, { bevel: .004 }), M.accent, 0, 0, 0, true); add(lg, new THREE.SphereGeometry(2.4 * k, 12, 8), M.accent, 0, 13.5 * k, .012, true); }
     }
     { // hands
       const g = part('hands', 'Hands', 'Hands', 'Faceted dauphine hands for the hours and minutes, and a blued seconds hand that sweeps round without ticking.', 3.0, .26, .9);
+      if (!shell) {
       const mk = (z, L, w, t) => { const n = grp(g, 0, 0, z); add(n, ext(poly([[0, -t], [w, 0], [0, L], [-w, 0]]), .018, { bevel: .0085, bs: 1 }), M.accent); add(n, ext(poly([[-.011, .1], [.011, .1], [0, L * .78]]), .003, { z: .018 }), M.lume, 0, 0, 0, true); return n; };
       H.h = mk(.122, .5, .052, .13); H.m = mk(.143, .82, .042, .16);
       H.sec = grp(g, 0, 0, .165);
       add(H.sec, ext(poly([[-.0065, -.26], [.0065, -.26], [.003, .87], [-.003, .87]]), .008, {}), M.blue);
       add(H.sec, ext(circShape(0, -.2, .04, [circPath(0, -.2, .022)]), .008, {}), M.blue, 0, 0, 0, true);
-      add(g, ring(0, .045, .115, .182, .01, { segs: 32 }), M.accent);
+      add(g, ring(0, .045, .115, .182, .01, { segs: 32 }), M.accent); }
     }
     const BR = [-.38, .30], W1 = [0, 0], W3 = [.34, .14], W4 = [.40, -.26], ES = [.12, -.50], BL = [-.34, -.38];
     { // mainplate
@@ -374,5 +381,5 @@ export function createWatch(T, model = 'concept') {
   function blend(k = 1) { tint(M.caseP, look.c.p, k); tint(M.caseB, look.c.b, k); tint(M.accent, look.c.a, k); M.caseP.roughness += (look.c.rough - M.caseP.roughness) * k; tint(M.dial, look.d.c, k); tint(M.ceramic, look.d.c, k); tint(M.sun, look.d.s, k); }
   function light(L) { const d = 1 - L; INKS.forEach(m => m.color.setScalar(.05 + .95 * L)); M.lume.emissive.setRGB(.10 - d * .04, .12 + d * .72, .09 + d * .42); M.lume.emissiveIntensity = 1 + d * .7; M.ruby.emissiveIntensity = L; M.stitch.emissive.setRGB(0, 0, 0); }
   setExplode(0); tick(t0);
-  return { root, parts, byId, M, model, count: () => count, setExplode, tick, setCase, setDial, blend, light, zc: () => zc };
+  return { root, parts, byId, M, H, ink, model, count: () => count, setExplode, tick, setCase, setDial, blend, light, zc: () => zc };
 }

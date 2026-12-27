@@ -84,3 +84,17 @@ Two linked programs, on a new page `#club` (live: `/club/`), plus hooks across t
 - Terms and Privacy each gained a membership paragraph. Search knows membership, rewards, discount, deals.
 - Source for all of it is in `tools/club/`; `patch_club.py` re-applies it to `index.html` and is safe to re-run. Tests: `tools/tests/t40.py` (end to end), `t41.py` (live build), `t42.py` (member-state accessibility).
 - For the live site this adds two page folders (`club/`, `cardstudio/`), three images and the new `hero3d.js?v=6`; `cardstudio/` should carry `noindex` and `club/` should be added to `sitemap.xml`.
+
+## Watch builder (27 Dec 2026, staging only)
+
+A new page, `#builder` (live: `/builder/`), where a visitor designs a watch in 3D and sends it to Meridian as a sourcing brief.
+
+- **Choices**: 4 movements (date, moon phase, chronograph, open-worked tourbillon), 8 case metals, 6 bezels with 6 insert colours or 5 stones, 7 dial finishes in 12 colours, 6 marker styles, 4 hand styles, 3 straps in 8 colours, 3 bracelets, case back engraving. Catalogue and the eight ready-made designs: `tools/h3d-src/atelier-data.js`.
+- **3D**: `mountBuilder()` in `h3d/hero3d.js`. Source: `atelier.js` (camera, lights, picture export) and `atelier-parts.js` (every part). The movement, rotor and back come from `watch.js` in `shell` mode.
+- **Page code**: `h3d/builder.js` (source `tools/h3d-src/builder.js`), fetched only when the page opens. Markup, styles and wiring are in `tools/builder/`; `patch_builder.py` re-applies them to `index.html` and is safe to re-run.
+- **Build**: `npx esbuild main.js --bundle --format=esm --minify --outfile=../../h3d/hero3d.js` and the same for `builder.js`. Raise the `?v=` numbers in `index.html` after a change.
+- **Pictures**: `photos/builder/`, rendered from the same 3D engine.
+- **Saved watches** and the current design stay in the visitor's browser (`mcg-builds`, `mcg-build`). A shared link carries the whole design in the address.
+- **Sending** works like the other forms: it prepares the message, with the link to the 3D watch, for email, text or Instagram.
+- Test: `tools/tests/t50.py`.
+- Going live also needs a `builder/` page folder, `h3d/builder.js`, `h3d/hero3d.js?v=7`, `photos/builder/`, and a `sitemap.xml` entry.

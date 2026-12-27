@@ -120,13 +120,13 @@ function glyph(font, ch, dU, bU, curve) {
 export const canSet = (str, font = 'ar') => [...str].every(ch => ch === ' ' || FONTS[font].g[ch]);
 function layout(str, font, em, o) { const Fo = FONTS[font], track = (o.track || 0) * Fo.u, it = []; let x = 0; for (const ch of str) { const g = Fo.g[ch]; if (!g) { x += Fo.u * .3 + track; continue; } it.push([ch, x, g[0]]); x += g[0] + track; } const w = Math.max(0, x - track); let k = em / Fo.u; if (o.maxW && w * k > o.maxW) k = o.maxW / w; return { it, w, k, q: v => Math.max(2, Math.round(v / k / 2) * 2) }; }
 // straight line of raised text; origin at the left end of the baseline
-function text(str, font, em, o = {}) {
+export function text(str, font, em, o = {}) {
   const L = layout(str, font, em, o), dU = L.q(o.depth || .008), bU = L.q(o.bevel === undefined ? .0022 : o.bevel), gs = [];
   for (const [ch, gx] of L.it) { const g = glyph(font, ch, dU, bU, o.curve || 4); if (g) gs.push(g.clone().translate(gx, 0, 0)); }
   const m = join(gs); if (!m) return null; m.scale(L.k, L.k, L.k); const W = L.w * L.k; m.translate((o.x || 0) - (o.align === 'right' ? W : o.align === 'center' ? W / 2 : 0), o.y || 0, o.z || 0); m.userData.w = W; return m;
 }
 // text on a circle; top = reads clockwise over the top, bottom = reads left to right along the bottom
-function arc(str, font, em, R, o = {}) {
+export function arc(str, font, em, R, o = {}) {
   const L = layout(str, font, em, o), dU = L.q(o.depth || .008), bU = L.q(o.bevel === undefined ? .002 : o.bevel), gs = [], tot = L.w * L.k / R, bottom = !!o.bottom;
   for (const [ch, gx, adv] of L.it) {
     const g = glyph(font, ch, dU, bU, o.curve || 4); if (!g) continue; const th = -tot / 2 + (gx + adv / 2) * L.k / R, c = g.clone().translate(-adv / 2, 0, 0).scale(L.k, L.k, L.k);
@@ -134,9 +134,9 @@ function arc(str, font, em, R, o = {}) {
   }
   const m = join(gs); if (m) m.translate(o.x || 0, o.y || 0, o.z || 0); return m;
 }
-const CROWN = '<path d="M183 44h34v5h-34z"/><path d="M183.5 41.5L179 25l9.5 7.5L194 20l6 10.5L206 20l5.5 12.5L221 25l-4.5 16.5z"/><circle cx="200" cy="17.5" r="2.2"/>';
+export const CROWN = '<path d="M183 44h34v5h-34z"/><path d="M183.5 41.5L179 25l9.5 7.5L194 20l6 10.5L206 20l5.5 12.5L221 25l-4.5 16.5z"/><circle cx="200" cy="17.5" r="2.2"/>';
 // an SVG mark (y down) as a raised part, scaled to a width; origin at its centre
-function mark(inner, width, depth, bevel, curve = 4) {
+export function mark(inner, width, depth, bevel, curve = 4) {
   const sh = shapesOf(`<g transform="scale(1,-1)">${inner}</g>`); if (!sh.length) return null;
   const b = new THREE.Box2(); sh.forEach(s => s.getPoints(4).forEach(p => b.expandByPoint(p))); const k = width / (b.max.x - b.min.x);
   const g = extrude(sh, depth / k, bevel / k, curve); g.translate(-(b.min.x + b.max.x) / 2, -(b.min.y + b.max.y) / 2, 0).scale(k, k, k); g.userData.h = (b.max.y - b.min.y) * k; return g;
@@ -147,7 +147,7 @@ function rrShape(w, h, r, cls = THREE.Shape) { const s = new cls(), x = -w / 2, 
 function faceGeo() { const f = BEV + RIM, g = new THREE.ShapeGeometry(rrShape(CW - 2 * f, CH - 2 * f, CR - f), 20), p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + CW / 2) / CW, (p.getY(i) + CH / 2) / CH); return g; }
 function regionGeo(x, y, w, h) { const g = new THREE.PlaneGeometry(w / AW * CW, h / AH * CH); g.translate((x + w / 2) / AW * CW - CW / 2, CH / 2 - (y + h / 2) / AH * CH, 0); return g; }
 // fluted bezel: ridges running across a sloped band, each a pair of flat facets that flash as the card turns
-function flutes(N, r1, z1, r0, z0, h) {
+export function flutes(N, r1, z1, r0, z0, h) {
   const pos = [], nor = [], v = (r, a, z) => [r * Math.cos(a), r * Math.sin(a), z], n = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3();
   const tri = (a, b, c) => { A.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]); B.set(c[0] - a[0], c[1] - a[1], c[2] - a[2]); n.crossVectors(A, B).normalize(); pos.push(...a, ...b, ...c); for (let i = 0; i < 3; i++) nor.push(n.x, n.y, n.z); };
   for (let i = 0; i < N; i++) {
