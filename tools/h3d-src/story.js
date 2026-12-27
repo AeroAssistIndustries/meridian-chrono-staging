@@ -1,7 +1,7 @@
 // Two short 3D stories on one stage: how a watch is checked, and how it travels to its owner.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { makeTextures, studio, dim, ready } from './tex.js';
+import { makeTextures, studio, dim, ready, fine } from './tex.js';
 import { makeWatch } from './signature.js';
 import { lathe, ring, annulus } from './geo.js';
 import { mark, CROWN, arc as arcText3 } from './cards.js';
@@ -91,10 +91,10 @@ export async function mountStory(el, opts = {}) {
     const lerp = (k, v, r) => { st[k] += (v - st[k]) * e(r); }; lerp('open', s.open && st.t > .9 ? 1 : 0, 2.4); lerp('close', s.close && st.t > 1.1 ? 1 : 0, 2.2); lerp('lid', s.lid !== undefined && st.t > (s.lidlate || 0) ? s.lid : s.lid === undefined ? st.lid : 0, s.lid === 0 ? 3.2 : 2.4); st.pack = s.pack ? st.pack + dt : 0; st.fly = s.fly ? st.fly + dt : 0;
     lerp('cy', s.cam[0], 2); lerp('cp', s.cam[1], 2); lerp('cd', s.cam[2], 2); lerp('ct', s.cam[3], 2); if (!st.drag) { st.ox *= 1 - e(1.1); st.oy *= 1 - e(1.1); }
   }
-  let pr = 1, last = 0; const full = Math.min(devicePixelRatio || 1, opts.maxDpr || 2); pr = opts.manual || full >= 1.5 ? full : full * 1.35; const slow = { n: 0, m: .016 };
+  let pr = 1, last = 0; const full = Math.min(devicePixelRatio || 1, opts.maxDpr || 2); pr = opts.manual || full >= 1.5 || !fine.ok ? full : full * 1.35; const slow = { n: 0, m: .016 };
   function size() { const r = canvas.getBoundingClientRect(), w = Math.max(2, Math.round(r.width)), h = Math.max(2, Math.round(r.height)); if (w === st.w && h === st.h) return; st.w = w; st.h = h; renderer.setPixelRatio(pr); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
   function frame(now, raw) {
-    const dt = Math.min(.05, raw); if (!st.hold) size(); if (raw > 0 && raw < .12) { slow.n++; slow.m += (raw - slow.m) * .05; if (slow.n > 90 && slow.m > (pr > full ? .024 : .042) && pr > .75) { slow.n = 0; pr = pr > full ? full : Math.max(.7, pr * .75); st.w = -1; size(); } }
+    const dt = Math.min(.05, raw); if (!st.hold) size(); if (raw > 0 && raw < .12) { slow.n++; slow.m += (raw - slow.m) * .05; if (slow.n > (pr > full ? 35 : 90) && slow.m > (pr > full ? .024 : .042) && pr > .75) { slow.n = 0; if (pr > full) fine.off(); pr = pr > full ? full : Math.max(.7, pr * .75); st.w = -1; size(); } }
     if (dt) sim(dt); if (st.auto && dt && st.t > DUR[st.i]) go(st.i + 1); const s = L[st.i], t = now / 1000, fl = reduce || opts.manual ? 0 : 1;
     for (const k in O) { if (k === 'floor') continue; const a = O[k]; a.g.visible = a.s > .012; a.g.position.copy(a.p); a.g.rotation.set(a.r.x, a.r.y, a.r.z, 'YXZ'); a.g.scale.setScalar(Math.max(.001, a.s)); }
     const w = O.w; if (story === 'qa' || !(s.box && !s.lidlate)) { wg.position.y += fl * .035 * Math.sin(t * .9); wg.rotation.y += fl * .07 * Math.sin(t * .55); } if (s.w && s.w.hide && st.lid < .5) wg.visible = false; if (!s.w && w.s < .3) wg.visible = false;

@@ -1,6 +1,6 @@
 // Watch builder engine: the three signature watches, with a camera, lights and picture export.
 import * as THREE from 'three';
-import { makeTextures, studio, dim, ready } from './tex.js';
+import { makeTextures, studio, dim, ready, fine } from './tex.js';
 import { makeWatch } from './signature.js';
 import { clean, SIG } from './signature-data.js';
 const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, TAU = Math.PI * 2;
@@ -36,14 +36,14 @@ export async function mountBuilder(el, opts = {}) {
   }
   function light(L) { Q.light(L); dim(pivot, scene, .03 + .97 * L); sun.intensity = 1.7 * L; scene.environmentIntensity = .03 + .97 * L; }
   function size() { const r = canvas.getBoundingClientRect(), w = Math.max(2, Math.round(r.width)), h = Math.max(2, Math.round(r.height)); if (w === st.w && h === st.h) return; st.w = w; st.h = h; renderer.setPixelRatio(pr); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
-  const slow = { n: 0, ema: .016, lvl: 0, run: 0 }; const full = Math.min(devicePixelRatio || 1, opts.maxDpr || 2); let pr = opts.manual ? full : full < 1.5 ? full * 1.5 : full; // on ordinary screens draw larger and let the browser scale down: finer edges
+  const slow = { n: 0, ema: .016, lvl: 0, run: 0 }; const full = Math.min(devicePixelRatio || 1, opts.maxDpr || 2); let pr = opts.manual ? full : full < 1.5 && fine.ok ? full * 1.5 : full; // on ordinary screens draw larger and let the browser scale down: finer edges
   const vec = new THREE.Vector3();
   function fitAll() { const tv = Math.tan(cam.fov * Math.PI / 360), th = tv * cam.aspect; return Math.max(1.78 / tv, 1.5 / th); }
   function fitOpen() { const tv = Math.tan(cam.fov * Math.PI / 360), th = tv * cam.aspect; let need = 0; for (const p of W.parts) { if (p.id === 'strap') continue; vec.set(0, 0, 0); p.g.localToWorld(vec); const R = p.id === 'case' ? 1.4 : p.R; need = Math.max(need, (Math.abs(vec.x) + R * (.55 + .45 * Math.abs(Math.cos(st.yaw)))) / th + vec.z, (Math.abs(vec.y) + R * 1.2) / tv + vec.z); } return need; }
   let last = 0; const t00 = performance.now();
   function frame(now, force) {
     const raw = force ? 0 : Math.max(0, (now - last) / 1000 || 0), dt = Math.min(.05, raw); last = Math.max(last, now); if (!st.hold) size();
-    slow.run = raw > .1 ? slow.run + 1 : 0; if (raw > 0 && raw < .5 && (raw <= .1 || slow.run > 40)) { slow.n++; slow.ema += (raw - slow.ema) * .05; if (slow.n > 90 && slow.ema > (pr > full ? .024 : .042) && slow.lvl < 4) { slow.n = 0; if (pr > full) { pr = full; st.w = -1; size(); } else { slow.lvl++; if (slow.lvl === 1 && glow) { glow.remove(); glow = gctx = null; } else if (slow.lvl === 2) { sun.shadow.mapSize.set(1024, 1024); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } } else { pr = Math.max(.7, pr * .75); st.w = -1; size(); } } } }
+    slow.run = raw > .1 ? slow.run + 1 : 0; if (raw > 0 && raw < .5 && (raw <= .1 || slow.run > 40)) { slow.n++; slow.ema += (raw - slow.ema) * .05; if (slow.n > (pr > full ? 35 : 90) && slow.ema > (pr > full ? .024 : .042) && slow.lvl < 4) { slow.n = 0; if (pr > full) { fine.off(); pr = full; st.w = -1; size(); } else { slow.lvl++; if (slow.lvl === 1 && glow) { glow.remove(); glow = gctx = null; } else if (slow.lvl === 2) { sun.shadow.mapSize.set(1024, 1024); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } } else { pr = Math.max(.7, pr * .75); st.w = -1; size(); } } } }
     const ex = r => dt ? 1 - Math.exp(-dt * r) : 1, tt = (now - t00) / 1000;
     if (!st.drag) { st.idle += dt; st.v.yaw += st.vy * dt; st.vy *= Math.exp(-dt * 2.6); }
     if (st.spin && !st.drag) st.v.yaw += dt * .55;

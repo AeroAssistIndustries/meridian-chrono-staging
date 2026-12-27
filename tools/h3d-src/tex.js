@@ -124,6 +124,8 @@ function drawTextures() {
 // studio environment for reflections: dark room with softboxes
 // envMapIntensity only works on a material that holds the environment itself: hand it over to the ones that ask for less
 export function dim(root, scene, L = 1) { root.traverse(o => { if (!o.isMesh) return; const m = o.material; if (!m || m.isMeshBasicMaterial || (m.envMapIntensity === 1 && m.userData.ei === undefined)) return; if (m.userData.ei === undefined) m.userData.ei = m.envMapIntensity; if (m.envMap !== scene.environment) { m.envMap = scene.environment; m.envMapRotation = scene.environmentRotation; m.needsUpdate = true; } m.envMapIntensity = m.userData.ei * L; }); }
+// finer edges on ordinary screens, unless this device has already shown it cannot keep up
+export const fine = { get ok() { try { return sessionStorage.getItem('mcg-fine') !== '0'; } catch (e) { return true; } }, off() { try { sessionStorage.setItem('mcg-fine', '0'); } catch (e) { } } };
 // get a watch ready before it is shown: textures on the graphics card, shaders built without holding up the page
 export async function ready(renderer, root, cam, scene, wait = 9000) {
   const T = new Set(); root.traverse(o => { if (o.isMesh) for (const k of ['map', 'normalMap', 'bumpMap', 'roughnessMap', 'clearcoatNormalMap', 'alphaMap']) if (o.material[k]) T.add(o.material[k]); }); let n = 0; for (const t of T) { renderer.initTexture(t); if (++n % 3 === 0) await new Promise(r => setTimeout(r, 0)); }

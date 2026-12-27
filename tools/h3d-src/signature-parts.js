@@ -42,7 +42,7 @@ function caseOne(G, M, W) {
   K.add(skin([(R, d) => [R - .012, -.37 - d(R) * .42], (R, d) => [R - .06, -.43 - d(R) * .34]]), M.cP); K.add(skin([(R, d) => [R - .06, -.43 - d(R) * .34], (R, d) => [.93, -.45]]), M.cB);
   K.add(lathe([[.952, .1], [.952, -.46]].reverse(), { segs: 160 }).scale(1, 1, 1), M.dark);
   // crown guards grow out of the flank
-  K.into(G, { cast: true }); crownPart(W.byId.case.crown, M, 44); pushers(W, M, []);
+  K.into(G); crownPart(W.byId.case.crown, M, 44); pushers(W, M, []);
 }
 const ARC1 = {};
 // how tightly the strap curves: 1.75 on a wrist, less on a display cushion
@@ -73,7 +73,7 @@ function caseRound(G, M, W, open) {
     K.add(ring(0, .036, 0, .012, .005, { segs: 28 }).rotateY(sx * D2), M.cP, sx * .795, sy * 1.36, -.37).add(new THREE.BoxGeometry(.004, .05, .009), M.dark, sx * .808, sy * 1.36, -.37);
   }
   for (const sy of [1, -1]) K.add(new THREE.CylinderGeometry(.03, .03, 1.22, 16).rotateZ(D2), M.cP, 0, sy * 1.3, -.34);
-  K.into(G, { cast: true }); crownPart(W.byId.case.crown, M, open ? 28 : 40); pushers(W, M, [.55, -.55]);
+  K.into(G); crownPart(W.byId.case.crown, M, open ? 28 : 40); pushers(W, M, [.55, -.55]);
 }
 
 export function sigCase(G, M, W, b) { b.sig === 'one' ? caseOne(G, M, W) : caseRound(G, M, W, b.sig === 'tourb'); }
