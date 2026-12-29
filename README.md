@@ -102,3 +102,7 @@ Two linked programs, on a new page `#club` (live: `/club/`), plus hooks across t
 - Globe: Natural Earth land outlines (public domain), sampled to points in `land.js`.
 - Build both bundles with esbuild from `tools/h3d-src` (`main.js` to `h3d/hero3d.js`, `builder.js` to `h3d/builder.js`), then raise the `?v=` numbers. Wiring: `tools/builder/patch_builder.py`. Pictures: `tools/builder/render_images.py`. Test: `tools/tests/t51.py`.
 - Going live also needs page folders `builder/` and `delivery/`, both bundles, `photos/builder/`, `photos/story/` and two `sitemap.xml` entries.
+
+## 3D watches as displays only (29 Dec 2026, Rushik's request)
+
+The case and dial colours, the watch picker, lights-off and "Hear the beat" are gone, and the watch builder page is off the site. The 3D watches still turn, come apart on their own or with the bar, and name each part when tapped. `tools/simple_watch.py` does this and must run last, after `patch_club.py` and `patch_builder.py`. The builder source stays in `tools/builder/` and `h3d/builder.js`. The live site received these changes only, as edits to its existing 48 pages; the club, card studio, delivery page and 3D stories are still staging only.
