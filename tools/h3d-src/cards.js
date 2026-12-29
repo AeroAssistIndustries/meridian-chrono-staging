@@ -1,11 +1,13 @@
 // Meridian Chrono Group: 3D member cards (ChronoClub, Chrono Plus)
-// v2: built from real parts. A watch dial set into the card (bezel, applied markers, running hands, crystal),
-// raised lettering and logo, a raised frame and lines of light. Micro-texture (brushing, hobnail, sunray) stays in maps.
+// v3 (29 Dec 2026): woven carbon in two dark colours, with a running flying tourbillon set into the card behind a rifled bezel.
+// Raised lettering and logo, a raised frame. The movement is the open-worked Meridian Tourbillon from signature.js, made shallow.
 import * as THREE from 'three';
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { studio } from './tex.js';
-import { lathe } from './geo.js';
+import { studio, makeTextures, ready } from './tex.js';
+import { lathe, ring, circPath } from './geo.js';
+import { makeWatch } from './signature.js';
+import { paintCarbon, carbonFinish } from './carbon.js';
 import { FONTS } from './glyphs.js';
 
 const TAU = Math.PI * 2;
@@ -14,7 +16,8 @@ const SANS = 'Archivo,"Helvetica Neue",Arial,sans-serif';
 const CW = 3.37, CH = 2.125, CT = .07, CR = .135, BEV = .014, RIM = .012; // card size in scene units (ISO card ratio)
 const F = CT / 2;                                                           // height of the face above the card's centre plane
 const AW = 2048, AH = 1292;                                                 // artboard for the maps
-const DX = .70, DR = .78, DI = .665;                                        // dial: centre x, bezel outer radius, dial radius
+const DX = .70, DR = .84, DI = .735, RB = .80, ZS = .36;                    // movement: centre x, bezel outer radius, opening; back medallion radius; how far the movement is flattened
+const SHOW = new Set(['dial', 'hands', 'bridges', 'train', 'tourb', 'plate']), TEN = new Date(2026, 0, 1, 10, 9, 36);
 const LX = -1.50;                                                           // left margin of the lettering
 const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 const ease = (dt, k) => dt ? 1 - Math.exp(-dt * k) : 1;
@@ -22,8 +25,8 @@ const ax = x => (x + CW / 2) / CW * AW, ay = y => (CH / 2 - y) / CH * AH, al = l
 
 export const FONTSET = FONTS;
 export const CARDS = {
-  club: { key: 'club', name: 'ChronoClub', word: 'CHRONOCLUB', lines: ['CHRONO', 'CLUB'], tier: 'MEMBER', prefix: 'CC', finish: 'Brushed steel' },
-  plus: { key: 'plus', name: 'Chrono Plus', word: 'CHRONO PLUS', lines: ['CHRONO', 'PLUS'], tier: 'OWNER', prefix: 'CP', finish: 'Black lacquer and gold' },
+  club: { key: 'club', name: 'ChronoClub', word: 'CHRONOCLUB', lines: ['CHRONO', 'CLUB'], tier: 'MEMBER', prefix: 'CC', finish: 'Midnight blue carbon fiber and steel' },
+  plus: { key: 'plus', name: 'Chrono Plus', word: 'CHRONO PLUS', lines: ['CHRONO', 'PLUS'], tier: 'OWNER', prefix: 'CP', finish: 'Black carbon fiber and gold' },
 };
 
 function cv(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.scale(w / AW, h / AH); return [c, g]; }
@@ -72,19 +75,19 @@ export function paintBase(L, k) {
 // soft contact shadow where a raised part meets the face: it is what makes relief read as relief
 export function shade(L, fn, blur, a) { const g = L.gC; g.save(); g.filter = `blur(${blur}px)`; g.globalAlpha = a; g.fillStyle = g.strokeStyle = '#000'; g.translate(3, 5); fn(g); g.restore(); }
 function paintFace(L, k, back) {
-  paintBase(L, k); const plus = k === 'plus', a = plus ? .75 : .42, cx = ax(back ? -DX : DX), cy = ay(0);
-  shade(L, g => { g.lineWidth = al(.09); g.beginPath(); g.arc(cx, cy, al(DR + .005), 0, TAU); g.stroke(); }, 16, a);
+  paintCarbon(L, k === 'plus' ? 'black' : 'navy', AW, AH); const plus = k === 'plus', a = .8, cx = ax(back ? -DX : DX), cy = ay(0);
+  shade(L, g => { g.lineWidth = al(.09); g.beginPath(); g.arc(cx, cy, al(back ? RB : DR + .005), 0, TAU); g.stroke(); }, 16, a);
   if (!back) {
     shade(L, g => { g.textBaseline = 'alphabetic'; g.font = `600 ${al(.215)}px ${SERIF}`; CARDS[k].lines.forEach((t, i) => spaced(g, t, ax(LX), ay(.03 - i * .275), al(.215 * .06))); }, 7, a * .8);
   } else {
     // printed lines: contact details and what the card is
-    const ink = plus ? goldGrad(100, 80, 1900, 1250) : '#0c0d10';
+    const ink = plus ? goldGrad(100, 80, 1900, 1250) : '#d3d8e0';
     L.put(g => {
       g.textBaseline = 'alphabetic'; g.font = `500 37px ${SANS}`; const x = ax(.2);
       spaced(g, '+1 (520) 728-4553', x, ay(.26), 3); spaced(g, 'info@meridianchrono.com', x, ay(.14), 2); spaced(g, 'meridianchrono.com/club', x, ay(.02), 2);
       g.font = `400 25px ${SANS}`;
       (plus ? ['Issued to owners of a watch bought from', 'Meridian Chrono Group. Quote your number for', 'first call, Chrono Credit and care.'] : ['Free membership. Quote your number for', 'first look at new arrivals and your', 'first-purchase credit.']).forEach((t, i) => g.fillText(t, x, ay(-.17) + i * 37));
-    }, ink, plus ? .2 : .5, plus ? 1 : .2, plus ? .62 : .4, .4);
+    }, ink, .24, 1, .62, .4);
   }
 }
 // the dial: sunray cut, printed minute track and signature
@@ -147,7 +150,7 @@ export function mark(inner, width, depth, bevel, curve = 4) {
 
 // ---- parts ---------------------------------------------------------------------------------------------------------
 export function rrShape(w, h, r, cls = THREE.Shape) { const s = new cls(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0, false); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2, false); s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI, false); s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5, false); return s; }
-export function faceGeo() { const f = BEV + RIM, g = new THREE.ShapeGeometry(rrShape(CW - 2 * f, CH - 2 * f, CR - f), 20), p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + CW / 2) / CW, (p.getY(i) + CH / 2) / CH); return g; }
+export function faceGeo(hole) { const f = BEV + RIM, q = rrShape(CW - 2 * f, CH - 2 * f, CR - f); if (hole) q.holes.push(hole); const g = new THREE.ShapeGeometry(q, 48), p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + CW / 2) / CW, (p.getY(i) + CH / 2) / CH); return g; }
 function regionGeo(x, y, w, h) { const g = new THREE.PlaneGeometry(w / AW * CW, h / AH * CH); g.translate((x + w / 2) / AW * CW - CW / 2, CH / 2 - (y + h / 2) / AH * CH, 0); return g; }
 // fluted bezel: ridges running across a sloped band, each a pair of flat facets that flash as the card turns
 export function flutes(N, r1, z1, r0, z0, h) {
@@ -160,6 +163,12 @@ export function flutes(N, r1, z1, r0, z0, h) {
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return g;
 }
+// rifled bezel: the same facets, twisted, so light runs round the ring as the card turns
+export function rifle(N, r1, z1, r0, z0, h, tw) {
+  const pos = [], v = (r, a, z) => [r * Math.cos(a), r * Math.sin(a), z], Q = 4, cell = (a, b, c, d) => pos.push(...a, ...b, ...c, ...a, ...c, ...d), P = (i, q, up) => { const t = q / Q; return v(r1 + (r0 - r1) * t, i / N * TAU + tw * t, z1 + (z0 - z1) * t + (up ? h * (1 - .4 * t) : 0)); };
+  for (let i = 0; i < N; i++) for (let q = 0; q < Q; q++) { cell(P(i, q), P(i + .5, q, 1), P(i + .5, q + 1, 1), P(i, q + 1)); cell(P(i + .5, q, 1), P(i + 1, q), P(i + 1, q + 1), P(i + .5, q + 1, 1)); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g;
+}
 export const poly = pts => new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1])));
 // glow drawn once on a small sheet: a ring or a line of light with a soft fall-off
 function glowTex(ring) { const c = document.createElement('canvas'); c.width = ring ? 512 : 512; c.height = ring ? 512 : 64; const g = c.getContext('2d'); g.strokeStyle = '#fff'; g.lineCap = 'round'; const draw = (w, b, a) => { g.save(); g.filter = `blur(${b}px)`; g.globalAlpha = a; g.lineWidth = w; g.beginPath(); if (ring) g.arc(256, 256, 214, 0, TAU); else { g.moveTo(40, 32); g.lineTo(472, 32); } g.stroke(); g.restore(); }; draw(26, 14, .5); draw(10, 6, .7); draw(3, 1.2, 1); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
@@ -168,83 +177,69 @@ let GT = null;
 async function buildCard(k, S, logoInner, person) {
   const plus = k === 'plus', G = new THREE.Group(), P = THREE.MeshPhysicalMaterial;
   GT = GT || { ring: glowTex(true), line: glowTex(false) };
-  // materials
-  const steel = { color: 0xe6e9ed, metalness: 1, roughness: .09 }, gold = { color: 0xd4a84f, metalness: 1, roughness: .13 };
+  // two metals per card: a blackened one that carries the shape, and gold or steel for the lines
+  const steel = { color: 0xe6e9ed, metalness: 1, roughness: .1 }, gold = { color: 0xd4a84f, metalness: 1, roughness: .13 }, dark = { color: plus ? 0x26262a : 0x232c3e, metalness: 1, roughness: .16, clearcoat: 1, clearcoatRoughness: .03 };
   const M = {
-    edge: new P(plus ? gold : steel),
-    trim: new P(plus ? gold : steel),                                                              // frame, bezel, markers, hands
-    relief: new P(plus ? Object.assign({}, gold, { roughness: .16, emissive: 0x4a3510, emissiveIntensity: .55 }) : { color: 0x101114, metalness: 1, roughness: .24 }), // lettering and logo: gold, or black chrome on steel
-    hand: new P(plus ? { color: 0xdcb25a, metalness: 1, roughness: .26, emissive: 0x3a2a0c, emissiveIntensity: .5 } : { color: 0xf2f4f7, metalness: 1, roughness: .3 }),          // hands and markers: satin, so they read at every angle
-    enamel: new P({ color: 0x0a0a0b, metalness: .7, roughness: .28 }),                                // black on the gold caseback
-    second: new P({ color: plus ? 0xf4ead2 : 0xd4a84f, metalness: 1, roughness: .16 }),
+    edge: new P(dark), dark: new P(dark), trim: new P(plus ? gold : steel),
+    relief: new P(plus ? Object.assign({}, gold, { roughness: .17, emissive: 0x6a4c18, emissiveIntensity: .5 }) : Object.assign({}, steel, { roughness: .2, emissive: 0x4a4e55, emissiveIntensity: .5 })),
+    pit: new P({ color: 0x060607, metalness: .5, roughness: .4 }),
     glass: new P({ color: 0x000000, metalness: 0, roughness: 0, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: .17, emissive: new THREE.Color(.002, .003, .005) }),
-    light: new THREE.MeshBasicMaterial({ color: plus ? 0xffdf9a : 0xfff4dc, toneMapped: false }),
-    glowR: new THREE.MeshBasicMaterial({ map: GT.ring, color: plus ? 0xffc45e : 0xffe9c2, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, opacity: plus ? .85 : .5 }),
-    glowL: new THREE.MeshBasicMaterial({ map: GT.line, color: plus ? 0xffc45e : 0xffe9c2, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, opacity: plus ? .9 : .55 }),
-    dial: paintDial(k, S >= 2048 ? 1024 : 512),
+    light: new THREE.MeshBasicMaterial({ color: plus ? 0xffdf9a : 0xe8f0ff, toneMapped: false }),
+    glowL: new THREE.MeshBasicMaterial({ map: GT.line, color: plus ? 0xffc45e : 0xbcd2ff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, opacity: .7 }),
   };
-  const fmat = L => { const o = tex(L.cO); return new P(Object.assign({ map: tex(L.cC, true), roughnessMap: o, metalnessMap: o, roughness: 1, metalness: 1, bumpMap: tex(L.cB), bumpScale: plus ? 2.2 : 1.6, envMapIntensity: plus ? .8 : .68 }, plus ? { clearcoat: .26, clearcoatRoughness: .12, specularIntensity: .3 } : { anisotropy: .6, anisotropyRotation: 0 })); };
+  const fmat = L => { const o = tex(L.cO); return new P(Object.assign({ map: tex(L.cC, true), roughnessMap: o, metalnessMap: o, roughness: 1, metalness: 1 }, carbonFinish(AW, AH))); };
   const LF = sheets(S); paintFace(LF, k, false); const LB = sheets(S); paintFace(LB, k, true);
-  // body and the two faces
-  G.add(new THREE.Mesh(new THREE.ExtrudeGeometry(rrShape(CW, CH, CR), { depth: CT - 2 * BEV, bevelEnabled: true, bevelThickness: BEV, bevelSize: BEV, bevelOffset: -BEV, bevelSegments: 4, curveSegments: 20 }).translate(0, 0, -(CT - 2 * BEV) / 2), M.edge));
-  const fg = faceGeo(), front = new THREE.Group(), back = new THREE.Group(); back.rotation.y = Math.PI; G.add(front, back);
-  const fm = new THREE.Mesh(fg, fmat(LF)); fm.position.z = F + .0005; front.add(fm);
-  const bm = new THREE.Mesh(fg, fmat(LB)); bm.position.z = F + .0005; back.add(bm);
+  // body, opened for the movement, and the two faces
+  const bs = rrShape(CW, CH, CR); bs.holes.push(circPath(DX, 0, DR - .03));
+  G.add(new THREE.Mesh(new THREE.ExtrudeGeometry(bs, { depth: CT - 2 * BEV, bevelEnabled: true, bevelThickness: BEV, bevelSize: BEV, bevelOffset: -BEV, bevelSegments: 4, curveSegments: 48 }).translate(0, 0, -(CT - 2 * BEV) / 2), M.edge));
+  const front = new THREE.Group(), back = new THREE.Group(); back.rotation.y = Math.PI; G.add(front, back);
+  const fm = new THREE.Mesh(faceGeo(circPath(DX, 0, DR - .02)), fmat(LF)); fm.position.z = F + .0005; front.add(fm);
+  const bm = new THREE.Mesh(faceGeo(circPath(-DX, 0, RB - .02)), fmat(LB)); bm.position.z = F + .0005; back.add(bm);
   const put = (side, geo, mat, z = F) => { if (!geo) return null; const m = new THREE.Mesh(geo, mat); m.position.z = z; side.add(m); return m; };
-  const frame = () => { const s = rrShape(CW - .15, CH - .15, CR - .04); s.holes.push(rrShape(CW - .178, CH - .178, CR - .054, THREE.Path)); return extrude(s, .006, .002, 16); };
-  const lightRing = (side, x, R) => { put(side, new THREE.RingGeometry(R, R + .009, 128).translate(x, 0, 0), M.light, F + .0016); const s = R / 214 * 256 * 2; const g = put(side, new THREE.PlaneGeometry(s, s).translate(x, 0, 0), M.glowR, F + .0012); g.renderOrder = 4; };
+  const frame = () => { const s = rrShape(CW - .15, CH - .15, CR - .04); s.holes.push(rrShape(CW - .172, CH - .172, CR - .051, THREE.Path)); return extrude(s, .006, .002, 16); };
   const lightLine = (side, x0, x1, y) => { put(side, new THREE.PlaneGeometry(x1 - x0, .007).translate((x0 + x1) / 2, y, 0), M.light, F + .0016); const w = (x1 - x0) / 432 * 512; const g = put(side, new THREE.PlaneGeometry(w, w / 8).translate((x0 + x1) / 2, y, 0), M.glowL, F + .0012); g.renderOrder = 4; };
 
-  // ---- front: the dial ----
-  put(front, new THREE.CircleGeometry(DI, 96).translate(DX, 0, 0), M.dial, F + .006);
-  const trimF = [frame()];
-  // bezel
-  if (plus) { trimF.push(lathe([[DR, 0], [DR, .026], [DR - .012, .03]], { segs: 144 }), flutes(72, DR - .012, .03, DR - .082, .05, .011), lathe([[DR - .082, .05], [DI + .012, .05], [DI, .042], [DI, .004]], { segs: 144 })); }
-  else { trimF.push(lathe([[DR, 0], [DR, .02], [DR - .01, .03], [DR - .05, .046], [DR - .062, .046], [DR - .066, .04], [DR - .074, .04], [DR - .078, .05], [DI + .012, .05], [DI, .042], [DI, .004]], { segs: 144 })); }
-  // applied markers: batons, a double at twelve
-  const bat = (a, w, l) => { const g = extrude(poly([[-w / 2, 0], [w / 2, 0], [w / 2, l], [-w / 2, l]]), .016, .0045, 2); g.translate(0, DI * .9 - l, .006).rotateZ(-a); return g; };
-  for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; if (i === 0) { trimF.push(bat(a, .03, .15).translate(-.024, 0, 0), bat(a, .03, .15).translate(.024, 0, 0)); } else trimF.push(bat(a, i % 3 === 0 ? .036 : .028, i % 3 === 0 ? .15 : .12)); }
-  // bezel + markers were built around the origin: move those to the dial centre; the frame stays put
-  const nb0 = plus ? 4 : 2, bez = join(trimF.slice(1, nb0)).translate(DX, 0, 0), mks = join(trimF.slice(nb0)).translate(DX, 0, 0); put(front, join([trimF[0], bez]), M.trim); put(front, mks, M.hand);
-  // hands, on their own pivots so they can run
-  const H = {}; const hand = (name, shape, depth, z, mat) => { const p = new THREE.Group(); p.position.set(DX, 0, F + z); p.add(new THREE.Mesh(extrude(shape, depth, depth * .48, 2), mat)); front.add(p); H[name] = p; };
-  hand('h', poly([[0, -.07], [.04, 0], [0, .36], [-.04, 0]]), .012, .024, M.hand);
-  hand('m', poly([[0, -.085], [.03, 0], [0, .545], [-.03, 0]]), .011, .033, M.hand);
-  { const p = new THREE.Group(); p.position.set(DX, 0, F + .043); const s = poly([[-.0045, -.15], [.0045, -.15], [.0028, .575], [-.0028, .575]]); p.add(new THREE.Mesh(join([extrude(s, .004, .001, 2), new THREE.CylinderGeometry(.022, .022, .004, 24).rotateX(Math.PI / 2).translate(0, -.105, .002)]), M.second)); front.add(p); H.s = p; }
-  put(front, lathe([[0, .012], [.022, .011], [.036, .006], [.04, 0]], { segs: 32, smooth: true }).translate(DX, 0, 0), M.trim, F + .046);
-  // crystal: a low dome that only adds reflections
-  { const m = put(front, lathe([[DI, .043], [DI * .8, .051], [DI * .5, .056], [DI * .2, .058], [0, .0585]], { segs: 96, smooth: true }).translate(DX, 0, 0), M.glass); m.renderOrder = 10; }
-  lightRing(front, DX, DR + .016);
+  // ---- front: a flying tourbillon, open-worked, running ----
+  put(front, frame(), M.trim); put(front, new THREE.CircleGeometry(DR - .02, 96).translate(DX, 0, 0), M.pit, F - .056);
+  const at = g => g.translate(DX, 0, 0), T0 = .076;
+  put(front, at(lathe([[DR, 0], [DR, .03], [DR - .010, .042]], { segs: 160 })), M.dark);
+  put(front, at(rifle(60, DR - .010, .042, DR - .072, .068, .011, .16)), M.trim);
+  put(front, at(lathe([[DR - .072, .068], [DR - .076, .074], [DI + .010, .074], [DI, .064], [DI, -.056]], { segs: 160 })), M.dark);
+  put(front, at(ring(DI - .004, DI + .004, .066, .0765, .002, { segs: 160 })), M.trim);
+  const watch = makeWatch(makeTextures(), { sig: 'tourb', metal: plus ? 'black' : 'titanium', dial: plus ? 'black' : 'blue', strap: 'rubber', engrave: '' }), root = watch.W.root, k0 = (DI + .002) / .955;
+  for (const id in watch.W.byId) if (!SHOW.has(id)) watch.W.byId[id].g.visible = false; root.scale.set(k0, k0, k0 * ZS); root.position.set(DX, 0, F + .004); front.add(root);
+  root.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = false; });
+  { const m = put(front, at(lathe([[DI, .066], [DI * .8, .074], [DI * .5, .080], [DI * .2, .083], [0, .0835]], { segs: 96, smooth: true })), M.glass); m.renderOrder = 10; }
   // ---- front: lettering ----
   const relF = [];
-  if (logoInner) { const g = mark(logoInner, .66, .011, .003, 3); if (g) relF.push(g.translate(LX + .33, .80 - g.userData.h / 2, 0)); }
+  if (logoInner) { const g = mark(logoInner, .70, .009, .0011, 4); if (g) relF.push(g.translate(LX + .35, .80 - g.userData.h / 2, 0)); }
   CARDS[k].lines.forEach((t, i) => relF.push(text(t, 'cz', .215, { x: LX, y: .03 - i * .275, track: .06, depth: .013, bevel: .0035, curve: 5 })));
   relF.push(text(CARDS[k].tier, 'ar6', .052, { x: LX + .2, y: -.43, track: .3, depth: .005, bevel: .0012, curve: 2 }));
   put(front, join(relF), M.relief);
   lightLine(front, LX, LX + .15, -.41);
 
   // ---- back: caseback medallion, services ----
-  const BX = -DX, RB = .74, trimB = [frame()];
+  const BX = -DX, trimB = [];
   const steps = [[RB, 0], [RB, .022], [RB - .012, .03], [RB - .05, .03], [RB - .056, .024], [RB - .2, .024], [RB - .206, .016]];
   for (let r = RB - .206; r > .27; r -= .034) steps.push([r - .017, .009], [r - .034, .016]);
   steps.push([.24, .02], [.228, .026], [0, .026]);
   trimB.push(lathe(steps, { segs: 144 }).translate(BX, 0, 0));
-  put(back, join(trimB), M.trim);
+  put(back, frame(), M.trim); put(back, join(trimB), M.dark); put(back, ring(RB, RB + .012, 0, .02, .004, { segs: 160 }).translate(BX, 0, 0), M.trim); put(back, ring(.262, .27, .012, .022, .002, { segs: 96 }).translate(BX, 0, 0), M.trim);
   const relB = [], medB = [];
   { const g = mark(CROWN, .3, .022, .005, 4); if (g) medB.push(g.translate(BX, .004, .026)); }
   medB.push(arc('MERIDIAN CHRONO GROUP', 'cz', .083, RB - .168, { x: BX, track: .16, depth: .009, bevel: .002, z: .024, curve: 3 }));
   medB.push(arc('AUTHENTICATED · SOURCED · BY APPOINTMENT', 'ar6', .042, RB - .128, { x: BX, bottom: true, track: .2, depth: .006, bevel: .0012, z: .024, curve: 2 }));
   relB.push(text(CARDS[k].word + '  ·  ' + (plus ? 'OWNERS' : 'MEMBERS'), 'ar6', .05, { x: .2, y: .74, track: .28, depth: .005, bevel: .0012, curve: 2 }));
   relB.push(text('MEMBER SERVICES', 'cz', .118, { x: .2, y: .48, track: .05, depth: .009, bevel: .0025, maxW: 1.28, curve: 4 }));
-  put(back, join(relB), M.relief); put(back, join(medB), plus ? M.enamel : M.relief);
-  lightRing(back, BX, RB + .016); lightLine(back, .2, .35, .665);
+  put(back, join(relB), M.relief); put(back, join(medB), M.relief);
+  lightLine(back, .2, .35, .665);
 
   // ---- the member's lines: raised when the name can be set in the card's type, printed otherwise ----
-  const pmat = c => { const t = tex(c, true); return new P({ map: t, emissiveMap: plus ? t : null, emissive: plus ? 0xffffff : 0x000000, emissiveIntensity: plus ? .2 : 0, transparent: true, metalness: plus ? 1 : .35, roughness: plus ? .2 : .6, envMapIntensity: plus ? .8 : .5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, depthWrite: false }); };
+  const pmat = c => { const t = tex(c, true); return new P({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: .2, transparent: true, metalness: 1, roughness: .2, envMapIntensity: .8, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, depthWrite: false }); };
   const pc = document.createElement('canvas'); pc.width = 1024; pc.height = 256; const pcb = document.createElement('canvas'); pcb.width = 1024; pcb.height = 256;
   const pf = new THREE.Mesh(new THREE.PlaneGeometry(1.32, .33).translate(LX + .66, -.74, 0), pmat(pc)); pf.position.z = F + .0014; front.add(pf);
   const pk = new THREE.Mesh(new THREE.PlaneGeometry(1.32, .33).translate(.2 + .66, -.72, 0), pmat(pcb)); pk.position.z = F + .0014; back.add(pk);
-  const printed = (c, p, name, no, since) => { const g = c.getContext('2d'); g.clearRect(0, 0, 1024, 256); const q = g.createLinearGradient(0, 0, 1024, 256); q.addColorStop(0, '#f3d58a'); q.addColorStop(.5, '#cfa24a'); q.addColorStop(1, '#ecca78'); g.fillStyle = plus ? q : '#101216'; g.textBaseline = 'alphabetic'; g.font = `700 78px ${SANS}`; spaced(g, name, 0, 96, 8, 'left', 1010); g.font = `600 50px ${SANS}`; const w = spaced(g, no, 0, 196, 8); g.font = `600 32px ${SANS}`; spaced(g, since, w + 52, 192, 6); };
+  const printed = (c, p, name, no, since) => { const g = c.getContext('2d'); g.clearRect(0, 0, 1024, 256); const q = g.createLinearGradient(0, 0, 1024, 256); q.addColorStop(0, '#f3d58a'); q.addColorStop(.5, '#cfa24a'); q.addColorStop(1, '#ecca78'); g.fillStyle = plus ? q : '#d3d8e0'; g.textBaseline = 'alphabetic'; g.font = `700 78px ${SANS}`; spaced(g, name, 0, 96, 8, 'left', 1010); g.font = `600 50px ${SANS}`; const w = spaced(g, no, 0, 196, 8); g.font = `600 32px ${SANS}`; spaced(g, since, w + 52, 192, 6); };
   let nf = null, nb = null;
   const setPerson = p => {
     const name = ((p.name || '').toUpperCase().replace(/\s+/g, ' ').trim().slice(0, 34)) || 'YOUR NAME', no = ((p.nos && p.nos[k]) || p.no || CARDS[k].prefix + ' ' + String(new Date().getFullYear()).slice(2) + ' 000 000').toUpperCase().replace(/ +/g, '  '), since = 'SINCE ' + (String(p.since || new Date().getFullYear()).replace(/[^0-9]/g, '').slice(0, 4) || new Date().getFullYear());
@@ -255,19 +250,18 @@ async function buildCard(k, S, logoInner, person) {
     nf = put(front, lines(LX, -.66, 1), M.relief); nb = put(back, lines(.2, -.62, .78), M.relief);
   };
   setPerson(person);
-  // hands: 0 = twelve o'clock, clockwise
-  const time = (h, m, s) => { H.h.rotation.z = -((h % 12) + m / 60) / 12 * TAU; H.m.rotation.z = -(m + s / 60) / 60 * TAU; H.s.rotation.z = -s / 60 * TAU; };
-  time(10, 9, 36);
-  return { k, G, front, back, setPerson, time, art: side => (side === 'back' ? LB : LF).cC };
+  // the movement runs in real time; stills are set to ten past ten
+  let l0 = 0; const run = (date, now) => { const dt = Math.min(.05, Math.max(0, (now - l0) / 1000)); l0 = now; watch.tick(now, dt, date, 0, date.getSeconds() + date.getMilliseconds() / 1000); };
+  return { k, G, front, back, setPerson, run, art: side => (side === 'back' ? LB : LF).cC };
 }
 
 // ---- stage ---------------------------------------------------------------------------------------------------------
 export async function mountCards(el, opts = {}) {
   const canvas = el.querySelector('canvas');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = opts.exposure || .92;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = opts.exposure || 1.22;
   if (document.fonts && document.fonts.load) await Promise.race([Promise.all([document.fonts.load('600 40px Cinzel'), document.fonts.load('600 40px Archivo'), document.fonts.load('500 40px Archivo'), document.fonts.load('400 40px Archivo')]).catch(() => 0), new Promise(r => setTimeout(r, 1500))]);
-  const scene = new THREE.Scene(); scene.environment = studio(renderer, { noSparkle: true });
+  const scene = new THREE.Scene(); scene.environment = studio(renderer, { noir: true });
   const cam = new THREE.PerspectiveCamera(22, 1, .1, 100);
   const small = matchMedia('(max-width:760px)').matches && matchMedia('(pointer:coarse)').matches, S = opts.res || (small ? 1024 : 2048);
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -309,7 +303,7 @@ export async function mountCards(el, opts = {}) {
       c.G.rotation.set(s.rx + sway * .05 * Math.sin(st.t * .43 + ph) + st.py * .08 + (front ? st.up : 0), s.ry + sway * (front ? .2 : .13) * Math.sin(st.t * .52 + ph) + st.px * .16 + (front ? st.uy : 0) + (1 - sm(st.intro)) * (-1.1 - i * .4), s.rz, 'XYZ');
     });
     const fixed = !!(opts.manual || st.lock), now2 = new Date();
-    keys.forEach(k => { const c = C[k]; if (!c.G.visible) return; c.G.updateMatrixWorld(); vz.set(0, 0, 1).transformDirection(c.G.matrixWorld); c.front.visible = vz.z > -.14; c.back.visible = vz.z < .14; if (fixed) c.time(10, 9, 36); else c.time(now2.getHours(), now2.getMinutes(), now2.getSeconds() + now2.getMilliseconds() / 1000); });
+    keys.forEach(k => { const c = C[k]; if (!c.G.visible) return; c.G.updateMatrixWorld(); vz.set(0, 0, 1).transformDirection(c.G.matrixWorld); c.front.visible = vz.z > -.14; c.back.visible = vz.z < .14; c.run(fixed ? TEN : now2, fixed ? 4200 : now); });
     st.hot += ((st.over ? 1 : 0) - st.hot) * ease(dt, 4); key.intensity = opts.manual ? 0 : 1.1 * st.hot; key.position.set(st.px * 3.2, -st.py * 2 + .6, 3.4);
     const tt = st.t; if (!reduce && !opts.manual) scene.environmentRotation.set(sway * .05 * Math.sin(tt * .23), sway * (.4 * Math.sin(tt * .29) + .18 * Math.sin(tt * .13)), 0); else scene.environmentRotation.set(0, opts.envYaw || 0, 0);
     fit(dt); renderer.render(scene, cam);
@@ -355,6 +349,7 @@ export async function mountCards(el, opts = {}) {
     info() { return { calls: renderer.info.render.calls, tris: renderer.info.render.triangles, geos: renderer.info.memory.geometries, tex: renderer.info.memory.textures }; },
     stop() { run(false); }, start() { run(true); },
   };
+  if (!opts.manual) try { await ready(renderer, scene, cam, scene, 8000); } catch (_) { }
   frame(performance.now(), true); run(true);
   return api;
 }

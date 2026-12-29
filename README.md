@@ -106,3 +106,9 @@ Two linked programs, on a new page `#club` (live: `/club/`), plus hooks across t
 ## 3D watches as displays only (29 Dec 2026, Rushik's request)
 
 The case and dial colours, the watch picker, lights-off and "Hear the beat" are gone, and the watch builder page is off the site. The 3D watches still turn, come apart on their own or with the bar, and name each part when tapped. `tools/simple_watch.py` does this and must run last, after `patch_club.py` and `patch_builder.py`. The builder source stays in `tools/builder/` and `h3d/builder.js`. The live site received these changes only, as edits to its existing 48 pages; the club, card studio, delivery page and 3D stories are still staging only.
+
+## Carbon member cards (29 Dec 2026)
+
+- **Digital cards** (`cards.js`): 2 x 2 twill carbon under a gloss coat (`carbon.js`, same recipe as the AeroAssist unit holder card). Chrono Plus is black with gold, ChronoClub is midnight blue with steel. The dial is now the open-worked Meridian Tourbillon from `signature.js`, flattened to sit in the card, running in real time behind a rifled bezel.
+- **Cards in the hand** (`handcards.js`): no watch parts. Two designs, The Crown and The Meridian, in the same carbon. The Dial and The Movement were removed.
+- Both use the `noir` option of `studio()` in `tex.js`: a dark room with long thin lights, so gloss black stays black.

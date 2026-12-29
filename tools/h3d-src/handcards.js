@@ -3,29 +3,22 @@
 import * as THREE from 'three';
 import { STLExporter } from 'three/examples/jsm/exporters/STLExporter.js';
 import { studio, ready } from './tex.js';
-import { lathe, ring, annulus, ext, circPath, circShape, gearShape, wheelShape, stadium } from './geo.js';
-import { CARDS, CROWN, FONTSET, text, arc, mark, flutes, sheets, spaced, paintBase, paintDial, shade, rrShape, extrude, tex, rng, shapesOf, join, poly, goldGrad } from './cards.js';
+import { lathe, ring, circPath } from './geo.js';
+import { CARDS, CROWN, FONTSET, text, arc, mark, sheets, spaced, rifle, paintDial, shade, rrShape, extrude, tex, shapesOf, join, poly } from './cards.js';
 import { TIER, W as MW, H as MH, R as MR, xf, words, dot, rr, qr, printFile } from './handcard-art.js';
+import { paintCarbon, carbonFinish } from './carbon.js';
 import { ROT, LANDPATH } from './globe-land.js';
 const TAU = Math.PI * 2, CW = 3.37, CH = 2.125, CR = .125, AW = 2048, AH = 1292, MM = 25.4;
 const CT = .047, F = CT / 2, BEV = .011, RIM = .010, DX = .70, DR = .78, DI = .665, LX = -1.50, PIT = .02;   // 1.2 mm body; the medallion floor sits .5 mm into it
 const ax = x => (x + CW / 2) / CW * AW, ay = y => (CH / 2 - y) / CH * AH, al = l => l / CW * AW, mx = x => (x + CW / 2) * MM, my = y => (CH / 2 - y) * MM;
 export const HANDCARDS = {
-  dial: { n: 'The Dial', body: '1.2 mm', high: '2.5 mm', feel: 'The card you liked, made real. The watch face is set into the metal, with its hands fixed at ten past ten.', make: 'A watch dial with applied markers and fixed hands, set into the card under a domed watch crystal. Raised frame and lettering.', fin: { club: 'Brushed steel, blue sunray dial', plus: 'Black with gold plating, black sunray dial' } },
-  crown: { n: 'The Crown', body: '1.2 mm', high: '2.4 mm', feel: 'A struck gold crown in a fluted bezel, like the back of a fine watch.', make: 'A die-struck medallion, plated and set into the card. Raised frame and lettering.', fin: { club: 'Brushed steel, blue medallion', plus: 'Black with gold plating' } },
-  movement: { n: 'The Movement', body: '1.2 mm', high: '2.4 mm', feel: 'A window right through the card, filled with real wheels, bridges and red jewels.', make: 'Etched wheels and bridges stacked in an open window, with red jewels and blued screws. Raised frame and lettering.', fin: { club: 'Dark brushed steel, gold wheels', plus: 'Black with gold plating, gold wheels' } },
-  globe: { n: 'The Meridian', body: '1.2 mm', high: '2.6 mm', feel: 'A domed globe with raised continents, and one bold meridian running through it.', make: 'A domed medallion in deep blue enamel with raised, plated continents and meridian lines. Raised frame and lettering.', fin: { club: 'Midnight blue, steel trim', plus: 'Midnight blue, gold plating' } },
+  crown: { n: 'The Crown', body: '1.2 mm', high: '2.4 mm', feel: 'A faceted crown in a rifled ring, set into woven carbon.', make: 'Carbon fiber faces over a steel core, under a clear gloss coat. A die-struck medallion, plated and set into the card. Raised frame and lettering.', fin: { club: 'Midnight blue carbon fiber, steel trim', plus: 'Black carbon fiber, gold plating' } },
+  globe: { n: 'The Meridian', body: '1.2 mm', high: '2.6 mm', feel: 'A domed globe with raised continents, and one bold meridian running through it.', make: 'Carbon fiber faces over a steel core, under a clear gloss coat. A domed enamel medallion with raised, plated continents and meridian lines. Raised frame and lettering.', fin: { club: 'Midnight blue carbon fiber, steel trim', plus: 'Black carbon fiber, gold plating' } },
 };
 export const ORDER = Object.keys(HANDCARDS);
 
 // ---- surfaces ------------------------------------------------------------------------------------------------------
-function ground(L, kind) {
-  if (kind === 'steel') return paintBase(L, 'club'); if (kind === 'black') return paintBase(L, 'plus');
-  const r = rng(kind === 'navy' ? 53 : 97), C = kind === 'navy' ? ['#12264d', '#0a1734', '#0f2145'] : ['#4a4d53', '#33363b', '#43464c'];
-  L.put(g => g.fillRect(0, 0, AW, AH), g => { const q = g.createLinearGradient(0, 0, AW, AH); C.forEach((c, i) => q.addColorStop(i / 2, c)); return q; }, .40, 1, .5);
-  for (let i = 0; i < 2600; i++) { const y = r() * AH, x = r() * AW * .6 - 100, w = 300 + r() * 1700, a = r() > .5, t = .6 + r() * 1.5; L.gC.fillStyle = a ? `rgba(200,220,255,${.015 + r() * .035})` : `rgba(0,0,0,${.03 + r() * .07})`; L.gC.fillRect(x, y, w, t); L.gO.fillStyle = `rgba(0,${a ? 60 : 125},255,${.1 + r() * .15})`; L.gO.fillRect(x, y, w, t + .6); const v = a ? 148 : 108; L.gB.fillStyle = `rgba(${v},${v},${v},${.22 + r() * .26})`; L.gB.fillRect(x, y, w, t); }
-}
-const SANS = 'Archivo,"Helvetica Neue",Arial,sans-serif';
+const ground = (L, kind) => paintCarbon(L, kind, AW, AH);
 function globeMat(gold) {
   const S = 1400, mk = () => { const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'); g.setTransform(S / 2000, 0, 0, S / 2000, S / 2, S / 2); return [c, g]; }, [cC, gC] = mk(), [cO, gO] = mk(), [cB, gB] = mk(), P = new Path2D(LANDPATH), full = (g, c) => { g.fillStyle = c; g.fillRect(-1000, -1000, 2000, 2000); };
   const q = gC.createRadialGradient(-200, -260, 60, 0, 0, 1000); q.addColorStop(0, '#1c4590'); q.addColorStop(.6, '#0d2558'); q.addColorStop(1, '#050d26'); full(gC, q); full(gO, 'rgb(0,58,150)'); full(gB, '#5a5a5a');
@@ -38,9 +31,10 @@ function globeMat(gold) {
 
 // ---- one card ------------------------------------------------------------------------------------------------------
 function buildCard(key, tier, S, logoInner, who) {
-  const plus = tier === 'plus', P = THREE.MeshPhysicalMaterial, kind = key === 'globe' ? 'navy' : plus ? 'black' : key === 'movement' ? 'dark' : 'steel', dark = kind !== 'steel', G = new THREE.Group(), front = new THREE.Group(), back = new THREE.Group(), open = key === 'movement'; back.rotation.y = Math.PI; G.add(front, back);
+  const plus = tier === 'plus', P = THREE.MeshPhysicalMaterial, kind = plus ? 'black' : 'navy', dark = true, G = new THREE.Group(), front = new THREE.Group(), back = new THREE.Group(); back.rotation.y = Math.PI; G.add(front, back);
   const steel = { color: 0xe6e9ed, metalness: 1, roughness: .1 }, gold = { color: 0xd9ad55, metalness: 1, roughness: .14 };
-  const M = { trim: new P(plus ? gold : steel), satin: new P(plus ? { ...gold, roughness: .27 } : { ...steel, roughness: .28 }), relief: new P(plus ? { ...gold, roughness: .17, emissive: 0x6a4c18, emissiveIntensity: .5 } : dark ? { ...steel, roughness: .2, emissive: 0x4a4e55, emissiveIntensity: .5 } : { color: 0x101114, metalness: 1, roughness: .24 }),
+  const blk = { color: plus ? 0x26262a : 0x232c3e, metalness: 1, roughness: .16, clearcoat: 1, clearcoatRoughness: .03 };
+  const M = { dark: new P(blk), trim: new P(plus ? gold : steel), satin: new P(plus ? { ...gold, roughness: .27 } : { ...steel, roughness: .28 }), relief: new P(plus ? { ...gold, roughness: .17, emissive: 0x6a4c18, emissiveIntensity: .5 } : dark ? { ...steel, roughness: .2, emissive: 0x4a4e55, emissiveIntensity: .5 } : { color: 0x101114, metalness: 1, roughness: .24 }),
     gold: new P({ ...gold, roughness: .2 }), goldS: new P({ color: 0xc9963f, metalness: 1, roughness: .33 }), steel: new P(steel), black: new P({ color: 0x0b0b0d, metalness: .6, roughness: .3 }), bridge: new P(plus ? { color: 0x3a3b40, metalness: 1, roughness: .3 } : { color: 0x85898f, metalness: 1, roughness: .34 }), ruby: new P({ color: 0xb00526, metalness: .1, roughness: .05, clearcoat: 1, clearcoatRoughness: .02, emissive: 0x4a0010, emissiveIntensity: .7 }), blue: new P({ color: 0x1c44b4, metalness: 1, roughness: .16 }),
     glass: new P({ color: 0, metalness: 0, roughness: 0, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: .3 }) };
   const flat = [], rec = (s, l, d, w = 0) => { if (d) flat.push({ s, l, d, w }); }, put = (side, geo, mat, z = F) => { if (!geo) return null; const m = new THREE.Mesh(geo, mat); m.position.z = z; side.add(m); return m; }, nm = s => s === front ? 'front' : 'back';
@@ -49,10 +43,10 @@ function buildCard(key, tier, S, logoInner, who) {
   const say = (side, l, str, font, em, o) => { const g = text(str, font, em, o); if (g) { const w = g.userData.w * MM, x = mx(o.x || 0) - (o.align === 'right' ? w : o.align === 'center' ? w / 2 : 0); rec(nm(side), l, words(str, font, em * .7 * MM, x, my(o.y || 0), { track: o.track, max: o.maxW ? o.maxW * MM : 0 }).d); } return g; };
 
   // body, with the medallion opening cut in it
-  const s = rrShape(CW, CH, CR); s.holes.push(circPath(DX, 0, DR - .03)); put(G, new THREE.ExtrudeGeometry(s, { depth: CT - 2 * BEV, bevelEnabled: true, bevelThickness: BEV, bevelSize: BEV, bevelOffset: -BEV, bevelSegments: 4, curveSegments: 48 }).translate(0, 0, -(CT - 2 * BEV) / 2), M.trim, 0);
+  const s = rrShape(CW, CH, CR); s.holes.push(circPath(DX, 0, DR - .03)); put(G, new THREE.ExtrudeGeometry(s, { depth: CT - 2 * BEV, bevelEnabled: true, bevelThickness: BEV, bevelSize: BEV, bevelOffset: -BEV, bevelSegments: 4, curveSegments: 48 }).translate(0, 0, -(CT - 2 * BEV) / 2), M.dark, 0);
   const faceG = x => { const f = BEV + RIM, q = rrShape(CW - 2 * f, CH - 2 * f, CR - f); q.holes.push(circPath(x, 0, DR - .02)); const g = new THREE.ShapeGeometry(q, 48), p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / CW + .5, p.getY(i) / CH + .5); return g; };
-  const LF = sheets(S), LB = sheets(S), a = dark ? .75 : .42; ground(LF, kind); ground(LB, kind);
-  const fmat = L => { const o = tex(L.cO); return new P({ map: tex(L.cC, true), roughnessMap: o, metalnessMap: o, roughness: 1, metalness: 1, bumpMap: tex(L.cB), bumpScale: kind === 'black' ? 2.2 : 1.6, ...(kind === 'black' ? { clearcoat: .26, clearcoatRoughness: .12, specularIntensity: .3 } : { anisotropy: .6 }) }); };
+  const LF = sheets(S), LB = sheets(S), a = .8; ground(LF, kind); ground(LB, kind);
+  const fmat = L => { const o = tex(L.cO); return new P({ map: tex(L.cC, true), roughnessMap: o, metalnessMap: o, roughness: 1, metalness: 1, ...carbonFinish(AW, AH) }); };
   shade(LF, g => { g.lineWidth = al(.09); g.beginPath(); g.arc(ax(DX), ay(0), al(DR + .005), 0, TAU); g.stroke(); }, 16, a); shade(LF, g => { g.textBaseline = 'alphabetic'; g.font = `600 ${al(.215)}px "Cinzel",Georgia,serif`; CARDS[tier].lines.forEach((t, i) => spaced(g, t, ax(LX), ay(.03 - i * .275), al(.215 * .06))); }, 7, a * .8);
   { // back: a polished panel with the code cut into it
     const q = .55, x = .95, y = -.24, px = mx(x), py = my(y), ps = q * MM, K = AW / MW, dq = qr(px, py, ps), dp = rr(px - 1.1, py - 1.1, ps + 2.2, ps + 2.2, 1); rec('back', 'panel', dp); rec('back', 'qr', dq);
@@ -62,19 +56,14 @@ function buildCard(key, tier, S, logoInner, who) {
   const frame = side => { const q = rrShape(CW - .15, CH - .15, CR - .04); q.holes.push(rrShape(CW - .180, CH - .180, CR - .055, THREE.Path)); rec(nm(side), 'frame', shapeMM(q)); return extrude(q, .007, .0025, 16); };
   for (const sd of ['front', 'back']) rec(sd, 'pocket', dot(mx(sd === 'front' ? DX : -DX), my(0), DR * MM));
 
-  // bezel: a polished step for steel, coin flutes for gold
-  const flute = plus || key === 'crown', C = g => g && g.translate(DX, 0, 0), bez = flute ? [lathe([[DR, 0], [DR, .018], [DR - .012, .022]], { segs: 160 }), flutes(90, DR - .012, .022, DR - .078, .036, .010), lathe([[DR - .078, .036], [DI + .014, .036], [DI, .027], [DI, -CT]], { segs: 160 })] : [lathe([[DR, 0], [DR, .014], [DR - .01, .022], [DR - .05, .034], [DR - .062, .034], [DR - .066, .028], [DR - .074, .028], [DR - .078, .037], [DI + .014, .037], [DI, .027], [DI, -CT]], { segs: 160 })];
-  put(front, join([frame(front), ...bez.map(C)]), M.trim);
-  if (!open) put(front, new THREE.CircleGeometry(DI + .02, 96).translate(DX, 0, 0), M.black, F - PIT - .002);
+  // bezel: blackened, with a rifled ring in gold or steel
+  const C = g => g && g.translate(DX, 0, 0); put(front, frame(front), M.trim);
+  put(front, C(join([lathe([[DR, 0], [DR, .012], [DR - .010, .018]], { segs: 160 }), lathe([[DR - .078, .036], [DR - .082, .039], [DI + .012, .039], [DI, .030], [DI, -CT]], { segs: 160 })])), M.dark);
+  put(front, C(join([rifle(60, DR - .010, .018, DR - .078, .036, .009, .16), ring(DI - .002, DI + .005, .030, .041, .002, { segs: 160 })])), M.trim);
+  put(front, new THREE.CircleGeometry(DI + .02, 96).translate(DX, 0, 0), M.black, F - PIT - .002);
   const floor = F - PIT;
 
   // ---- the four medallions ----
-  if (key === 'dial') {
-    put(front, new THREE.CircleGeometry(DI, 96).translate(DX, 0, 0), paintDial(tier, S >= 2048 ? 1400 : 700), floor);
-    const bat = (q, w, l) => { const sh = poly([[-w / 2, 0], [w / 2, 0], [w / 2, l], [-w / 2, l]]); return extrude(sh, .015, .005, 2).translate(0, DI * .9 - l, 0).rotateZ(-q); }, B = []; for (let i = 0; i < 12; i++) { const q = i / 12 * TAU; if (!i) B.push(bat(q, .03, .15).translate(-.024, 0, 0), bat(q, .03, .15).translate(.024, 0, 0)); else B.push(bat(q, i % 3 ? .028 : .036, i % 3 ? .12 : .15)); }
-    put(front, C(join(B)), M.satin, floor); const hand = (sh, q, z) => put(front, C(extrude(sh, .011, .005, 2).rotateZ(-q)), M.satin, floor + z), hA = (10 + 9 / 60) / 12 * TAU, mA = 9 / 60 * TAU; hand(poly([[0, -.07], [.042, 0], [0, .36], [-.042, 0]]), hA, .014); hand(poly([[0, -.085], [.032, 0], [0, .55], [-.032, 0]]), mA, .022); put(front, lathe([[.042, 0], [.038, .007], [.022, .012], [0, .013]], { segs: 40, smooth: true }).translate(DX, 0, 0), M.trim, floor + .031);
-    const m = put(front, lathe([[DI, .027], [DI * .8, .034], [DI * .5, .039], [DI * .2, .041], [0, .0415]], { segs: 96, smooth: true }).translate(DX, 0, 0), M.glass); m.renderOrder = 10; m.userData.skip = true;
-  }
   if (key === 'crown') {
     put(front, new THREE.CircleGeometry(DI, 96).translate(DX, 0, 0), paintDial(tier, S >= 2048 ? 1400 : 700, { plain: true }), floor);
     const k = .60 / 42, T = [], y0 = .015, cr = mark(CROWN.replace(/<circle[^>]*>/, ''), .60, .014, .004, 6); T.push(cr.translate(0, y0 - .02, 0)); const h = cr.userData.h, pt = (x, y) => [(x - 200) * k, y0 - .02 + h / 2 - (y - 20) * k], ball = (x, y, r, z = .02) => new THREE.SphereGeometry(r, 24, 16).scale(1, 1, .75).translate(x, y, z);
@@ -99,31 +88,15 @@ function buildCard(key, tier, S, logoInner, who) {
     put(front, C(join(thin)), M.trim, floor); put(front, C(join(bold)), M.gold, floor + .003); rec('front', 'medal', xf(LANDPATH, R0 * MM / 1000, R0 * MM / 1000, mx(DX), my(0)));
     const T = [ring(R0 - .002, R0 + .012, 0, .02, .006, { segs: 160 })]; for (let i = 0; i < 72; i++) { const q = i / 72 * TAU, b = i % 6 === 0; T.push(extrude(poly([[-(b ? .008 : .003), 0], [b ? .008 : .003, 0], [b ? .008 : .003, b ? .06 : .034], [-(b ? .008 : .003), b ? .06 : .034]]), .009, .002, 1).translate(0, .59, 0).rotateZ(q)); } put(front, C(join(T)), M.trim, floor);
   }
-  if (open) {
-    // everything sits between the two faces; both sides are finished
-    const g = new THREE.Group(); g.position.x = DX; G.add(g); const add = (geo, m, x = 0, y = 0, z = 0) => { const q = new THREE.Mesh(geo, m); q.position.set(x, y, z); g.add(q); return q; };
-    const PV = { bar: [-.26, -.20, .285, 78, 6], cen: [.115, .03, .235, 66, 5], thi: [.36, -.22, .165, 48, 5], fou: [.33, .29, .145, 42, 4], bal: [-.21, .33, .215, 0, 0] }, Z0 = { bar: -.010, cen: .001, thi: -.010, fou: -.012, bal: -.002 };
-    for (const [n, [x, y, r, t, k]] of Object.entries(PV)) { if (n === 'bal') { const q = circShape(0, 0, r, []); const w = new THREE.Shape(); w.absarc(0, 0, r, 0, TAU); [0, 1].forEach(i => { const p = new THREE.Path(), a0 = i * Math.PI + .5, b = .10; p.absarc(0, 0, r * .84, a0 + b, a0 + Math.PI - b, false); p.absarc(0, 0, r * .16, a0 + Math.PI - b * 3, a0 + b * 3, true); p.closePath(); w.holes.push(p); }); add(ext(w, .013, { bevel: .003, curve: 64 }), M.gold, x, y, Z0[n]); for (let i = 0; i < 12; i++) { const q2 = i / 12 * TAU; add(new THREE.CylinderGeometry(.012, .012, .02, 14).rotateX(Math.PI / 2), M.goldS, x + r * 1.04 * Math.cos(q2), y + r * 1.04 * Math.sin(q2), Z0[n] + .006); } rec('front', 'medal', shapeMM(w, DX + x, y)); const sp = []; for (let i = 0; i <= 220; i++) { const u = i / 220, an = u * 5 * TAU, R1 = .035 + .10 * u; sp.push(new THREE.Vector3(R1 * Math.cos(an), R1 * Math.sin(an), 0)); } add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sp), 420, .0022, 5), M.blue, x, y, Z0[n] + .017); continue; }
-      const sh = wheelShape(r, r * 1.06, t, k, .24, .80, .11); add(ext(sh, .013, { bevel: .0028, curve: 30 }), n === 'fou' ? M.goldS : M.gold, x, y, Z0[n]); add(ext(gearShape(r * .15, r * .22, 12), .022, { bevel: .002 }), M.steel, x, y, Z0[n] - .002); rec('front', 'medal', shapeMM(sh, DX + x, y)); }
-    // inner ring that carries the bridges, with a minute track
-    const rg = circShape(0, 0, DI + .012, [circPath(0, 0, .605)]); add(ext(rg, .016, { bevel: .004, curve: 90 }), M.bridge, 0, 0, F - .022); add(ext(rg, .016, { bevel: .004, curve: 90 }), M.bridge, 0, 0, -F + .006);
-    const tk = []; for (let i = 0; i < 60; i++) { const q = i / 60 * TAU, b = i % 5 === 0, w = b ? .007 : .0028; tk.push(extrude(poly([[-w, 0], [w, 0], [w, b ? .034 : .02], [-w, b ? .034 : .02]]), .005, .001, 1).translate(0, .619, 0).rotateZ(q)); } add(join(tk), M.trim, 0, 0, F - .006);
-    const rim = q => [.625 * Math.cos(q), .625 * Math.sin(q)], bar = (A, B, w, z, m = M.bridge) => { const sh = stadium(A[0], A[1], B[0], B[1], w); add(ext(sh, .011, { bevel: .0042, curve: 20 }), m, 0, 0, z); rec('front', 'medal', shapeMM(sh, DX, 0)); }, c = n => PV[n], jewel = (n, s = 1) => { const [x, y] = c(n); for (const f of [1, -1]) { add(ring(.022 * s, .044 * s, 0, .008, .0025, { segs: 40 }).rotateX(f < 0 ? Math.PI : 0), M.gold, x, y, f > 0 ? F + .0015 : -F + .001); add(new THREE.SphereGeometry(.024 * s, 24, 14).scale(1, 1, .4), M.ruby, x, y, f > 0 ? F + .004 : -F - .002); } }, screw = q => { const [x, y] = rim(q); const s2 = circShape(0, 0, .024); for (const f of [1, -1]) { add(ext(s2, .008, { bevel: .002 }), M.blue, x, y, f > 0 ? F - .001 : -F - .006); add(new THREE.BoxGeometry(.034, .005, .002), M.black, x, y, f > 0 ? F + .0072 : -F - .0062).rotation.z = q * 3; } };
-    for (const z of [F - .012, -F + .002]) { bar(rim(3.62), c('bar'), .072, z); bar(c('bar'), c('cen'), .062, z); bar(c('cen'), rim(.05), .062, z); bar(c('thi'), rim(-.95), .062, z); bar(c('thi'), c('cen'), .05, z); bar(c('fou'), rim(1.02), .062, z); bar(c('fou'), c('cen'), .05, z); bar(c('bal'), rim(2.45), .066, z); }
-    for (const n of Object.keys(PV)) for (const z of [F - .0105, -F + .0005]) add(ring(0, .074, 0, .011, .004, { segs: 48 }), M.bridge, c(n)[0], c(n)[1], z);
-    jewel('bar', 1.25); jewel('cen', 1.15); jewel('thi'); jewel('fou'); jewel('bal', 1.1); [3.62, .05, -.95, 1.02, 2.45].forEach(screw);
-  }
-
   // ---- front lettering ----
   const T = []; if (logoInner) { const g = mark(logoInner, .70, .009, .0011, 4); if (g) { const h = g.userData.h; T.push(g.translate(LX + .35, .80 - h / 2, 0)); rec('front', 'mark', logoMM(logoInner, mx(LX), my(.80), .70 * MM)); } }
   CARDS[tier].lines.forEach((t, i) => T.push(say(front, 'mark', t, 'cz', .215, { x: LX, y: .03 - i * .275, track: .06, depth: .013, bevel: .0035, curve: 5 }))); T.push(say(front, 'mark', CARDS[tier].tier, 'ar6', .056, { x: LX + .2, y: -.432, track: .3, depth: .006, bevel: .0012, curve: 2 })); T.push(extrude(poly([[LX, -.415], [LX + .15, -.415], [LX + .15, -.405], [LX, -.405]]), .006, .0015, 1)); put(front, join(T), M.relief);
 
   // ---- back: lies flat, so everything is low ----
-  const BX = -DX, B = [frame(back)], low = 1;
-  if (open) B.push(lathe([[DR, 0], [DR, .005], [DR - .006, .009], [DI + .012, .009], [DI, .003], [DI, -CT]], { segs: 160 }).translate(BX, 0, 0));
-  else { const st = [[DR, 0], [DR, .006], [DR - .008, .010], [DR - .05, .010], [DR - .056, .005], [DR - .22, .005], [DR - .226, .001]]; for (let r = DR - .226; r > .29; r -= .030) st.push([r - .015, -.003], [r - .03, .001]); st.push([.262, .004], [.255, .007], [0, .007]); B.push(lathe(st, { segs: 160 }).translate(BX, 0, 0)); }
-  put(back, join(B), M.trim);
-  if (!open) { const E = [], g = mark(CROWN, .3, .006, .002, 4); if (g) E.push(g.translate(BX, .004, .0065)); E.push(arc('MERIDIAN CHRONO GROUP', 'cz', .088, DR - .176, { x: BX, track: .16, depth: .005, bevel: .0015, z: .0045, curve: 3 }), arc('AUTHENTICATED · SOURCED · BY APPOINTMENT', 'ar6', .044, DR - .136, { x: BX, bottom: true, track: .2, depth: .004, bevel: .001, z: .0045, curve: 2 })); put(back, join(E), plus ? M.black : kind === 'navy' ? new P({ color: 0x10295a, metalness: 1, roughness: .25 }) : M.black); const k = .3 / 42; rec('back', 'engrave', xf('M183 44h34v5h-34zM183.5 41.5L179 25l9.5 7.5L194 20l6 10.5L206 20l5.5 12.5L221 25l-4.5 16.5z', k * MM, k * MM, mx(BX) - 200 * k * MM, my(0) - 32.2 * k * MM)); }
+  const BX = -DX; put(back, frame(back), M.trim);
+  const sp = [[DR, 0], [DR, .006], [DR - .008, .010], [DR - .05, .010], [DR - .056, .005], [DR - .22, .005], [DR - .226, .001]]; for (let r = DR - .226; r > .29; r -= .030) sp.push([r - .015, -.003], [r - .03, .001]); sp.push([.262, .004], [.255, .007], [0, .007]);
+  put(back, lathe(sp, { segs: 160 }).translate(BX, 0, 0), M.dark); put(back, join([ring(DR, DR + .010, 0, .008, .003, { segs: 160 }), ring(.262, .270, .001, .009, .002, { segs: 96 })]).translate(BX, 0, 0), M.trim);
+  { const E = [], g = mark(CROWN, .3, .006, .002, 4); if (g) E.push(g.translate(BX, .004, .0065)); E.push(arc('MERIDIAN CHRONO GROUP', 'cz', .088, DR - .176, { x: BX, track: .16, depth: .005, bevel: .0015, z: .0045, curve: 3 }), arc('AUTHENTICATED · SOURCED · BY APPOINTMENT', 'ar6', .044, DR - .136, { x: BX, bottom: true, track: .2, depth: .004, bevel: .001, z: .0045, curve: 2 })); put(back, join(E), M.relief); const k = .3 / 42; rec('back', 'mark', xf('M183 44h34v5h-34zM183.5 41.5L179 25l9.5 7.5L194 20l6 10.5L206 20l5.5 12.5L221 25l-4.5 16.5z', k * MM, k * MM, mx(BX) - 200 * k * MM, my(0) - 32.2 * k * MM)); }
   const Q = [], X = .2; Q.push(say(back, 'mark', CARDS[tier].word + '  ·  ' + (plus ? 'OWNERS' : 'MEMBERS'), 'ar6', .052, { x: X, y: .74, track: .26, depth: .004, bevel: .001, curve: 2, maxW: 1.3 }), say(back, 'mark', 'MEMBER SERVICES', 'cz', .118, { x: X, y: .50, track: .05, depth: .006, bevel: .002, maxW: 1.3, curve: 4 }));
   [['+1 (520) 728-4553', .30], ['INFO@MERIDIANCHRONO.COM', .185], ['MERIDIANCHRONO.COM/CLUB', .07]].forEach(([t, y]) => Q.push(say(back, 'mark', t, 'ar', .062, { x: X, y, track: .07, depth: .004, bevel: .001, curve: 2 }))); ['SCAN TO OPEN', 'YOUR CLUB'].forEach((t, i) => Q.push(say(back, 'mark', t, 'ar6', .05, { x: X, y: -.33 - i * .085, track: .2, depth: .004, bevel: .001, curve: 2 }))); Q.push(extrude(poly([[X, -.245], [X + .15, -.245], [X + .15, -.237], [X, -.237]]), .004, .001, 1)); put(back, join(Q), M.relief);
 
@@ -136,9 +109,9 @@ function logoMM(inner, x, y, w) { const sh = shapesOf(inner), b = new THREE.Box2
 
 // ---- stage ---------------------------------------------------------------------------------------------------------
 export async function mountHand(el, opts = {}) {
-  const canvas = el.querySelector('canvas'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); renderer.debug.checkShaderErrors = false; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .96;
+  const canvas = el.querySelector('canvas'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); renderer.debug.checkShaderErrors = false; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.22;
   if (document.fonts && document.fonts.load) await Promise.race([Promise.all(['600 40px Cinzel', '600 40px Archivo', '500 40px Archivo'].map(f => document.fonts.load(f))).catch(() => 0), new Promise(r => setTimeout(r, 1500))]);
-  const scene = new THREE.Scene(); scene.environment = studio(renderer, { noSparkle: true }); const cam = new THREE.PerspectiveCamera(22, 1.5, .1, 60);
+  const scene = new THREE.Scene(); scene.environment = studio(renderer, { noir: true }); const cam = new THREE.PerspectiveCamera(22, 1.5, .1, 60);
   const phone = navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 820, S = opts.res || (phone ? 1400 : 2048), KEEP = phone ? 2 : 4, C = new Map(), reduce = matchMedia('(prefers-reduced-motion:reduce)').matches; let who = { ...(opts.person || {}) }, tier = opts.tier || 'plus', want = opts.card || ORDER[0], cur = null, ver = 0, turn = 0;
   const st = { y: -.9, yT: 0, p: 0, pT: 0, hx: 0, hy: 0, px: 0, py: 0, drag: false, w: 1, h: 1, seen: true, drop: 0 };
   const drop = c => { c.G.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { ['map', 'roughnessMap', 'metalnessMap', 'bumpMap'].forEach(k => o.material[k] && o.material[k].dispose()); o.material.dispose(); } }); };

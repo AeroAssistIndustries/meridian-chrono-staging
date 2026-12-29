@@ -136,6 +136,12 @@ export function studio(renderer, o = {}) {
   const room = new THREE.Mesh(new THREE.BoxGeometry(40, 24, 40), new THREE.MeshBasicMaterial({ color: new THREE.Color(.05, .05, .056), side: THREE.BackSide }));
   s.add(room);
   const panel = (w, h, pos, col, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col[0] * k, col[1] * k, col[2] * k), side: THREE.DoubleSide })); m.position.set(...pos); m.lookAt(0, 0, 0); s.add(m); return m; };
+  if (o.noir) {   // a dark room with a few long, soft strips: flat glossy faces stay black and pick up one line of light at a time
+    room.material.color.setRGB(.030, .031, .036);
+    panel(26, 1.5, [0, 9.5, 9], [1, .985, .96], 7); panel(26, .5, [0, 13, 5], [1, .98, .95], 9); panel(1.5, 18, [-13, 2, 8], [1, .95, .88], 4.6); panel(1.5, 18, [13, 3, 6], [.84, .91, 1], 4.6); panel(.6, 14, [-7.5, 1, 15], [1, .97, .92], 7); panel(.6, 14, [8.5, 2, 14], [.92, .96, 1], 6);
+    panel(22, 12, [0, 2, 19.5], [.94, .96, 1], .34); panel(14, 1, [0, -5, 16], [1, .96, .9], 3.2); panel(22, 1.4, [0, -9, 9], [.8, .86, 1], 2.4); panel(9, 6, [9, 7, -13], [1, .86, .68], 5); panel(9, 6, [-10, 6, -13], [.78, .87, 1], 4); panel(14, 9, [0, 1, -19], [.9, .93, 1], .5);
+    const pm = new THREE.PMREMGenerator(renderer), rt = pm.fromScene(s, .02); pm.dispose(); s.traverse(q => { if (q.geometry) q.geometry.dispose(); if (q.material) q.material.dispose(); }); return rt.texture;
+  }
   panel(15, 9, [0, 11, 5], [1, .98, .95], 8.5);         // big top softbox
   panel(2.6, 16, [-14, 2, 7], [1, .86, .66], 15);       // warm strip left
   panel(2.6, 16, [14, 3, 4], [.78, .88, 1], 13);        // cool strip right
