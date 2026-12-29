@@ -85,7 +85,7 @@ async def run(b, w, h, tag):
     ck(tag+' plus request built', await pg.evaluate("document.querySelector('#clPForm .done pre').textContent.includes('Chrono Plus activation') && document.querySelector('#clPForm .done pre').textContent.includes('Rolex Datejust 41')"))
     # search
     r = await pg.evaluate("['membership','rewards','discount','chrono plus','first look','is chronoclub free'].map(q=>{const x=gsFind(q)[0];const y=x&&(x.x||x);return y?y.g+':'+y.t:''})")
-    ck(tag+' search finds membership', r[0].startswith('Pages:ChronoClub') and r[1].startswith('Pages:ChronoClub') and r[2].startswith('Pages:ChronoClub') and 'Chrono' in r[3] and r[5].startswith('Questions:Is ChronoClub'), str(r))
+    ck(tag+' search finds membership', r[0].startswith('Pages:ChronoClub') and r[1].startswith('Pages:Membership rewards') and r[2].startswith('Pages:ChronoClub') and 'Chrono' in r[3] and r[5].startswith('Questions:Is ChronoClub'), str(r))
     # nav
     ck(tag+' nav current', await pg.evaluate("[...document.querySelectorAll('nav a[aria-current=page]')].some(a=>a.getAttribute('href')=='#club')"))
     # studio

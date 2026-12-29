@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { STLExporter } from 'three/examples/jsm/exporters/STLExporter.js';
 import { studio, ready } from './tex.js';
-import { lathe, ring, circPath } from './geo.js';
+import { lathe, ring, circPath, weld, mapped } from './geo.js';
 import { CARDS, CROWN, FONTSET, text, arc, mark, sheets, spaced, rifle, paintDial, shade, rrShape, extrude, tex, shapesOf, join, poly } from './cards.js';
 import { TIER, W as MW, H as MH, R as MR, xf, words, dot, rr, qr, printFile } from './handcard-art.js';
 import { paintCarbon, carbonFinish } from './carbon.js';
@@ -37,7 +37,7 @@ function buildCard(key, tier, S, logoInner, who) {
   const M = { dark: new P(blk), trim: new P(plus ? gold : steel), satin: new P(plus ? { ...gold, roughness: .27 } : { ...steel, roughness: .28 }), relief: new P(plus ? { ...gold, roughness: .17, emissive: 0x7a5a1e, emissiveIntensity: .95 } : dark ? { ...steel, roughness: .2, emissive: 0x565b63, emissiveIntensity: .8 } : { color: 0x101114, metalness: 1, roughness: .24 }),
     gold: new P({ ...gold, roughness: .2 }), goldS: new P({ color: 0xc9963f, metalness: 1, roughness: .33 }), steel: new P(steel), black: new P({ color: 0x0b0b0d, metalness: .6, roughness: .3 }), bridge: new P(plus ? { color: 0x3a3b40, metalness: 1, roughness: .3 } : { color: 0x85898f, metalness: 1, roughness: .34 }), ruby: new P({ color: 0xb00526, metalness: .1, roughness: .05, clearcoat: 1, clearcoatRoughness: .02, emissive: 0x4a0010, emissiveIntensity: .7 }), blue: new P({ color: 0x1c44b4, metalness: 1, roughness: .16 }),
     glass: new P({ color: 0, metalness: 0, roughness: 0, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: .3 }) };
-  const flat = [], rec = (s, l, d, w = 0) => { if (d) flat.push({ s, l, d, w }); }, put = (side, geo, mat, z = F) => { if (!geo) return null; const m = new THREE.Mesh(geo, mat); m.position.z = z; side.add(m); return m; }, nm = s => s === front ? 'front' : 'back';
+  const flat = [], rec = (s, l, d, w = 0) => { if (d) flat.push({ s, l, d, w }); }, put = (side, geo, mat, z = F) => { if (!geo) return null; const m = new THREE.Mesh(weld(geo, mapped(mat)), mat); m.position.z = z; side.add(m); return m; }, nm = s => s === front ? 'front' : 'back';
   const toMM = (pts, x, y) => pts.map((p, i) => (i ? 'L' : 'M') + (mx(p.x + x)).toFixed(2) + ' ' + my(p.y + y).toFixed(2)).join('') + 'Z', shapeMM = (sh, x = 0, y = 0) => { const e = sh.extractPoints(24); return toMM(e.shape, x, y) + e.holes.map(h => toMM(h, x, y)).join(''); };
   // raised words: the same call draws the metal and the outline in the maker's sheet
   const say = (side, l, str, font, em, o) => { const g = text(str, font, em, o); if (g) { const w = g.userData.w * MM, x = mx(o.x || 0) - (o.align === 'right' ? w : o.align === 'center' ? w / 2 : 0); rec(nm(side), l, words(str, font, em * .7 * MM, x, my(o.y || 0), { track: o.track, max: o.maxW ? o.maxW * MM : 0 }).d); } return g; };

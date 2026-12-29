@@ -116,3 +116,8 @@ The case and dial colours, the watch picker, lights-off and "Hear the beat" are 
 ## Live deploy, 29 Dec 2026
 
 meridianchrono.com now matches staging: ChronoClub and Chrono Plus (`/club/`), the card studio (`/cardstudio/`, noindex, not linked), `/delivery/`, the 3D stories and the carbon cards. 51 page files; each keeps its own head lines and shares everything from the first `<style` on. `sitemap.xml` gained `/club/` and `/delivery/`. Backup on the host: `site-backups/meridianchrono-before-club-20261229/` (48 pages, the old `hero3d.js` and `sitemap.xml`), and `site-backups/meridianchrono-pages-20261229/` from before the builder options were removed.
+
+## Membership rewards and card studio (29 Dec 2026)
+- `#rewards` (live `/rewards/`): both cards in 3D, close-ups, reward comparison, credit calculator, first-look timeline and a public card studio. Source: `tools/club/rewards.html`, `rewards.css`, `rewards.js`; added by `tools/club/patch_rewards.py`, which runs **last** (after patch_club, patch_builder, simple_watch). Close-ups: `tools/club/render_macro.py`. Test: `tools/tests/t60.py`.
+- `#cardstudio` stays the unlinked team page with real numbers and maker files.
+- 3D engine v16: repeated corners are shared (`weld` in `geo.js`), so the graphics chip has far less to work through.

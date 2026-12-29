@@ -2,7 +2,7 @@
 // Units: case radius 1.125. The dial faces +z; 12 o'clock is +y.
 import * as THREE from 'three';
 import { mergeGeometries, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { TAU } from './geo.js';
+import { TAU, weld, mapped } from './geo.js';
 
 export const SERIF = '"Cinzel","Trajan Pro",Georgia,"Times New Roman",serif';
 export const SANS = 'Archivo,"Helvetica Neue",Arial,sans-serif';
@@ -24,7 +24,7 @@ export class Kit {
     const k = mat.uuid + order; if (!this.m.has(k)) this.m.set(k, { mat, order, l: [] }); this.m.get(k).l.push(g); return this;
   }
   into(G, o = {}) {
-    for (const { mat, order, l } of this.m.values()) { const g = l.length > 1 ? mergeGeometries(l, false) : l[0]; if (l.length > 1) l.forEach(x => x.dispose()); const m = new THREE.Mesh(g, mat); m.renderOrder = order; m.castShadow = !!o.cast; m.receiveShadow = !!o.recv; G.add(m); }
+    for (const { mat, order, l } of this.m.values()) { const g = l.length > 1 ? mergeGeometries(l, false) : l[0]; if (l.length > 1) l.forEach(x => x.dispose()); const m = new THREE.Mesh(weld(g, mapped(mat)), mat); m.renderOrder = order; m.castShadow = !!o.cast; m.receiveShadow = !!o.recv; G.add(m); }
     this.m.clear(); return G;
   }
 }

@@ -1684,6 +1684,62 @@ body:has(#builder:not([hidden])) #cg{display:none}
 /* header: room for eight menu items */
 @media(min-width:981px) and (max-width:1500px){nav.main{gap:clamp(10px,1.35vw,20px)}nav.main a{font-size:12px;letter-spacing:0}#hq{width:190px}#hq kbd{display:none}}
 /* builder-css:end */
+/* rewards-css:start  membership rewards and card studio */
+.rwh{padding:clamp(20px,2.6vw,40px) max(5vw,16px) clamp(24px,3vw,44px);background:radial-gradient(60% 80% at 68% 40%,#1a1b20 0,#0c0c0e 55%,#060607 100%);border-bottom:1px solid #262626;overflow:clip}
+.rwh-g{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(12px,2vw,36px);align-items:center;max-width:1560px}
+.rwh-t .lede{margin:16px 0 0;max-width:44ch}
+.rwh-s{aspect-ratio:3/1.86;max-height:min(74vh,760px)}
+.rwf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(14px,2vw,28px) 0 0;border-top:1px solid #2c2c2c}
+.rwf div{padding:18px 18px 0 0;display:flex;flex-direction:column}
+.rwf dt{font:500 clamp(24px,2.7vw,40px)/1.1 var(--fd);background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rwf dd{margin:6px 0 0;color:#b9b6b0;font-size:15px}
+.rwm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.rwm figure{grid-column:span 5;margin:0;background:#111113;border:1px solid #26262a;display:flex;flex-direction:column}
+.rwm figure.w{grid-column:span 7}
+.rwm img{width:100%;height:clamp(220px,30vw,460px);object-fit:cover;display:block}
+.rwm figcaption{padding:16px 18px 18px}
+.rwm b{display:block;font:600 17px var(--fb)}.rwm span{display:block;color:#b9b6b0;font-size:15px;margin-top:3px}
+.rwd{background:#0e0e0f!important;border-block:1px solid #222}
+.rwt{width:100%;border-collapse:collapse;font-size:15.5px}
+.rwt th,.rwt td{padding:15px 18px;text-align:left;border-bottom:1px solid #262626;vertical-align:middle}
+.rwt thead th{font:500 clamp(18px,1.7vw,24px)/1.15 var(--fd);letter-spacing:.04em;text-transform:uppercase;vertical-align:bottom}
+.rwt thead th:first-child{font:600 14px var(--fb);letter-spacing:0;text-transform:none;color:#8f8c86}
+.rwt small{display:block;font:400 14px/1.4 var(--fb);letter-spacing:0;text-transform:none;color:#a9a59d;margin-top:3px}
+.rwt tbody th{font:600 16px var(--fb);width:46%}
+.rwt td{width:27%;font-weight:600}.rwt td.no{color:#6d6a65}
+.rwt td:nth-child(3),.rwt thead th:nth-child(3){background:linear-gradient(90deg,rgba(212,168,79,.10),rgba(212,168,79,.04))}
+.rwt thead th:nth-child(2){border-top:2px solid #8f9ab8}.rwt thead th:nth-child(3){border-top:2px solid #d4a84f;color:#f3e0b0}
+.rwt td.y{font-size:0}.rwt td.y::before{content:"";display:inline-block;width:18px;height:10px;border:solid #e2c98c;border-width:0 0 2px 2px;transform:rotate(-45deg) translate(2px,-3px)}
+.rwt td.y:nth-child(2)::before{border-color:#b9c4e0}
+.rwt tfoot td{border:0;padding-top:20px}
+.rwc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,84px)}
+.rwr{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:baseline;margin-top:26px;color:#cfc9bd;font-size:15px}
+.rwr output{font:500 clamp(26px,2.8vw,40px)/1 var(--fd);color:#fff}
+.rwr input{grid-column:1/-1;width:100%;height:44px;accent-color:#d4a84f;cursor:pointer}
+.rwo{margin:14px 0 0}.rwo div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid #262626}.rwo dt{color:#b9b6b0}.rwo dd{margin:0;font:600 17px var(--fb)}
+.rwo .t{border-top-color:#8a7240}.rwo .t dt{color:#fff}.rwo .t dd{font:500 24px/1 var(--fd);color:#f3e0b0}
+.rwl{list-style:none;margin:26px 0 0;padding:0}
+.rwl li{position:relative;padding:0 0 30px 38px}.rwl li:last-child{padding-bottom:0}
+.rwl li::before{content:"";position:absolute;left:8px;top:18px;bottom:-4px;width:2px;background:#33302a}.rwl li:last-child::before{display:none}
+.rwl i{position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:#d4a84f;box-shadow:0 0 0 4px rgba(212,168,79,.18)}
+.rwl li:nth-child(2) i{background:#33509e;box-shadow:0 0 0 4px rgba(51,80,158,.25)}.rwl li:nth-child(3) i{background:#77746d;box-shadow:none}
+.rwl b{display:block;font:600 17px var(--fb)}.rwl em{font-style:normal;color:#f3e0b0}.rwl li>span{display:block;color:#b9b6b0;font-size:15px;margin-top:3px}
+.rws{background:radial-gradient(60% 80% at 36% 46%,#1a1b20 0,#0c0c0e 58%,#070708 100%)!important;border-block:1px solid #262626}
+.rws-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr);gap:clamp(20px,3.4vw,56px);align-items:center}
+.rws .clst{aspect-ratio:3/1.96}.rws .clst[hidden]{display:none}
+.rwn{display:block;font:600 14px var(--fb);color:#cfc9bd}
+.rwn input{display:block;width:100%;min-height:52px;margin-top:8px;padding:0 14px;background:#0a0a0b;border:1px solid #3a3731;color:#fff;font:500 18px var(--fb)}
+.rws fieldset{border:0;margin:20px 0 0;padding:0}.rws legend{font:600 14px var(--fb);color:#cfc9bd;padding:0;margin-bottom:8px}
+.rwx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rwx.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rwx button{min-height:52px;padding:8px 10px;border:1px solid #33312c;background:#111113;color:#e9e6df;font:600 14px/1.25 var(--fb);cursor:pointer}
+.rwx button small{display:block;font:400 13px/1.3 var(--fb);color:#a9a59d;margin-top:2px}
+.rwx i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:var(--c);border:2px solid var(--r,#b9c4e0)}
+.rwx button:hover{border-color:#6b6453}.rwx button[aria-pressed=true]{border-color:#d4a84f;background:#19150c}
+.rwz{margin:18px 0 0;color:#b9b6b0;font-size:15px;min-height:4.6em}
+.rwe{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;padding-top:clamp(28px,3.6vw,52px)}.rwe .lede{margin-top:8px;max-width:56ch}
+@media(max-width:980px){.rwh-g,.rwc,.rws-g{grid-template-columns:minmax(0,1fr)}.rwh-s{order:-1}.rwm figure,.rwm figure.w{grid-column:span 6}.rwm img{height:clamp(200px,42vw,380px)}}
+@media(max-width:640px){.rwf{grid-template-columns:repeat(2,minmax(0,1fr))}.rwm figure,.rwm figure.w{grid-column:1/-1}.rwm img{height:62vw}.rwh-s{aspect-ratio:1/.98;min-height:0}.rws .clst{aspect-ratio:1/.8;min-height:0}.rwt{font-size:14.5px;table-layout:fixed}.rwt thead th{font-size:13px;letter-spacing:0}.rwt td{width:26%}.rwt th,.rwt td{padding:12px 9px}.rwt tbody th{font-size:15px;width:48%}.rwt small{font-size:13px}.rwt tfoot .btn{padding:0 10px;font-size:11.5px;letter-spacing:.04em;width:100%}.rwz{min-height:0}}
+/* rewards-css:end */
 </style>
 </head>
 <body>
@@ -1694,7 +1750,7 @@ body:has(#builder:not([hidden])) #cg{display:none}
   <div class="hd">
     <a class="brand" href="#home" aria-label="Meridian Chrono Group home"><svg class="lg" viewBox="6 8 388 162" role="img" aria-label="Meridian Chrono Group"><use href="#mlogo"/></svg></a>
     <nav class="main" aria-label="Main">
-      <a href="#shop">Buy</a><a href="#sell">Sell</a><a href="#source">Source</a><a href="#club">Club</a><a href="#journal">Learn</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#shop">Buy</a><a href="#sell">Sell</a><a href="#source">Source</a><a href="#club">Club</a><a href="#rewards">Rewards</a><a href="#journal">Learn</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
     <div class="hsw"><button type="button" id="hq" aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search the site</span><kbd>/</kbd></button></div>
     <div class="icons">
@@ -1762,7 +1818,7 @@ body:has(#builder:not([hidden])) #cg{display:none}
       <p class="eyebrow">ChronoClub &middot; Free membership</p>
       <h2>Members see it first.</h2>
       <p class="lede">Join free for first look at new arrivals and <span data-clv="credit">US$&nbsp;250</span> toward your first watch. Owners move up to Chrono Plus.</p>
-      <div class="ctas"><a class="btn" href="#club">Join free</a><a class="btn ghost" href="#club">See the benefits</a></div>
+      <div class="ctas"><a class="btn" href="#club">Join free</a><a class="btn ghost" href="#rewards">See the rewards</a></div>
     </div>
   </div>
 </section>
@@ -2200,7 +2256,7 @@ body:has(#builder:not([hidden])) #cg{display:none}
 </section>
 <section class="band clv" data-view="club">
   <div class="wrap">
-    <div class="sechead"><h2>Two cards. One for everyone, one for owners.</h2><p class="lede" style="margin:0">Start with ChronoClub today. Chrono Plus is switched on the day you buy.</p></div>
+    <div class="sechead"><h2>Two cards. One for everyone, one for owners.</h2><p class="lede" style="margin:0">Start with ChronoClub today. Chrono Plus is switched on the day you buy. <a href="#rewards" style="color:#f3e0b0">See every reward and design your card</a></p></div>
     <div class="clp">
       <article class="clp1">
         <span class="tag">Free &middot; Open to everyone</span>
@@ -2299,7 +2355,7 @@ body:has(#builder:not([hidden])) #cg{display:none}
 <section class="band clv clz" data-view="cardstudio" id="cardstudio">
   <div class="wrap">
     <p class="eyebrow">For the Meridian team</p>
-    <h1 class="pg">Card studio</h1>
+    <h1 class="pg">Issue a card</h1>
     <p class="lede" style="margin-top:14px">Make a member's card to send with a welcome message or an invoice. Nothing here is stored or sent anywhere.</p>
     <div class="clz-g" style="margin-top:26px">
       <form class="f" id="czForm" novalidate>
@@ -2358,6 +2414,92 @@ body:has(#builder:not([hidden])) #cg{display:none}
   </div>
 </section>
 <!-- delivery-view:end -->
+<!-- rewards-view:start -->
+<section class="clv rwh" id="rewards" data-view="rewards" hidden>
+  <div class="wrap rwh-g">
+    <div class="rwh-t">
+      <p class="eyebrow">Membership rewards</p>
+      <h1 class="pg">Carry the card. Get the call first.</h1>
+      <p class="lede">Two cards in woven carbon, each with a running tourbillon. One is free for everyone. The other comes with your first watch from us.</p>
+      <div class="ctas"><button type="button" class="btn" data-clgo="clJoin">Join free</button><button type="button" class="btn ghost" data-rwgo="rwStudio">Put your name on a card</button></div>
+    </div>
+    <div class="clst rwh-s" id="rwS"><picture class="clps"><source media="(max-width:900px)" srcset="photos/club-cards-m.webp"><img src="photos/club-cards.webp" alt="The ChronoClub card in midnight blue carbon fiber and the Chrono Plus card in black carbon fiber" width="1600" height="1000"></picture><canvas role="img" aria-label="Both member cards in 3D. Drag to turn."></canvas><p class="clhint">Drag to turn &middot; tap to flip</p></div>
+  </div>
+  <div class="wrap"><dl class="rwf">
+    <div><dt data-clv="credit">US$&nbsp;250</dt><dd>off your first watch</dd></div>
+    <div><dt data-clv="early">48 hours</dt><dd>first look for members</dd></div>
+    <div><dt data-clv="plusEarly">24 hours</dt><dd>ahead of members, for owners</dd></div>
+    <div><dt data-clv="back">1%</dt><dd>back on every purchase</dd></div>
+  </dl></div>
+</section>
+<section class="band clv" data-view="rewards" hidden>
+  <div class="wrap">
+    <div class="sechead"><h2>Look closer.</h2><p class="lede" style="margin:0">Every part of the card is modelled the way a watch is built, down to the balance wheel.</p></div>
+    <div class="rwm">
+      <figure class="w"><img src="photos/rewards/tourbillon.webp" width="1500" height="872" loading="lazy" alt="Close view of the tourbillon in the Chrono Plus card: a gold balance wheel and blue hairspring in a turning cage"><figcaption><b>A tourbillon that runs</b><span>The gears turn and the hands keep your local time.</span></figcaption></figure>
+      <figure><img src="photos/rewards/carbon.webp" width="1200" height="984" loading="lazy" alt="Close view of the midnight blue carbon weave with raised steel lettering"><figcaption><b>Woven carbon</b><span>Black for owners, midnight blue for members, under a gloss coat.</span></figcaption></figure>
+      <figure><img src="photos/rewards/bezel.webp" width="1200" height="984" loading="lazy" alt="Close view of the twisted gold ring around the movement"><figcaption><b>Rifled ring</b><span>Sixty twisted facets that catch the light as the card turns.</span></figcaption></figure>
+      <figure class="w"><img src="photos/rewards/lettering.webp" width="1500" height="872" loading="lazy" alt="Close view of raised gold Chrono Plus lettering on black carbon"><figcaption><b>Your name, raised in metal</b><span>Gold on Chrono Plus, steel on ChronoClub.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="band clv rwd" data-view="rewards" hidden>
+  <div class="wrap">
+    <div class="sechead"><h2>What each card gives you</h2><p class="lede" style="margin:0">Chrono Plus includes everything in ChronoClub.</p></div>
+    <div class="rwt-w"><table class="rwt">
+      <thead><tr><th scope="col">Reward</th><th scope="col">ChronoClub<small>Free for everyone</small></th><th scope="col">Chrono Plus<small>For owners</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">First look<small>New arrivals and private deals, before they are listed</small></th><td><span data-clv="early">48 hours</span></td><td><span data-clv="early">48 hours</span></td></tr>
+        <tr><th scope="row">First call<small>Rare and allocated pieces, before members see them</small></th><td class="no">&ndash;</td><td><span data-clv="plusEarly">24 hours</span></td></tr>
+        <tr><th scope="row">First-purchase credit<small>Taken off the invoice for your first watch</small></th><td><span data-clv="credit">US$&nbsp;250</span></td><td>Used on your first watch</td></tr>
+        <tr><th scope="row">Chrono Credit<small>A share of each purchase, toward your next watch</small></th><td class="no">&ndash;</td><td><span data-clv="back">1%</span></td></tr>
+        <tr><th scope="row">Saved-watch alerts<small>When the price moves, or a match comes in</small></th><td class="y">Yes</td><td class="y">Yes</td></tr>
+        <tr><th scope="row">Priority sourcing<small>Your brief goes to the front of the line</small></th><td class="no">&ndash;</td><td class="y">Yes</td></tr>
+        <tr><th scope="row">Annual care check<small>Timing and water resistance, on watches bought from us</small></th><td class="no">&ndash;</td><td class="y">Yes</td></tr>
+        <tr><th scope="row">Valuation letter<small>Updated once a year for your insurer</small></th><td class="no">&ndash;</td><td class="y">Yes</td></tr>
+        <tr><th scope="row">Personal member card</th><td>Midnight blue carbon, steel</td><td>Black carbon, gold</td></tr>
+      </tbody>
+      <tfoot><tr><td></td><td><button type="button" class="btn ghost" data-clgo="clJoin">Join free</button></td><td><button type="button" class="btn" data-clgo="clPlus">Activate</button></td></tr></tfoot>
+    </table></div>
+  </div>
+</section>
+<section class="band clv" data-view="rewards" hidden>
+  <div class="wrap rwc">
+    <div>
+      <h2>See what you get back</h2>
+      <p class="lede" style="margin-top:12px">Slide to the price of a watch you have in mind.</p>
+      <label class="rwr"><span>Watch price</span><output id="rwP" for="rwR">US$ 20,000</output><input type="range" id="rwR" min="0" max="100" value="48" aria-label="Watch price"></label>
+      <dl class="rwo"><div><dt>Off your first watch</dt><dd id="rwA"></dd></div><div><dt>Chrono Credit for your next one</dt><dd id="rwB"></dd></div><div class="t"><dt>Together</dt><dd id="rwT"></dd></div></dl>
+    </div>
+    <div>
+      <h2>When a rare piece arrives</h2>
+      <p class="lede" style="margin-top:12px">Owners hear first, then members, then everyone.</p>
+      <ol class="rwl"><li><i></i><b>Owners are called</b><span>Chrono Plus clients are offered the piece as soon as it is in hand.</span></li><li><i></i><b>Members see it <em><span data-clv="plusEarly">24 hours</span> later</em></b><span>It opens in the shop for ChronoClub, marked First look.</span></li><li><i></i><b>Everyone sees it <em><span data-clv="early">48 hours</span> after that</em></b><span>If it is still here, it is listed for all.</span></li></ol>
+    </div>
+  </div>
+</section>
+<section class="band clv rws" data-view="rewards" id="rwStudio" hidden>
+  <div class="wrap">
+    <div class="sechead"><h2>Card studio</h2><p class="lede" style="margin:0">Type a name, choose a card, and turn it over.</p></div>
+    <div class="rws-g">
+      <div class="rws-v">
+        <div class="clst" id="rwD"><picture class="clps"><img src="photos/club-card.webp" alt="" width="1200" height="800" loading="lazy"></picture><canvas role="img" aria-label="Your member card in 3D"></canvas><p class="clhint">Drag to turn &middot; tap to flip</p></div>
+        <div class="clst" id="rwH" hidden><picture class="clps"><img src="photos/hand-crown-club.webp" alt="" width="1200" height="800" loading="lazy"></picture><canvas role="img" aria-label="The real card in 3D"></canvas><p class="clhint">Drag to turn &middot; tap to flip</p></div>
+      </div>
+      <div class="rws-c">
+        <label class="rwn">Name on the card<input id="rwName" maxlength="34" autocomplete="name" placeholder="Your name"></label>
+        <fieldset><legend>Program</legend><div class="rwx"><button type="button" data-rt="club" aria-pressed="true"><i style="--c:#16285c"></i>ChronoClub</button><button type="button" data-rt="plus" aria-pressed="false"><i style="--c:#19191c;--r:#d4a84f"></i>Chrono Plus</button></div></fieldset>
+        <fieldset><legend>Card</legend><div class="rwx c3"><button type="button" data-rc="live" aria-pressed="true">On screen<small>Tourbillon</small></button><button type="button" data-rc="crown" aria-pressed="false">In hand<small>The Crown</small></button><button type="button" data-rc="globe" aria-pressed="false">In hand<small>The Meridian</small></button></div></fieldset>
+        <p class="rwz" id="rwZ" aria-live="polite"></p>
+        <div class="ctas"><button type="button" class="btn" id="rwJ" data-clgo="clJoin">Join free</button><button type="button" class="btn ghost" id="rwF">Turn it over</button><button type="button" class="btn ghost" id="rwG">Save a picture</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band clv" data-view="rewards" style="padding-top:0" hidden>
+  <div class="wrap rwe"><div><h2>Ready when you are.</h2><p class="lede">Joining is free and takes about a minute. Questions about how it works are answered on the membership page.</p></div><div class="ctas"><button type="button" class="btn" data-clgo="clJoin">Join free</button><button type="button" class="btn ghost" data-clgo="clFaq">Membership questions</button></div></div>
+</section>
+<!-- rewards-view:end -->
 <section class="band" id="terms" data-view="terms">
   <div class="wrap doc">
     <p class="eyebrow">Last updated November 2026</p>
@@ -2442,7 +2584,7 @@ body:has(#builder:not([hidden])) #cg{display:none}
     </div>
     <div class="ft">
       <div><h4>Shop</h4><a href="#shop">All watches</a><a href="#shop" data-brand="Rolex">Rolex</a><a href="#shop" data-brand="Patek Philippe">Patek Philippe</a><a href="#shop" data-brand="Audemars Piguet">Audemars Piguet</a><a href="#shop" data-brand="Omega">Omega</a><a href="#shop" data-brand="Cartier">Cartier</a></div>
-      <div><h4>Services</h4><a href="#source">Source a watch</a><a href="#sell">Sell or trade</a><a href="#authentication">Authentication</a><a href="#delivery">Delivery</a><a href="#contact">Book an appointment</a><a href="#club">ChronoClub membership</a><a href="#tools">Virtual try-on</a></div>
+      <div><h4>Services</h4><a href="#source">Source a watch</a><a href="#sell">Sell or trade</a><a href="#authentication">Authentication</a><a href="#delivery">Delivery</a><a href="#contact">Book an appointment</a><a href="#club">ChronoClub membership</a><a href="#rewards">Membership rewards</a><a href="#tools">Virtual try-on</a></div>
       <div><h4>Learn</h4><a href="#journal">Journal</a><a href="https://meridianchrono.com/blog/">Blog</a><a href="#journal">Glossary</a><a href="#tools">The watch desk</a><a href="#faq">Questions</a></div>
       <div><h4>Company</h4><a href="#about">About us</a><a href="#contact">Contact</a><a href="#terms">Terms of use</a><a href="#privacy">Privacy policy</a></div>
       <div class="f3"><h4>ChronoClub</h4><p>Free membership. See new arrivals before they are listed.</p><a class="fl1" href="#club">Join free</a></div>
@@ -2510,7 +2652,7 @@ body:has(#builder:not([hidden])) #cg{display:none}
 <div id="cmpbar" hidden><span id="cmpn"></span><button class="btn" id="cmpgo" type="button">Compare</button><button class="btn ghost" id="cmpclr" type="button">Clear</button></div>
 <dialog id="cd" aria-label="Compare watches"></dialog>
 <dialog id="qd" aria-label="Help me choose"></dialog>
-<dialog id="menu" class="drawer" aria-label="Menu"><div class="in"><div class="hd2"><h3>Menu</h3><button id="closeMenu" aria-label="Close">×</button></div><nav class="mnav"><a href="#home">Home</a><a href="#shop">Buy</a><a href="#sell">Sell or trade</a><a href="#source">Source a watch</a><a href="#club">ChronoClub membership</a><a href="#authentication">Authentication</a><a href="#delivery">Delivery</a><a href="#journal">Learn</a><a href="#tools">Tools</a><a href="#faq">Questions</a><a href="#about">About us</a><a href="#contact">Contact</a></nav><label class="mcur">Show prices in <select class="curS" aria-label="Show prices in"></select></label></div></dialog>
+<dialog id="menu" class="drawer" aria-label="Menu"><div class="in"><div class="hd2"><h3>Menu</h3><button id="closeMenu" aria-label="Close">×</button></div><nav class="mnav"><a href="#home">Home</a><a href="#shop">Buy</a><a href="#sell">Sell or trade</a><a href="#source">Source a watch</a><a href="#club">ChronoClub membership</a><a href="#rewards">Membership rewards</a><a href="#authentication">Authentication</a><a href="#delivery">Delivery</a><a href="#journal">Learn</a><a href="#tools">Tools</a><a href="#faq">Questions</a><a href="#about">About us</a><a href="#contact">Contact</a></nav><label class="mcur">Show prices in <select class="curS" aria-label="Show prices in"></select></label></div></dialog>
 <!-- club-gate:start -->
 <dialog id="clG" aria-label="ChronoClub first look"><div class="in"><button type="button" class="x" aria-label="Close">×</button><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg><h3>Members' first look</h3><p>This piece is being shown to ChronoClub members before it is listed for everyone.</p><p>Membership is free and takes about a minute.</p><div class="ctas"><a class="btn" href="#club" data-x>Join free</a><button type="button" class="btn ghost" data-x>Not now</button></div></div></dialog>
 <!-- club-gate:end -->
@@ -2731,10 +2873,10 @@ function drawFit(w){const el=$("#wr");if(!el.dataset.i){el.value=ls.get("mcg-wri
  $("#wrv").textContent=c.toFixed(2).replace(/\.?0+$/,"")+" in ("+(c*2.54).toFixed(1)+" cm)";
  $("#wsvg").innerHTML=`<defs><clipPath id="armc"><rect x="-500" y="${100-h/2}" width="1300" height="${h}"/></clipPath></defs><rect x="-500" y="${100-h/2}" width="1300" height="${h}" style="fill:var(--line)"/><g clip-path="url(#armc)"><svg x="${150-60*u}" y="${100-100*u}" width="${120*u}" height="${200*u}" viewBox="0 0 120 200">${art(w)}</svg></g>`;
  $("#wtxt").textContent=(r<.75?"Wears small on this wrist.":r<.9?"A balanced fit on this wrist.":r<=1?"Wears large, with presence.":"Likely to overhang this wrist.")+" An approximate guide for a "+w.mm+" mm case."}
-const VIEWS=["home","shop","sell","source","authentication","about","journal","faq","contact","tools","terms","privacy","club","cardstudio","delivery"];let view="home";
-const TT={home:"",shop:"Buy Authenticated Luxury Watches",sell:"Sell or Trade Your Luxury Watch",source:"Source a Luxury Watch",authentication:"How We Authenticate Watches",about:"About Us",journal:"Watch Blog, Guides and Glossary",faq:"Buying and Selling Questions",contact:"Contact and Appointments",tools:"Watch Tools: World Time, Try-On and More",terms:"Terms of use",privacy:"Privacy policy",club:"ChronoClub Membership and Chrono Plus Rewards",cardstudio:"Card studio",builder:"Watch Builder: Three Signature Watches in 3D",delivery:"How Delivery Works"};
+const VIEWS=["home","shop","sell","source","authentication","about","journal","faq","contact","tools","terms","privacy","club","cardstudio","delivery","rewards"];let view="home";
+const TT={home:"",shop:"Buy Authenticated Luxury Watches",sell:"Sell or Trade Your Luxury Watch",source:"Source a Luxury Watch",authentication:"How We Authenticate Watches",about:"About Us",journal:"Watch Blog, Guides and Glossary",faq:"Buying and Selling Questions",contact:"Contact and Appointments",tools:"Watch Tools: World Time, Try-On and More",terms:"Terms of use",privacy:"Privacy policy",club:"ChronoClub Membership and Chrono Plus Rewards",cardstudio:"Card studio",builder:"Watch Builder: Three Signature Watches in 3D",delivery:"How Delivery Works",rewards:"Membership Rewards and Card Studio"};
 const LIVE=/(^|\.)meridianchrono\.com$|^localhost$/.test(location.hostname),pathView=()=>{const m=/^\/([a-z]+)\/?$/.exec(location.pathname);return m&&VIEWS.includes(m[1])?m[1]:""};
-const DS={builder:"Three Meridian signature watches in 3D. Choose the metal, dial and strap, engrave the case back, then send it to us and we find the closest real piece.",delivery:"How your watch travels from Meridian Chrono Group to you: photographed, set in its box, sealed, and sent on the terms on your invoice.",club:"Join ChronoClub free for first look at new arrivals and a credit toward your first watch. Owners move up to Chrono Plus, with first call on rare pieces and credit on every purchase.",home:"Buy, sell, trade or source authenticated luxury watches with Meridian Chrono Group. Rolex, Patek Philippe, Audemars Piguet, Omega and Cartier, by appointment in Arizona and delivered worldwide.",shop:"Browse authenticated pre-owned and unworn luxury watches from Rolex, Patek Philippe, Audemars Piguet, Omega and Cartier. Filter by brand, price, size and dial.",sell:"Sell your Rolex, Patek Philippe, Audemars Piguet, Omega or Cartier, or trade it toward your next watch. Send the details and a Meridian specialist replies with an offer.",source:"Looking for a specific reference? Tell us the watch and Meridian Chrono Group searches its dealer network to source it for you.",authentication:"How Meridian Chrono Group authenticates every watch: provenance, movement, case and bracelet, and a second specialist review.",about:"The story, team and principles behind Meridian Chrono Group, an independent luxury watch dealer based in Arizona.",journal:"Guides for watch buyers and collectors: box and papers, reference numbers, allocations, plus a glossary of watch terms.",faq:"Answers to common questions about buying, selling, trading, authentication, payment and delivery at Meridian Chrono Group.",contact:"Call, text or email Meridian Chrono Group, or book a private appointment with a watch specialist in Arizona.",tools:"Free watch tools: world time, currency converter, Rolex reference decoder, wrist size guide, size comparison and a virtual try-on.",terms:"Terms of use for the Meridian Chrono Group website.",privacy:"Privacy policy for the Meridian Chrono Group website."};
+const DS={rewards:"Every ChronoClub and Chrono Plus reward explained, with both carbon fiber member cards in 3D. Put your own name on one in the card studio.",builder:"Three Meridian signature watches in 3D. Choose the metal, dial and strap, engrave the case back, then send it to us and we find the closest real piece.",delivery:"How your watch travels from Meridian Chrono Group to you: photographed, set in its box, sealed, and sent on the terms on your invoice.",club:"Join ChronoClub free for first look at new arrivals and a credit toward your first watch. Owners move up to Chrono Plus, with first call on rare pieces and credit on every purchase.",home:"Buy, sell, trade or source authenticated luxury watches with Meridian Chrono Group. Rolex, Patek Philippe, Audemars Piguet, Omega and Cartier, by appointment in Arizona and delivered worldwide.",shop:"Browse authenticated pre-owned and unworn luxury watches from Rolex, Patek Philippe, Audemars Piguet, Omega and Cartier. Filter by brand, price, size and dial.",sell:"Sell your Rolex, Patek Philippe, Audemars Piguet, Omega or Cartier, or trade it toward your next watch. Send the details and a Meridian specialist replies with an offer.",source:"Looking for a specific reference? Tell us the watch and Meridian Chrono Group searches its dealer network to source it for you.",authentication:"How Meridian Chrono Group authenticates every watch: provenance, movement, case and bracelet, and a second specialist review.",about:"The story, team and principles behind Meridian Chrono Group, an independent luxury watch dealer based in Arizona.",journal:"Guides for watch buyers and collectors: box and papers, reference numbers, allocations, plus a glossary of watch terms.",faq:"Answers to common questions about buying, selling, trading, authentication, payment and delivery at Meridian Chrono Group.",contact:"Call, text or email Meridian Chrono Group, or book a private appointment with a watch specialist in Arizona.",tools:"Free watch tools: world time, currency converter, Rolex reference decoder, wrist size guide, size comparison and a virtual try-on.",terms:"Terms of use for the Meridian Chrono Group website.",privacy:"Privacy policy for the Meridian Chrono Group website."};
 function setView(v){view=v;{const d=document.querySelector('meta[name="description"]'),c=document.querySelector('link[rel="canonical"]');if(d&&DS[v])d.content=DS[v];if(c)c.href="https://meridianchrono.com/"+(v=="home"||!DS[v]?"":v+"/")}{const ig=document.querySelector(".igf");if(ig)ig.hidden=!["home","about","contact"].includes(v)}document.title=v=="article"?(document.querySelector('[data-view="article"] h1')?.textContent||"Journal")+" | Meridian Chrono Group":TT[v]?TT[v]+" | Meridian Chrono Group":"Meridian Chrono Group | Authenticated Luxury Watches, Sourcing and Trade-Ins";document.querySelectorAll("[data-view]").forEach(x=>x.hidden=x.dataset.view!=v);document.querySelectorAll("nav a").forEach(a=>["#"+v,"/"+v+"/"].includes(a.getAttribute("href"))?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo(0,0);topfx()}
 const artMeta=i=>{const d=document.querySelector('meta[name="description"]'),c=document.querySelector('link[rel="canonical"]');if(d)d.content=J[i].x;if(c)c.href="https://meridianchrono.com/"+(i>=6?"blog":"journal")+"/"+SLUG[i]+"/"};
 const route=()=>{if(LIVE&&location.pathname!="/"&&/^#shop\?/.test(location.hash))history.replaceState(null,"","/"+location.hash);if(LIVE&&!location.hash){const am=/^\/journal\/([a-z0-9-]+)\/?$/.exec(location.pathname),ai=am?SLUG.indexOf(am[1]):-1;if(ai>=0){if(pd.open)pd.close();article(ai);setView("article");artMeta(ai);return}const bm=/^\/([a-z-]+)\/?$/.exec(location.pathname),bb=bm&&BRS[bm[1]];if(bb){if(pd.open)pd.close();setView("shop");setBrand(bb);brandMeta(bb);return}}const raw=location.hash.slice(1)||(LIVE?pathView():"")||"home",h=raw.split("?")[0],qs=raw.split("?")[1],m=/^watch-(\d+)$/.exec(h),ar=/^article-(\d+)$/.exec(h);if(m){if(!(pd.open&&cur==+m[1]))openPD(+m[1]);return}if(pd.open)pd.close();if(ar&&J[+ar[1]-1]){article(+ar[1]-1);setView("article");if(LIVE){history.replaceState(null,"","/journal/"+SLUG[+ar[1]-1]+"/");artMeta(+ar[1]-1)}return}if(h=="shop"&&qs){const P=new URLSearchParams(qs);setBrand(BR.concat(XB).includes(P.get("b"))?P.get("b"):"");coll=COL[P.get("c")]?P.get("c"):null;[["p","#fPrice"],["z","#fSize"],["m","#fMat"],["k","#fCond"],["s","#fSort"]].forEach(([k,q])=>{const el=$(q),v=P.get(k)||"";el.value=[...el.options].some(o=>o.value==v)?v:el.options[0].value});$("#q").value=P.get("q")||"";$("#fSet").checked=P.get("f")=="1";dialF=DN.some(x=>x[0]==P.get("d"))?P.get("d"):"";drawDials();list()}setView(VIEWS.includes(h)?h:"home");if(LIVE&&!qs&&DS[view]){const p=view=="home"?"/":"/"+view+"/";if(location.pathname!=p||location.hash)history.replaceState(null,"",p)}};
@@ -2990,7 +3132,7 @@ $("#hero").addEventListener("click",e=>{const d=e.target.closest("[data-i]"),a=e
 {let sx=null;const H=$("#hero");H.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});H.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50){hi=(hi+(dx<0?1:HS.length-1))%HS.length;hero();clearInterval(ht)}},{passive:true})}
 if(!H3)hero();
 /* 3D watches: one module, loaded when a stage comes on screen */
-const h3load=()=>h3load.p||(h3load.p=import(new URL(PB.replace("photos/","h3d/")+"hero3d.js?v=15",document.baseURI).href));
+const h3load=()=>h3load.p||(h3load.p=import(new URL(PB.replace("photos/","h3d/")+"hero3d.js?v=16",document.baseURI).href));
 const h3boot=(S,o)=>{const C=S.querySelector(".h3-cap");return h3load().then(m=>m.mount(S,Object.assign({},o,{onFocus:p=>{C.innerHTML=p?`<button type="button" aria-label="Close">×</button><b>${p.name}</b>${p.desc}`:"";C.classList.toggle("on",!!p);S.classList.toggle("foc",!!p);if(o.onFocus)o.onFocus(p)}}))).then(a=>{S.h3=a;C.addEventListener("click",e=>{if(e.target.closest("button"))a.focus(null)});S.querySelector("canvas").addEventListener("pointerdown",()=>S.classList.add("used"));requestAnimationFrame(()=>S.classList.add("on"));return a},e=>{S.classList.add("nogl");throw e})};
 const h3ctl=(root,pick,api,boot,chg)=>root.addEventListener("click",e=>{const b=e.target.closest("[data-case],[data-dial],[data-model],[data-lume]");if(!b)return;const a=api();
  if(b.hasAttribute("data-lume")){if(a){const on=a.lights();root.querySelectorAll("[data-lume]").forEach(x=>{x.setAttribute("aria-pressed",String(!on))})}else boot();return}
@@ -3024,12 +3166,12 @@ function gsIndex(){if(GI)return GI;GI=[];const go=h=>()=>{location.hash=h};
  BR.forEach(b=>{const n=W.filter(w=>w.b==b).length;GI.push({g:"Brands",t:b,s:n+(n==1?" watch":" watches")+" in hand",k:b+" brand",i:"medal",wt:2,go:go("#shop?b="+encodeURIComponent(b))})});
  XB.forEach(b=>GI.push({g:"Brands",t:b,s:"Sourced to order",k:b+" brand source",i:"medal",wt:1,go:go("#shop?b="+encodeURIComponent(b))}));
  Object.entries(COL).forEach(([k,c])=>GI.push({g:"Collections",t:c.t,s:W.filter(c.f).length+" watches",k:c.t+" collection",i:"box",wt:1.5,go:go("#shop?c="+k)}));
- [["Buy a watch","Every watch in hand","shop","buy shop all watches for sale stock inventory price"],["Sell or trade your watch","Get an offer, or put your watch toward the next one","sell","sell trade trade-in offer valuation worth value trade up calculator consign"],["Source a watch","Tell us the reference and we find it","source","source find request brief hard to find waitlist allocation specific"],["How we authenticate","The four checks every watch passes","authentication","authentic authentication authenticity fake real genuine provenance serial movement checks counterfeit"],["About Meridian","Our story and how we work","about","about story founder rushik who team company"],["Contact and appointments","Call, text, email or book a time","contact","contact phone email appointment call text book visit arizona instagram whatsapp"],["Watch tools","World time, try-on, size compare, currency and more","tools","tools world time zone currency converter virtual try-on try on wrist size guide compare moon phase chronograph stopwatch rolex reference decoder birth year"],["Questions","Buying, selling, payment and delivery","faq","faq questions help payment shipping delivery returns warranty wire card insurance"],["Journal","Guides for collectors, and a glossary","journal","journal articles guides learn glossary blog read"],["ChronoClub membership","Free to join: first look and a first-purchase credit. Chrono Plus for owners","club","club chronoclub chrono plus membership member join free rewards reward loyalty card discount credit first look early access deals owners program"],["How delivery works","From our bench to your door","delivery","delivery shipping insured insurance courier box carton sealed arrive international"],["Terms of use","","terms","terms legal conditions"],["Privacy policy","","privacy","privacy data cookies"]].forEach(p=>GI.push({g:"Pages",t:p[0],s:p[1],k:p[0]+" "+p[3],i:"home",wt:1.6,go:go("#"+p[2])}));
+ [["Buy a watch","Every watch in hand","shop","buy shop all watches for sale stock inventory price"],["Sell or trade your watch","Get an offer, or put your watch toward the next one","sell","sell trade trade-in offer valuation worth value trade up calculator consign"],["Source a watch","Tell us the reference and we find it","source","source find request brief hard to find waitlist allocation specific"],["How we authenticate","The four checks every watch passes","authentication","authentic authentication authenticity fake real genuine provenance serial movement checks counterfeit"],["About Meridian","Our story and how we work","about","about story founder rushik who team company"],["Contact and appointments","Call, text, email or book a time","contact","contact phone email appointment call text book visit arizona instagram whatsapp"],["Watch tools","World time, try-on, size compare, currency and more","tools","tools world time zone currency converter virtual try-on try on wrist size guide compare moon phase chronograph stopwatch rolex reference decoder birth year"],["Questions","Buying, selling, payment and delivery","faq","faq questions help payment shipping delivery returns warranty wire card insurance"],["Journal","Guides for collectors, and a glossary","journal","journal articles guides learn glossary blog read"],["ChronoClub membership","Free to join: first look and a first-purchase credit. Chrono Plus for owners","club","club chronoclub chrono plus membership member join free rewards reward loyalty card discount credit first look early access deals owners program"],["How delivery works","From our bench to your door","delivery","delivery shipping insured insurance courier box carton sealed arrive international"],["Membership rewards and card studio","Every reward, both cards in 3D, and your name on one","rewards","rewards reward perks benefits compare credit back card studio design name 3d carbon tourbillon chronoclub chrono plus"],["Terms of use","","terms","terms legal conditions"],["Privacy policy","","privacy","privacy data cookies"]].forEach(p=>GI.push({g:"Pages",t:p[0],s:p[1],k:p[0]+" "+p[3],i:"home",wt:1.6,go:go("#"+p[2])}));
  J.forEach((a,i)=>GI.push({g:"Journal",t:a.t,s:a.x,k:a.t+" "+a.x+" "+((typeof JB!="undefined"&&JB[i])||[]).join(" "),i:"book",wt:1.2,go:go("#article-"+(i+1))}));
  G.forEach(x=>GI.push({g:"Glossary",t:x[0],s:x[1],k:x[0]+" "+x[1],i:"book",wt:1,go:()=>{location.hash="#journal";setTimeout(()=>{const q=$("#gq");q.value=x[0];q.dispatchEvent(new Event("input",{bubbles:true}));$("#gl").scrollIntoView({block:"center"})},160)}}));
  document.querySelectorAll("#faq details,#clFaq details").forEach(d=>{const CQ=!!d.closest("#clFaq");const t=d.querySelector("summary").textContent.trim(),b=(d.querySelector("p")||d).textContent.trim();GI.push({g:"Questions",t,s:b,k:t+" "+b,i:"q",wt:1.1,go:()=>{location.hash=CQ?"#club":"#faq";setTimeout(()=>{const f=$("#fq");if(!CQ&&f&&f.value){f.value="";f.dispatchEvent(new Event("input",{bubbles:true}))}d.hidden=false;d.open=true;d.scrollIntoView({block:"center"})},160)}})});
  GI.forEach(x=>{x.T=x.t.toLowerCase();x.K=(x.t+" "+x.k).toLowerCase()});return GI}
-const GSY={membership:"club",member:"club",members:"club",rewards:"club",reward:"club",loyalty:"club",discount:"club",discounts:"club",deals:"club",deal:"club",refund:"return",refunds:"return",exchange:"return",located:"contact",location:"contact",address:"contact",directions:"contact",showroom:"appointment",visit:"appointment",hours:"appointment",opening:"appointment",open:"appointment",crypto:"pay",bitcoin:"pay",financing:"pay",finance:"pay",installments:"pay",payment:"pay",payments:"pay",skeleton:"skeleton",openworked:"skeleton",teardown:"authentication",sub:"submariner",dj:"datejust",ym:"yacht-master",yachtmaster:"yacht-master",bb:"black bay",ap:"audemars",pp:"patek",vc:"vacheron",jlc:"jaeger",gs:"grand seiko",chrono:"chrono",speedy:"speedmaster",daytone:"daytona",rolax:"rolex"};
+const GSY={membership:"club",member:"club",members:"club",rewards:"rewards",reward:"rewards",loyalty:"club",discount:"club",discounts:"club",deals:"club",deal:"club",refund:"return",refunds:"return",exchange:"return",located:"contact",location:"contact",address:"contact",directions:"contact",showroom:"appointment",visit:"appointment",hours:"appointment",opening:"appointment",open:"appointment",crypto:"pay",bitcoin:"pay",financing:"pay",finance:"pay",installments:"pay",payment:"pay",payments:"pay",skeleton:"skeleton",openworked:"skeleton",teardown:"authentication",sub:"submariner",dj:"datejust",ym:"yacht-master",yachtmaster:"yacht-master",bb:"black bay",ap:"audemars",pp:"patek",vc:"vacheron",jlc:"jaeger",gs:"grand seiko",chrono:"chrono",speedy:"speedmaster",daytone:"daytona",rolax:"rolex"};
 const GSW=new Set("my a an the i to for of is do you your how what can me and in on with it we are where when which who does there any".split(" "));
 const gsLev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=t}}return d[b.length]};
 let GV=null;
@@ -3153,6 +3295,26 @@ hook("#clPForm",["#cpName","#cpContact","#cpWatch"],()=>`Chrono Plus activation\
  paint();h3see(S,boot)}
 clSync();
 /* club-ui:end */
+/* rewards-js:start  membership rewards and card studio */
+{const B=document.getElementById("rewards"),L=()=>{const l=document.getElementById("mlogo");return l?l.innerHTML:""};let hero=0;
+h3see($("#rwS"),()=>{if(hero)return;hero=1;clBoot($("#rwS"),{card:"plus",pad:.98}).catch(()=>{})});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-rwgo]");if(g)$("#"+g.dataset.rwgo).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})});
+/* what comes back: the slider runs from US$ 2,000 to 250,000, finer at the low end */
+{const R=$("#rwR"),f=()=>{let v=2e3*Math.pow(125,R.value/100);const s=v<1e4?250:v<5e4?1e3:5e3;v=Math.round(v/s)*s;const b=v*CLUB.back/100,q=n=>usd(Math.round(n));$("#rwP").textContent=q(v);R.setAttribute("aria-valuetext",q(v));$("#rwA").textContent=q(CLUB.credit);$("#rwB").textContent=q(b);$("#rwT").textContent=q(CLUB.credit+b)};R.addEventListener("input",f);f();document.addEventListener("change",e=>{if(e.target.matches("select"))setTimeout(f,60)})}
+/* studio: one form, two 3D stages (the digital card and the real one) */
+{const D=$("#rwD"),H=$("#rwH"),N=$("#rwName"),T=[...document.querySelectorAll("[data-rt]")],C=[...document.querySelectorAll("[data-rc]")];let tier="club",card="live",d=null,h=null,db=0,hb=0,HC=null;
+if(isMem())N.value=mem.n;const no=()=>tier=="club"&&isMem()&&N.value.trim()==mem.n?mem.no:(tier=="plus"?"CP ":"CC ")+String(new Date().getFullYear()).slice(2)+" 000 000",P=()=>({name:N.value.trim(),no:no(),nos:{[tier]:no()},since:""});
+const say=()=>{const plus=tier=="plus",live=card=="live";$("#rwZ").textContent=live?(plus?"Black carbon with gold. The owner's card, with a tourbillon running in real time.":"Midnight blue carbon with steel. Made for you on screen the moment you join, with a tourbillon running in real time."):HC?HC[card].feel+" "+HC[card].fin[tier]+", "+HC[card].high+" at its thickest point.":"";const J=$("#rwJ");J.dataset.clgo=plus?"clPlus":"clJoin";J.textContent=plus?"Activate Chrono Plus":isMem()?"View my card":"Join free"};
+const paint=()=>{T.forEach(b=>b.setAttribute("aria-pressed",b.dataset.rt==tier));C.forEach(b=>b.setAttribute("aria-pressed",b.dataset.rc==card));D.hidden=card!="live";H.hidden=card=="live";if(card!="live")H.querySelector(".clps img").src=`${PB}hand-${card}-${tier}.webp`;say()};
+const bootD=()=>{if(db)return;db=1;clBoot(D,{card:tier,pair:false,person:P(),pad:1}).then(a=>{d=a;d.select(tier);d.person(P())}).catch(()=>{})};
+const bootH=()=>{if(hb)return;hb=1;h3load().then(m=>{HC=m.HANDCARDS;say();return m.mountHand(H,{card,tier,logo:L(),person:P()})}).then(async a=>{await a.set({tier,person:P()});if(card!="live")await a.select(card);h=H.hc=a;H.querySelector("canvas").addEventListener("pointerdown",()=>H.classList.add("used"));requestAnimationFrame(()=>H.classList.add("on"))},e=>{H.classList.add("nogl");console.warn(e)})};
+const go=()=>{paint();if(card=="live"){if(d){d.select(tier);d.person(P())}else bootD()}else if(h)h.set({tier,person:P()}).then(()=>h.select(card));else bootH()};
+T.forEach(b=>b.addEventListener("click",()=>{tier=b.dataset.rt;go()}));C.forEach(b=>b.addEventListener("click",()=>{card=b.dataset.rc;go()}));
+let t=0;N.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(()=>{if(d)d.person(P());if(h)h.set({person:P()})},120)});
+$("#rwF").addEventListener("click",()=>{const a=card=="live"?d:h;a?a.flip():go()});
+$("#rwG").addEventListener("click",()=>{const a=card=="live"?d:h;if(!a){go();toast("The card is still loading");return}const n=["Meridian",tier=="plus"?"ChronoPlus":"ChronoClub",card=="live"?"card":card,a.face].join("-")+".png";clDl(card=="live"?a.shot({w:2400,h:1600,single:true,bg:"#0c0c0e"}):a.shot({w:2400,h:1600,back:a.face=="back",bg:"#0c0c0e"}).toDataURL("image/png"),n);toast("Picture saved")});
+paint();h3see(D,()=>card=="live"&&bootD())}}
+/* rewards-js:end */
 if(/^#watch-/.test(location.hash))setView("shop");route();
 }
 

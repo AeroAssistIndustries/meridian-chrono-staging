@@ -71,7 +71,7 @@ export async function mount(el, opts = {}) {
       it.l.b.style.transform = `translate(${it.x.toFixed(1)}px,${y.toFixed(1)}px)`;
     });
   }
-  let last = 0;
+  let last = 0, gk = 0;
   function frame(now, force) {
     const raw = force ? 0 : Math.max(0, (now - last) / 1000 || 0), dt = Math.min(.05, raw); last = Math.max(last, now); size();
     slow.run = raw > .1 ? (slow.run || 0) + 1 : 0; if (raw > 0 && raw < .5 && (raw <= .1 || slow.run > 40)) { slow.n++; slow.ema += (raw - slow.ema) * .05; if (slow.n > 180 && slow.ema > .042 && slow.lvl < 2) { slow.lvl++; slow.n = 0; if (slow.lvl === 1 && glow) { glow.remove(); glow = gctx = null; } else { pr = Math.max(Math.min(1, pr), pr * .7); st.w = -1; size(); } } }
@@ -91,7 +91,7 @@ export async function mount(el, opts = {}) {
     W.blend(dt ? 1 - Math.exp(-dt * 5) : 1); W.setExplode(st.e); W.tick(now, opts.date, st.rot);
     const tt = (now - t00) / 1000; if (!reduce) scene.environmentRotation.set(.05 * Math.sin(tt * .23), .55 * Math.sin(tt * .31) + .25 * Math.sin(tt * .13), 0);
     pivot.updateMatrixWorld(true); fit(dt); place(); renderer.render(scene, cam);
-    if (gctx) { const gw = Math.max(2, Math.round(st.w / 5)), gh = Math.max(2, Math.round(st.h / 5)); if (glow.width !== gw || glow.height !== gh) { glow.width = gw; glow.height = gh; } gctx.clearRect(0, 0, gw, gh); gctx.drawImage(canvas, 0, 0, gw, gh); }
+    if (gctx && (force || (gk = (gk + 1) % 3) === 0)) { const gw = Math.max(2, Math.round(st.w / 5)), gh = Math.max(2, Math.round(st.h / 5)); if (glow.width !== gw || glow.height !== gh) { glow.width = gw; glow.height = gh; } gctx.clearRect(0, 0, gw, gh); gctx.drawImage(canvas, 0, 0, gw, gh); }
     if (opts.onState) opts.onState(st);
   }
   let raf = 0, running = false;

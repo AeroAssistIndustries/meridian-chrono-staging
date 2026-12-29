@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { TAU, V2, lathe, ring, ringProf, annulus, ext, circPath, circShape, sector, gearShape, windows, wheelShape, stadium, poly, spiralTube } from './geo.js';
+import { TAU, V2, lathe, ring, ringProf, annulus, ext, circPath, circShape, sector, gearShape, windows, wheelShape, stadium, poly, spiralTube, weld, mapped } from './geo.js';
 
 const rgb = (r, g, b) => new THREE.Color().setRGB(r, g, b);
 export const CASES = {
@@ -342,10 +342,10 @@ export function createWatch(T, model = 'concept', { shell = false } = {}) {
       const walk = o => { for (const c of o.children) { if (dyn.has(c) || c.isInstancedMesh) continue; if (c.isMesh) { const k = c.material.uuid + '|' + c.renderOrder; if (!sets.has(k)) sets.set(k, []); sets.get(k).push(c); } walk(c); } };
       walk(D);
       for (const list of sets.values()) {
-        if (list.length < 2) continue;
+        if (list.length < 2) { list[0].geometry = weld(list[0].geometry, mapped(list[0].material)); continue; }
         const gs = list.map(m => { const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); for (const n of Object.keys(g.attributes)) if (n !== 'position' && n !== 'normal' && n !== 'uv') g.deleteAttribute(n); g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld)); return g; });
         const merged = mergeGeometries(gs, false); if (!merged) continue;
-        const mm = new THREE.Mesh(merged, list[0].material); mm.renderOrder = list[0].renderOrder; D.add(mm);
+        const mm = new THREE.Mesh(weld(merged, mapped(list[0].material)), list[0].material); mm.renderOrder = list[0].renderOrder; D.add(mm);
         for (const m of list) m.parent.remove(m); gs.forEach(g => g.dispose());
       }
       const prune = o => { for (const c of [...o.children]) { if (dyn.has(c)) continue; prune(c); if (!c.isMesh && !c.isInstancedMesh && c.children.length === 0) o.remove(c); } }; prune(D);

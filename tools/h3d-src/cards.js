@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { studio, makeTextures, ready } from './tex.js';
-import { lathe, ring, circPath } from './geo.js';
+import { lathe, ring, circPath, weld, mapped } from './geo.js';
 import { makeWatch } from './signature.js';
 import { paintCarbon, carbonFinish } from './carbon.js';
 import { FONTS } from './glyphs.js';
@@ -195,7 +195,7 @@ async function buildCard(k, S, logoInner, person) {
   const front = new THREE.Group(), back = new THREE.Group(); back.rotation.y = Math.PI; G.add(front, back);
   const fm = new THREE.Mesh(faceGeo(circPath(DX, 0, DR - .02)), fmat(LF)); fm.position.z = F + .0005; front.add(fm);
   const bm = new THREE.Mesh(faceGeo(circPath(-DX, 0, RB - .02)), fmat(LB)); bm.position.z = F + .0005; back.add(bm);
-  const put = (side, geo, mat, z = F) => { if (!geo) return null; const m = new THREE.Mesh(geo, mat); m.position.z = z; side.add(m); return m; };
+  const put = (side, geo, mat, z = F) => { if (!geo) return null; const m = new THREE.Mesh(weld(geo, mapped(mat)), mat); m.position.z = z; side.add(m); return m; };
   const frame = () => { const s = rrShape(CW - .15, CH - .15, CR - .04); s.holes.push(rrShape(CW - .172, CH - .172, CR - .051, THREE.Path)); return extrude(s, .006, .002, 16); };
   const lightLine = (side, x0, x1, y) => { put(side, new THREE.PlaneGeometry(x1 - x0, .007).translate((x0 + x1) / 2, y, 0), M.light, F + .0016); const w = (x1 - x0) / 432 * 512; const g = put(side, new THREE.PlaneGeometry(w, w / 8).translate((x0 + x1) / 2, y, 0), M.glowL, F + .0012); g.renderOrder = 4; };
 
@@ -286,7 +286,7 @@ export async function mountCards(el, opts = {}) {
     for (const k of keys) { const s = slot(k); if (!s.a) continue; need = Math.max(need, (Math.abs(s.x) + CW * .55) / th + s.z, (Math.abs(s.y) + CH * .7) / tv + s.z); }
     need *= opts.pad || 1.04; st.dist += (need - st.dist) * ease(dt, 5); cam.position.set(0, 0, st.dist); cam.lookAt(0, 0, 0);
   }
-  let last = performance.now(); const vz = new THREE.Vector3();
+  let last = performance.now(), gk = 0; const vz = new THREE.Vector3();
   const rest = () => { keys.forEach(k => { C[k].s = Object.assign({}, slot(k)); }); st.dist = 0; fit(0); };
   function frame(now, force) {
     const dt = force ? 0 : Math.min(.05, Math.max(0, (now - last) / 1000)); last = Math.max(last, now); size();
@@ -307,7 +307,7 @@ export async function mountCards(el, opts = {}) {
     st.hot += ((st.over ? 1 : 0) - st.hot) * ease(dt, 4); key.intensity = opts.manual ? 0 : 1.1 * st.hot; key.position.set(st.px * 3.2, -st.py * 2 + .6, 3.4);
     const tt = st.t; if (!reduce && !opts.manual) scene.environmentRotation.set(sway * .05 * Math.sin(tt * .23), sway * (.4 * Math.sin(tt * .29) + .18 * Math.sin(tt * .13)), 0); else scene.environmentRotation.set(0, opts.envYaw || 0, 0);
     fit(dt); renderer.render(scene, cam);
-    if (gctx) { const gw = Math.max(2, Math.round(st.w / 5)), gh = Math.max(2, Math.round(st.h / 5)); if (glow.width !== gw || glow.height !== gh) { glow.width = gw; glow.height = gh; } gctx.clearRect(0, 0, gw, gh); gctx.drawImage(canvas, 0, 0, gw, gh); }
+    if (gctx && (force || (gk = (gk + 1) % 3) === 0)) { const gw = Math.max(2, Math.round(st.w / 5)), gh = Math.max(2, Math.round(st.h / 5)); if (glow.width !== gw || glow.height !== gh) { glow.width = gw; glow.height = gh; } gctx.clearRect(0, 0, gw, gh); gctx.drawImage(canvas, 0, 0, gw, gh); }
   }
   let raf = 0, running = false;
   const loop = now => { raf = requestAnimationFrame(loop); if (!document.hidden && st.seen) frame(now); };
@@ -341,7 +341,7 @@ export async function mountCards(el, opts = {}) {
       const w0 = st.w, h0 = st.h, p0 = pr, bg = o.bg; const w = o.w || 2400, h = o.h || 1600;
       renderer.setPixelRatio(1); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); st.w = w; st.h = h; st.lock = true;
       if (bg) { renderer.setClearColor(new THREE.Color(bg), 1); } const keep = { px: st.px, py: st.py, pair: st.pair }; st.px = st.py = 0; if (o.single) st.pair = false;
-      api.settle(); const man = opts.manual; opts.manual = true; frame(performance.now(), true); opts.manual = man;
+      api.settle(); const man = opts.manual, ey = opts.envYaw, u0 = [st.uy, st.uyT, st.up]; const d0 = st.drag; st.drag = o.uy !== undefined || o.up !== undefined; if (o.uy !== undefined) st.uy = o.uy; if (o.up !== undefined) st.up = o.up; if (o.env !== undefined) opts.envYaw = o.env; opts.manual = true; frame(performance.now(), true); opts.manual = man; opts.envYaw = ey; st.drag = d0; [st.uy, st.uyT, st.up] = u0;
       const url = canvas.toDataURL(o.type || 'image/png', o.q);
       renderer.setClearColor(0x000000, 0); Object.assign(st, keep); st.lock = false; st.w = -1; size(); api.settle(); frame(performance.now(), true); return url;
     },

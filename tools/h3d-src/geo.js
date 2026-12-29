@@ -93,3 +93,19 @@ export function spiralTube(r0, r1, turns, rad, z = 0, n = 260) {
   const pts = []; for (let i = 0; i <= n; i++) { const t = i / n, a = t * turns * TAU, r = r0 + (r1 - r0) * t; pts.push(new THREE.Vector3(r * Math.cos(a), r * Math.sin(a), z)); }
   return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n, rad, 5, false);
 }
+
+// Share repeated corners: the same picture from a third to a half of the points. Integrated graphics are limited by points, not pixels.
+// uv = false drops texture coordinates from the comparison, for materials that carry no maps.
+const MAPS = ['map', 'bumpMap', 'normalMap', 'roughnessMap', 'metalnessMap', 'alphaMap', 'emissiveMap', 'clearcoatNormalMap', 'clearcoatRoughnessMap', 'aoMap'];
+export const mapped = m => MAPS.some(k => m[k]) || !!m.anisotropy;
+export function weld(g, uv = true) {
+  if (!g || g.index || g.morphAttributes.position) return g; const P = g.attributes.position.array, N = g.attributes.normal.array, U = g.attributes.uv && g.attributes.uv.array, n = P.length / 3; if (n < 60) return g; if (!U) uv = false;
+  let cap = 1024; while (cap < n * 2) cap <<= 1; const T = new Int32Array(cap).fill(-1), K = new Int32Array(n * 8), ix = new Uint32Array(n), src = new Uint32Array(n), mask = cap - 1; let c = 0;
+  for (let i = 0; i < n; i++) {
+    const a = i * 3, b = i * 2, k = c * 8; K[k] = Math.round(P[a] * 2e5); K[k + 1] = Math.round(P[a + 1] * 2e5); K[k + 2] = Math.round(P[a + 2] * 2e5); K[k + 3] = Math.round(N[a] * 400); K[k + 4] = Math.round(N[a + 1] * 400); K[k + 5] = Math.round(N[a + 2] * 400); K[k + 6] = uv ? Math.round(U[b] * 2e4) : 0; K[k + 7] = uv ? Math.round(U[b + 1] * 2e4) : 0;
+    let h = 2166136261; for (let q = 0; q < 8; q++) h = Math.imul(h ^ K[k + q], 16777619) ^ (h >>> 13); h = (h ^ (h >>> 15)) & mask;
+    for (;;) { const t = T[h]; if (t < 0) { T[h] = c; src[c] = i; ix[i] = c++; break; } const s = t * 8; let same = true; for (let q = 0; q < 8; q++) if (K[s + q] !== K[k + q]) { same = false; break; } if (same) { ix[i] = t; break; } h = (h + 1) & mask; }
+  }
+  if (c > n * .92) return g; const o = new THREE.BufferGeometry(); for (const name of Object.keys(g.attributes)) { const A = g.attributes[name], s = A.itemSize, F = new Float32Array(c * s); for (let i = 0; i < c; i++) for (let q = 0; q < s; q++) F[i * s + q] = A.array[src[i] * s + q]; o.setAttribute(name, new THREE.BufferAttribute(F, s)); }
+  o.setIndex(new THREE.BufferAttribute(c < 65536 ? Uint16Array.from(ix) : ix, 1)); o.userData = g.userData; g.dispose(); return o;
+}
