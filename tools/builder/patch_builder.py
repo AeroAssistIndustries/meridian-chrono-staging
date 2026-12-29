@@ -22,8 +22,6 @@ def block(o, c, body, before):
 
 
 block('/* builder-css:start */', '/* builder-css:end */', rd('builder.css'), '</style>')
-block('<!-- builder-view:start -->', '<!-- builder-view:end -->', rd('view.html'), '<section class="band" id="terms" data-view="terms">')
-block('<!-- builder-home:start -->', '<!-- builder-home:end -->', rd('home.html'), '<section class="band stband" data-view="home">')
 block('<!-- delivery-view:start -->', '<!-- delivery-view:end -->', rd('delivery.html'), '<section class="band" id="terms" data-view="terms">')
 block('<!-- story-stages:start -->', '<!-- story-stages:end -->', rd('story.html'), '<dialog id="gs"')
 block('<!-- home-qa:start -->', '<!-- home-qa:end -->', rd('home-qa.html'), '<div class="mvpin" data-view=')
@@ -46,15 +44,9 @@ if '/* builder-js:start' in s:
     i, j = s.index('/* builder-js:start'), s.index('/* builder-js:end */') + len('/* builder-js:end */'); s = s[:i] + js + s[j:]
 else:
     i = s.index('/* site search: watches, brands'); s = s[:i] + js + '\n' + s[i:]
-once('<a href="#source">Source</a><a href="#club">Club</a>', '<a href="#source">Source</a><a href="#builder">Build</a><a href="#club">Club</a>')
-once('<a href="#source">Source a watch</a><a href="#club">ChronoClub membership</a><a href="#authentication">', '<a href="#source">Source a watch</a><a href="#builder">Build your watch</a><a href="#club">ChronoClub membership</a><a href="#authentication">')
-once('<a href="#club">ChronoClub membership</a><a href="#tools">Virtual try-on</a></div>', '<a href="#club">ChronoClub membership</a><a href="#builder">Watch builder</a><a href="#tools">Virtual try-on</a></div>')
-once('<a class="btn" href="#shop">Shop now</a><a class="btn ghost" href="#source">Source a watch</a></div>\n<div class="h3-fin">', '<a class="btn" href="#shop">Shop now</a><a class="btn ghost" href="#builder">Build your watch</a></div>\n<div class="h3-fin">')
-s = re.sub(r'<a class="h3-src" href="#[a-z]+" id="h3src">[^<]*</a>', '<a class="h3-src" href="#builder" id="h3src">Change every part in the watch builder</a>', s)
 s = re.sub(r'(boot,\(\)=>\{)A\.textContent=`Source this style:[^`]*`(\}\);)', r'\1\2', s)
 s = re.sub(r'\nA\.addEventListener\("click",\(\)=>\{const n=\$\("#sNotes"\);if\(n&&!n\.value\)n\.value=`Style I built on the home page:[^\n]*', '', s)
 0 and once('"club","cardstudio"];let view', '"club","cardstudio","builder"];let view')
-s = s.replace('"cardstudio","builder"];let view', '"cardstudio","builder","delivery"];let view')
 if 'delivery:"How Delivery Works"' not in s: s = s.replace('builder:"Watch Builder: Design Your Watch in 3D"', 'builder:"Watch Builder: Three Signature Watches in 3D",delivery:"How Delivery Works"').replace('const DS={builder:"Design a watch in 3D: choose the movement, metal, bezel, dial, hands and strap, engrave the case back, then send it to Meridian Chrono Group and we find the closest real piece.",', 'const DS={builder:"Three Meridian signature watches in 3D. Choose the metal, dial and strap, engrave the case back, then send it to us and we find the closest real piece.",delivery:"How your watch travels from Meridian Chrono Group to you: photographed, set in its box, sealed, and sent on the terms on your invoice.",')
 s = s.replace('["Watch builder","Design a watch in 3D and send it to us","builder","builder', '["How delivery works","From our bench to your door","delivery","delivery shipping insured insurance courier box carton sealed arrive international"],["Watch builder","Three signature watches in 3D, finished your way","builder","meridian one chronograph tourbillon signature builder', 1) if '"How delivery works"' not in s else s
 s = s.replace('<a href="#authentication">Authentication</a><a href="#contact">Book an appointment</a>', '<a href="#authentication">Authentication</a><a href="#delivery">Delivery</a><a href="#contact">Book an appointment</a>').replace('<a href="#authentication">Authentication</a><a href="#journal">Learn</a>', '<a href="#authentication">Authentication</a><a href="#delivery">Delivery</a><a href="#journal">Learn</a>')
