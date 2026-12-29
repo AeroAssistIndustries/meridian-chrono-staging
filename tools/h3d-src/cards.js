@@ -181,7 +181,7 @@ async function buildCard(k, S, logoInner, person) {
   const steel = { color: 0xe6e9ed, metalness: 1, roughness: .1 }, gold = { color: 0xd4a84f, metalness: 1, roughness: .13 }, dark = { color: plus ? 0x26262a : 0x232c3e, metalness: 1, roughness: .16, clearcoat: 1, clearcoatRoughness: .03 };
   const M = {
     edge: new P(dark), dark: new P(dark), trim: new P(plus ? gold : steel),
-    relief: new P(plus ? Object.assign({}, gold, { roughness: .17, emissive: 0x6a4c18, emissiveIntensity: .5 }) : Object.assign({}, steel, { roughness: .2, emissive: 0x4a4e55, emissiveIntensity: .5 })),
+    relief: new P(plus ? Object.assign({}, gold, { roughness: .17, emissive: 0x7a5a1e, emissiveIntensity: .95 }) : Object.assign({}, steel, { roughness: .2, emissive: 0x565b63, emissiveIntensity: .8 })),
     pit: new P({ color: 0x060607, metalness: .5, roughness: .4 }),
     glass: new P({ color: 0x000000, metalness: 0, roughness: 0, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: .17, emissive: new THREE.Color(.002, .003, .005) }),
     light: new THREE.MeshBasicMaterial({ color: plus ? 0xffdf9a : 0xe8f0ff, toneMapped: false }),
