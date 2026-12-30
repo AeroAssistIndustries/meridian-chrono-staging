@@ -32,8 +32,10 @@ export const CARDS = {
 function cv(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.scale(w / AW, h / AH); return [c, g]; }
 export function rng(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
 export function tex(c, color) { const t = new THREE.CanvasTexture(c); if (color) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; return t; }
+// scripts whose letters join or stack must be drawn as whole words, never letter by letter
+export const joined = s => /[\u0590-\u08FF\u0900-\u0DFF\u0E00-\u0FFF\u1000-\u109F\u1780-\u17FF\uFB1D-\uFDFF\uFE70-\uFEFC\u200D\u0300-\u036F]/.test(s);
 export function spaced(g, str, x, y, track, align = 'left', maxW = 0) {
-  const ch = [...str]; let ws = ch.map(c => g.measureText(c).width), total = ws.reduce((a, b) => a + b, 0) + track * (ch.length - 1), k = 1;
+  const ch = joined(str) ? [str] : [...str]; let ws = ch.map(c => g.measureText(c).width), total = ws.reduce((a, b) => a + b, 0) + track * (ch.length - 1), k = 1;
   if (maxW && total > maxW) k = maxW / total;
   g.save(); g.textAlign = 'left'; g.translate(align === 'right' ? x - total * k : align === 'center' ? x - total * k / 2 : x, y); g.scale(k, 1);
   let cx = 0; ch.forEach((c, i) => { g.fillText(c, cx, 0); cx += ws[i] + track; }); g.restore(); return total * k;

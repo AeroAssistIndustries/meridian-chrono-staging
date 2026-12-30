@@ -122,3 +122,4 @@ meridianchrono.com now matches staging: ChronoClub and Chrono Plus (`/club/`), t
 - The separate rewards page was removed the same day; live `/rewards/` forwards to `/club/`.
 - `#cardstudio` stays the unlinked team page with real numbers and maker files.
 - 3D engine v16: repeated corners are shared (`weld` in `geo.js`).
+- Site-wide checks: `tools/tests/t70.py` (every page, six widths, two themes), `t71.py` (ChronoClub edge cases), `t72.py` (shop, bag, forms, menu).
