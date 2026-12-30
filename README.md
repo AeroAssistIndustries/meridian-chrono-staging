@@ -123,3 +123,4 @@ meridianchrono.com now matches staging: ChronoClub and Chrono Plus (`/club/`), t
 - `#cardstudio` stays the unlinked team page with real numbers and maker files.
 - 3D engine v16: repeated corners are shared (`weld` in `geo.js`).
 - Site-wide checks: `tools/tests/t70.py` (every page, six widths, two themes), `t71.py` (ChronoClub edge cases), `t72.py` (shop, bag, forms, menu).
+- 30 Dec 2026 polish: placeholder team removed from About (never real people), home shows in-hand watches once plus New arrivals, finer world map (`tools/h3d-src/land.js`), tools page re-laid, watch pop-up gallery and scrolling fixed, concierge folds to an icon. The 13 listings without `g` are still samples.
